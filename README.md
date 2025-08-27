@@ -12,3 +12,8 @@ updated windows for displaying reports, tables, and GraphStream graphs. This
 version has also undergone signficant refactoring of GUI-related code, Warp.java, 
 and the factory classes.
 <br>
+
+<p>
+My name is Brandon Dilts and I'm a returning student here to finish my second degree in computer science.
+I'm not that good at coding but I've always had an interest in it. I hope this class will be useful for my 
+future career and ultimately will be a fun course. Have a nice day!!!!!
