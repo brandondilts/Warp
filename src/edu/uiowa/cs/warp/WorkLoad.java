@@ -704,4 +704,54 @@ public class WorkLoad implements ReliabilityParameters {
     return inputGraphString;
   }
 
+  public static void main(String[] args) {
+	  
+	  //create option object warpOptions with input file "StressTest.txt"
+	  Options warpOptions = new Options();
+	  warpOptions.setInputFile("StressTest.txt");
+	  
+	  //new workload with warpOptions
+	  WorkLoad wl = new WorkLoad(warpOptions);
+	  
+	  //create workLoadVisualization with warpOptions
+	  WorkLoadVisualization wlv = new WorkLoadVisualization(warpOptions);
+	  
+	  //creates the full visual flow representation but unordered
+	  Description description = wlv.visualization();
+	
+	  //flows get set to deadline-monotonic order
+	  wl.setFlowsInDMorder();
+	  
+	  //make orderedFlows ArrayList so we can loop through it later with .getFlownamesInPriorityOrder 
+	  //to get it organized correctly
+	  ArrayList<String> orderedFlows= wl.getFlowNamesInPriorityOrder();
+	  
+	  //prints the name of the test
+	  System.out.println(wl.getName());
+	  
+	  //for each entry in the ordered array, look at each description entry
+	  //and if the first "word" matches, print the whole description line
+	  for (String flowName: orderedFlows) {
+		  for (String line: description) {
+			  
+			  //nice method that returns true if the first sequence is what we are looking for.  
+			  if (line.startsWith(flowName + " ")) {
+				  System.out.println(line);
+			  }
+		  }
+	  }
+	  
+	  
+	  //for myself-summaries and print statements 
+	  
+	  //description- a String array that contains the flows for each entry (unorganized)
+	  //System.out.println(description);
+	  
+	  //wl.getFlowNamesInPriorityOrder()-this prints just the flow but in correct order- ArrayList I think
+	  //System.out.println(wl.getFlowNamesInPriorityOrder());
+	  
+	  
+	  
+  }
+  
 }
