@@ -706,30 +706,30 @@ public class WorkLoad implements ReliabilityParameters {
 
   public static void main(String[] args) {
 	  
-	  //create option object warpOptions with input file "StressTest.txt"
+	  //Create option object warpOptions with input file "StressTest.txt"
 	  Options warpOptions = new Options();
 	  warpOptions.setInputFile("StressTest.txt");
 	  
-	  //new workload with warpOptions
-	  WorkLoad wl = new WorkLoad(warpOptions);
+	  //New workload with warpOptions
+	  WorkLoad wLoad = new WorkLoad(warpOptions);
 	  
-	  //create workLoadVisualization with warpOptions
-	  WorkLoadVisualization wlv = new WorkLoadVisualization(warpOptions);
+	  //Create workLoadVisualization with warpOptions
+	  WorkLoadVisualization wLoadVis = new WorkLoadVisualization(warpOptions);
 	  
-	  //creates the full visual flow representation but unordered
-	  Description description = wlv.visualization();
+	  //Creates the full visual flow representation but unordered
+	  Description description = wLoadVis.visualization();
 	
-	  //flows get set to deadline-monotonic order
-	  wl.setFlowsInDMorder();
+	  //Flows get set to deadline-monotonic order
+	  wLoad.setFlowsInDMorder();
 	  
-	  //make orderedFlows ArrayList so we can loop through it later with .getFlownamesInPriorityOrder 
+	  //Make orderedFlows ArrayList so we can loop through it later with .getFlownamesInPriorityOrder 
 	  //to get it organized correctly
-	  ArrayList<String> orderedFlows= wl.getFlowNamesInPriorityOrder();
+	  ArrayList<String> orderedFlows= wLoad.getFlowNamesInPriorityOrder();
 	  
-	  //prints the name of the test
-	  System.out.println(wl.getName());
+	  //Print the name of the test
+	  System.out.println(wLoad.getName());
 	  
-	  //for each entry in the ordered array, look at each description entry
+	  //For each entry in the ordered arraylist, look at each description entry
 	  //and if the first "word" matches, print the whole description line
 	  for (String flowName: orderedFlows) {
 		  for (String line: description) {
@@ -740,17 +740,6 @@ public class WorkLoad implements ReliabilityParameters {
 			  }
 		  }
 	  }
-	  
-	  
-	  //for myself-summaries and print statements 
-	  
-	  //description- a String array that contains the flows for each entry (unorganized)
-	  //System.out.println(description);
-	  
-	  //wl.getFlowNamesInPriorityOrder()-this prints just the flow but in correct order- ArrayList I think
-	  //System.out.println(wl.getFlowNamesInPriorityOrder());
-	  
-	  
 	  
   }
   
