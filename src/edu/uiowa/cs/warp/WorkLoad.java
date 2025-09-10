@@ -706,9 +706,12 @@ public class WorkLoad implements ReliabilityParameters {
 
   public static void main(String[] args) {
 	  
-	  //Create option object warpOptions with input file "StressTest.txt"
+	  //file you want to be read
+	  String inputFile = "StressTest.txt";
+	  
+	  //Create option object warpOptions with input file set earlier
 	  Options warpOptions = new Options();
-	  warpOptions.setInputFile("StressTest.txt");
+	  warpOptions.setInputFile(inputFile);
 	  
 	  //New workload with warpOptions
 	  WorkLoad wLoad = new WorkLoad(warpOptions);
