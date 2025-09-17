@@ -1,6 +1,8 @@
 package edu.uiowa.cs.warp;
 
 /**
+ * Warp interface that all extends functionality to other classes
+ * 
  * @author sgoddard
  * @version 2.0 Spring 2025
  */

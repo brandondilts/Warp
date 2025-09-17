@@ -34,15 +34,22 @@ import edu.uiowa.cs.warp.Visualizable.SystemVisualizations;
  * @version 2.0 Fall 2025
  *
  */
-public class Warp {
 
+/**
+ * public warp class that brings all warp functionality
+ */
+public class Warp {
+	
+  /**
+   * Options object used later to allow system to function
+   */
   private static Options warpOptions;
 
   /**
    * Verifies that all deadlines are met, end-to-end message transmission
    * reliabilities are met, and no channel conflicts exist in the Warp
    * programs that schedule message flow transmissions.
-   * @param warp
+   * @param warp system that is checked for performance requirements
    */
   private static void verifyPerformanceRequirements(WarpInterface warp) {
     verifyDeadlines(warp);
