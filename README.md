@@ -14,6 +14,19 @@ and the factory classes.
 <br>
 
 <p>
-My name is Brandon Dilts and I'm a returning student here to finish my second degree in computer science.
-I'm not that good at coding but I've always had an interest in it. I hope this class will be useful for my 
-future career and ultimately will be a fun course. Have a nice day!!!!!
+HW0-Sep 2: Set up our repositories on gitlab and installed eclipse+git to our machines.
+Practiced using different run configurations, formatted the generated excel file, and updated
+this read me to reflect these changes.
+<br>
+
+<p>
+HW1-Sep 16: Made HW1 branch, and added a main to WorkLoad.java. Added additional functionality
+to create an Options object and use it with an input file to create a Workload to do various requirements.
+Added comments to make it easier to understand. Pushed changes on HW1, and merged to main and pushed as well. 
+<br>
+
+<p>
+<br>
+
+<p>
+<br>
