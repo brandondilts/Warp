@@ -26,7 +26,40 @@ Added comments to make it easier to understand. Pushed changes on HW1, and merge
 <br>
 
 <p>
+HW2-Sep 23: Worked with partner to add Java documentation to warp codes various files.
+Files with added JavaDocs
+-Warp.java
+-Channels.java
+-ChannelAnalysis.java
+-ProgramVisualization.java
+-VisualizationFactory.java
+-WorkLoad.java
+-Program.java
+
+Below is the break down of work each partner did.
+
+Brandon Dilts:
+-
+-
+
+Carter Veen:
+-
+-
+
 <br>
 
 <p>
+unfinished for HW2
+2) finsih Warp.java(?)
+3)develop comments for summary, attributes, and methods in Channels.java
+4)develop comments for attributes, and methods in ChannelAnalysis.java
+5)develop comments for attributes, and methods in ProgramVisualization.java
+6)develop comments for methods in VisualizationFactory.java
+7)develop comments for methods in WorkLoad.java
+	-this is specific which is listed
+8)develop comments for methods in Program.java
+	-again, this one has specific requirments.
+
+
+
 <br>
