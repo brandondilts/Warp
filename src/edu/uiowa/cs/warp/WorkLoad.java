@@ -254,7 +254,14 @@ public class WorkLoad implements ReliabilityParameters {
     flowNode.linkTxAndTotalCost.add(DEFAULT_TX_NUM);
   }
 
-
+/**Retrieves flow priority
+ * 
+ * @param flowName string that contains name of flow
+ * @param nodeName string that contains name of node
+ * @return priority int for FlowPriority
+ */
+  
+  
   public Integer getFlowPriority(String flowName, String nodeName) {
     var priority = 0;
     var flow = getFlow(flowName);
@@ -269,6 +276,12 @@ public class WorkLoad implements ReliabilityParameters {
     return priority;
   }
 
+  /**setter for a string flow and the integer value you want it set at.
+   * 
+   * @param flowName string flow you want set
+   * @param priority integer value you want the flow to have
+   */
+  
   public void setFlowPriority(String flowName, Integer priority) {
     var flowNode = getFlow(flowName);
     flowNode.setPriority(priority);
@@ -294,6 +307,12 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNode.index;
   }
 
+  /**Returns integer flow priority given a flowName
+   * 
+   * @param flowName
+   * @return flowNode.getPriority()
+   */
+  
   public Integer getFlowPriority(String flowName) {
     var flowNode = getFlow(flowName);
     return flowNode.getPriority();
@@ -304,6 +323,12 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNode.getPeriod();
   }
 
+  /**getter to access the deadline a specific string flowName has
+   * 
+   * @param flowName flow whos deadline you want to retrieve
+   * @return flowNode.getDeadline() this is the flow's deadline
+   */
+  
   public Integer getFlowDeadline(String flowName) {
     var flowNode = getFlow(flowName);
     return flowNode.getDeadline();

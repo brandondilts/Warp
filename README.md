@@ -39,23 +39,9 @@ Files with added JavaDocs
 Below is the break down of work each partner did.
 
 Brandon Dilts:
--part 7) WorkLoad.java - almost finished
--
-
-Carter Veen:
--
--
-
-<br>
-
-<p>
-unfinished for HW2
-2) finish Warp.java(?)
-3)develop comments for summary, attributes, and methods in Channels.java
-4)develop comments for attributes, and methods in ChannelAnalysis.java
-5)develop comments for attributes, and methods in ProgramVisualization.java
-6)develop comments for methods in VisualizationFactory.java
-7)develop comments for methods in WorkLoad.java
+-part 2) pretty much finished. Get one issue but i think its a problem with the 
+professors code not java doc comment
+-part 7) WorkLoad.java
 	-constructor done
 	-setFlowsInDMorder() done
 	-getFlowNamesInPriorityOrder() done
@@ -66,8 +52,25 @@ unfinished for HW2
 	-getNodesInFlow() done
 	-setFlowNamesInOriginalOrder() done
 	-setFlowNamesInPriorityOrder() done
-	-
-	-
+	-getflowpriority done
+	-setFlowPriority done
+	-flowNode.getDeadline() done
+	--need to double check these javaDocs but they are mostly there
+
+
+Carter Veen:
+-
+-
+
+<br>
+
+<p>
+unfinished for HW2
+
+3)develop comments for summary, attributes, and methods in Channels.java
+4)develop comments for attributes, and methods in ChannelAnalysis.java
+5)develop comments for attributes, and methods in ProgramVisualization.java
+6)develop comments for methods in VisualizationFactory.java	
 8)develop comments for methods in Program.java
 	-again, this one has specific requirments.
 
