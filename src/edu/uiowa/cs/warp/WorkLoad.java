@@ -126,7 +126,8 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNamesInOriginalOrder;
   }
 
-  /**
+  /**Getter for private ArrayList<String> flowNamesInPriorityOrder 
+   * 
    * @return the flowNamesInPriorityOrder
    */
   public ArrayList<String> getFlowNamesInPriorityOrder() {
@@ -177,14 +178,16 @@ public class WorkLoad implements ReliabilityParameters {
     this.name = name;
   }
 
-  /**
+  /**Setter to access and change private ArrayList<String> flowNamesInOriginalOrder
+   * 
    * @param flowNamesInOriginalOrder the flowNamesInOriginalOrder to set
    */
   public void setFlowNamesInOriginalOrder(ArrayList<String> flowNamesInOriginalOrder) {
     this.flowNamesInOriginalOrder = flowNamesInOriginalOrder;
   }
 
-  /**
+  /**Setter to access and change private ArrayList<String> flowNamesInPriorityOrder
+   * 
    * @param flowNamesInPriorityOrder the flowNamesInPriorityOrder to set
    */
   public void setFlowNamesInPriorityOrder(ArrayList<String> flowNamesInPriorityOrder) {

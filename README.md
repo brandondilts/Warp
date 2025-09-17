@@ -57,8 +57,14 @@ unfinished for HW2
 6)develop comments for methods in VisualizationFactory.java
 7)develop comments for methods in WorkLoad.java
 	-setFlowsInDMorder() done
-	-getFlowNamesInOriginalOrder() done
+	-getFlowNamesInPriorityOrder() done
+	-
+	-getFlowNamesInOriginalOrder() done-by accident not needed
+	-
 	-setFlowsInRMorder() done
+	-getNodesInFlow() done
+	-setFlowNamesInOriginalOrder() done
+	-setFlowNamesInPriorityOrder() done
 	-
 	-
 8)develop comments for methods in Program.java
