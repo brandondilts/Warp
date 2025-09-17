@@ -118,7 +118,8 @@ public class WorkLoad implements ReliabilityParameters {
     return name;
   }
 
-  /**
+  /**Getter for the private ArrayList<String> flowNamesInPriorityOrder.
+   * 
    * @return the flowNamesInOriginalOrder
    */
   public ArrayList<String> getFlowNamesInOriginalOrder() {
@@ -327,6 +328,13 @@ public class WorkLoad implements ReliabilityParameters {
     sortedFlows.forEach((node) -> flowNamesInPriorityOrder.add(node.getName()));
   }
 
+  
+  /**Make a unordered list of flow objects from Flowmap. Then sort it by priority, then deadline. 
+   * Then create an arrayList flowNamesInPriorityOrder, with the correct order using final ordered
+   * list that was just made.
+   * 
+   */
+  
   public void setFlowsInDMorder() {
     /* create a list of Flow objects from the FlowMap using the stream interface. */
     List<Flow> unsortedFlows = flows.values().stream().collect(Collectors.toList());
@@ -344,17 +352,24 @@ public class WorkLoad implements ReliabilityParameters {
     sortedFlows.forEach((node) -> flowNamesInPriorityOrder.add(node.getName()));
   }
 
+  /**Make an unordered list of flow objects from FlowMap. Then sort the list by firstly
+   * priority, then period. Then make a arrayList flowNamesInPriorityOrder and order it
+   * by the RMorder list we just made
+   * 
+   */
+  
   public void setFlowsInRMorder() {
-    // create a list of Flow objects from the FlowMap using the stream interface.
+    /** create a list of Flow objects from the FlowMap using the stream interface.*/
     List<Flow> unsortedFlows = flows.values().stream().collect(Collectors.toList());
-    // Now sort by a secondary key, which is priority in this case
+    /** Now sort by a secondary key, which is priority in this case*/
     List<Flow> sortedByPriority = unsortedFlows.stream()
         .sorted(Comparator.comparing(Flow::getPriority)).collect(Collectors.toList());
-    // Now sort by primary key, which is period in this case
+    /** Now sort by primary key, which is period in this case*/
     List<Flow> sortedFlows = sortedByPriority.stream().sorted(Comparator.comparing(Flow::getPeriod))
         .collect(Collectors.toList());
-    // Finally, create a new flowNamesInPriorityOrder that contains the flow names in the requested
-    // order
+    /** Finally, create a new flowNamesInPriorityOrder that contains the flow names in the requested
+    * order
+    */
     flowNamesInPriorityOrder = new ArrayList<>();
     sortedFlows.forEach((node) -> flowNamesInPriorityOrder.add(node.getName()));
   }
@@ -631,11 +646,15 @@ public class WorkLoad implements ReliabilityParameters {
     }
     return index;
   }
-
+/**get the flow node for requested Flow and then loop through the
+ * nodes in the flow to create an array of the node names in
+ * the same order as they exist in the flow specification (i.e., Graph file)
+ * 
+ * @param flowName
+ * @return nodes
+ */
   public String[] getNodesInFlow(String flowName) {
-    // get the flow node for requested Flow and then loop through the
-    // nodes in the flow to create an array of the node names in
-    // the same order as they exist in the flow specification (i.e., Graph file)
+    
     var flow = flows.get(flowName);
     String[] nodes;
     if (flow != null) {

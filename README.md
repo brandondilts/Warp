@@ -56,7 +56,11 @@ unfinished for HW2
 5)develop comments for attributes, and methods in ProgramVisualization.java
 6)develop comments for methods in VisualizationFactory.java
 7)develop comments for methods in WorkLoad.java
-	-this is specific which is listed
+	-setFlowsInDMorder() done
+	-getFlowNamesInOriginalOrder() done
+	-setFlowsInRMorder() done
+	-
+	-
 8)develop comments for methods in Program.java
 	-again, this one has specific requirments.
 
