@@ -50,7 +50,7 @@ Carter Veen:
 
 <p>
 unfinished for HW2
-2) finsih Warp.java(?)
+2) finish Warp.java(?)
 3)develop comments for summary, attributes, and methods in Channels.java
 4)develop comments for attributes, and methods in ChannelAnalysis.java
 5)develop comments for attributes, and methods in ProgramVisualization.java
