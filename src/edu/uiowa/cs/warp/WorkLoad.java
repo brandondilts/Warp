@@ -40,7 +40,10 @@ public class WorkLoad implements ReliabilityParameters {
 
   private Options warpOptions;
 
-
+/**This is a workload object that can be utilized with warpOptions later
+ * 
+ * @param options
+ */
   WorkLoad (Options options) {
     setDefaultParameters();
     warpOptions = new Options(options);

@@ -39,7 +39,7 @@ Files with added JavaDocs
 Below is the break down of work each partner did.
 
 Brandon Dilts:
--
+-part 7) WorkLoad.java - almost finished
 -
 
 Carter Veen:
@@ -56,6 +56,7 @@ unfinished for HW2
 5)develop comments for attributes, and methods in ProgramVisualization.java
 6)develop comments for methods in VisualizationFactory.java
 7)develop comments for methods in WorkLoad.java
+	-constructor done
 	-setFlowsInDMorder() done
 	-getFlowNamesInPriorityOrder() done
 	-
