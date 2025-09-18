@@ -45,11 +45,12 @@ professors code not java doc comment
 	-constructor done
 	-setFlowsInDMorder() done
 	-getFlowNamesInPriorityOrder() done
-	-getFlowNamesInOriginalOrder() done-by accident not needed
+		-getFlowNamesInOriginalOrder() done-by accident not needed
 	-setFlowsInRMorder() done
 	-getNodesInFlow() done
 	-setFlowNamesInOriginalOrder() done
-	-setFlowNamesInPriorityOrder() done
+		-setFlowNamesinPriorityOrder() also done by accident
+	-setFlowsInPriorityOrder() done
 	-getflowpriority done
 	-setFlowPriority done
 	-getFlowDeadline done

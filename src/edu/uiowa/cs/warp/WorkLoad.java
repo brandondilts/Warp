@@ -42,7 +42,7 @@ public class WorkLoad implements ReliabilityParameters {
 
 /**This is a workload object that is built with options and can be utilized with warpOptions later.
  * 
- * @param options
+ * @param options object used with default parameters to construct WorkLoad
  */
   WorkLoad (Options options) {
     setDefaultParameters();
@@ -121,17 +121,17 @@ public class WorkLoad implements ReliabilityParameters {
     return name;
   }
 
-  /**Getter for the private ArrayList<String> flowNamesInPriorityOrder.
+  /**Getter for the private string ArrayList flowNamesInPriorityOrder.
    * 
-   * @return the flowNamesInOriginalOrder which is an ArrayList<String>
+   * @return the flowNamesInOriginalOrder which is an string ArrayList
    */
   public ArrayList<String> getFlowNamesInOriginalOrder() {
     return flowNamesInOriginalOrder;
   }
 
-  /**Getter for private ArrayList<String> flowNamesInPriorityOrder 
+  /**Getter for private string ArrayList flowNamesInPriorityOrder 
    * 
-   * @return the flowNamesInPriorityOrder which is an ArrayList<String>
+   * @return the flowNamesInPriorityOrder which is an string ArrayList
    */
   public ArrayList<String> getFlowNamesInPriorityOrder() {
     return flowNamesInPriorityOrder;
@@ -181,7 +181,7 @@ public class WorkLoad implements ReliabilityParameters {
     this.name = name;
   }
 
-  /**Setter to access and change private ArrayList<String> flowNamesInOriginalOrder
+  /**Setter to access and change private String ArrayList flowNamesInOriginalOrder
    * 
    * @param flowNamesInOriginalOrder the flowNamesInOriginalOrder to set
    */
@@ -189,7 +189,7 @@ public class WorkLoad implements ReliabilityParameters {
     this.flowNamesInOriginalOrder = flowNamesInOriginalOrder;
   }
 
-  /**Setter to access and change private ArrayList<String> flowNamesInPriorityOrder
+  /**Setter to access and change private String ArrayList flowNamesInPriorityOrder
    * 
    * @param flowNamesInPriorityOrder the flowNamesInPriorityOrder to set
    */
@@ -344,17 +344,24 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNode.numTxPerLink;
   }
 
+  /**Make a list of flow objects from FlowMap, sort by index then by priority.
+   * Then make a new flowNamesInPriorityOrder which is an string ArrayList with this 
+   * new order.
+   */
+  
   public void setFlowsInPriorityOrder() {
-    // create a list of Flow objects from the FlowMap using the stream interface.
+	  
+    /** create a list of Flow objects from the FlowMap using the stream interface.*/
     List<Flow> unsortedFlows = flows.values().stream().collect(Collectors.toList());
-    // Now sort by a secondary key, which is index in this case
+    /** Now sort by a secondary key, which is index in this case */
     List<Flow> sortedByIndex = unsortedFlows.stream().sorted(Comparator.comparing(Flow::getIndex))
         .collect(Collectors.toList());
-    // Now sort by primary key, which is priority in this case
+    /** Now sort by primary key, which is priority in this case */
     List<Flow> sortedFlows = sortedByIndex.stream().sorted(Comparator.comparing(Flow::getPriority))
         .collect(Collectors.toList());
-    // Finally, create a new flowNamesInPriorityOrder that contains the flow names in the requested
-    // order
+    /** Finally, create a new flowNamesInPriorityOrder that contains the flow names in the requested
+    *order
+    */ 
     flowNamesInPriorityOrder = new ArrayList<>();
     sortedFlows.forEach((node) -> flowNamesInPriorityOrder.add(node.getName()));
   }
