@@ -49,20 +49,20 @@ Brandon Dilts:
 
 	Which is the exact same issue part 2 was having despite both of them having 
 	comments. I'll need to work that out
-       ^
+       
 -part 7) WorkLoad.java
-	-constructor done
-	-setFlowsInDMorder() done
-	-getFlowNamesInPriorityOrder() done
-		-getFlowNamesInOriginalOrder() done-by accident not needed
-	-setFlowsInRMorder() done
-	-getNodesInFlow() done
-	-setFlowNamesInOriginalOrder() done
-		-setFlowNamesinPriorityOrder() also done by accident
-	-setFlowsInPriorityOrder() done
-	-getflowpriority done
-	-setFlowPriority done
-	-getFlowDeadline done
+	-constructor done \n
+	-setFlowsInDMorder() done \n
+	-getFlowNamesInPriorityOrder() done \n
+		-getFlowNamesInOriginalOrder() done-by accident not needed \n
+	-setFlowsInRMorder() done \n
+	-getNodesInFlow() done \n
+	-setFlowNamesInOriginalOrder() done \n
+		-setFlowNamesinPriorityOrder() also done by accident \n
+	-setFlowsInPriorityOrder() done \n
+	-getflowpriority done \n
+	-setFlowPriority done \n
+	-getFlowDeadline done \n
 	
 
 
@@ -75,9 +75,9 @@ Carter Veen:
 <p>
 unfinished for HW2
 
-3)develop comments for summary, attributes, and methods in Channels.java
-4)develop comments for attributes, and methods in ChannelAnalysis.java
-5)develop comments for attributes, and methods in ProgramVisualization.java.
+3)develop comments for summary, attributes, and methods in Channels.java \n
+4)develop comments for attributes, and methods in ChannelAnalysis.java \n
+5)develop comments for attributes, and methods in ProgramVisualization.java.\n
 
 8)develop comments for methods in Program.java
 	-again, this one has specific requirments.
