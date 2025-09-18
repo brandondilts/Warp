@@ -45,17 +45,15 @@ professors code not java doc comment
 	-constructor done
 	-setFlowsInDMorder() done
 	-getFlowNamesInPriorityOrder() done
-	-
 	-getFlowNamesInOriginalOrder() done-by accident not needed
-	-
 	-setFlowsInRMorder() done
 	-getNodesInFlow() done
 	-setFlowNamesInOriginalOrder() done
 	-setFlowNamesInPriorityOrder() done
 	-getflowpriority done
 	-setFlowPriority done
-	-flowNode.getDeadline() done
-	--need to double check these javaDocs but they are mostly there
+	-getFlowDeadline done
+	
 
 
 Carter Veen:

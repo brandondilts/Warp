@@ -36,7 +36,7 @@ import edu.uiowa.cs.warp.Visualizable.SystemVisualizations;
  */
 
 /**
- * public warp class that brings all warp functionality
+ * Public warp class that brings all warp functionality.
  */
 public class Warp {
 	

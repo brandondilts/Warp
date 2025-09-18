@@ -40,7 +40,7 @@ public class WorkLoad implements ReliabilityParameters {
 
   private Options warpOptions;
 
-/**This is a workload object that can be utilized with warpOptions later
+/**This is a workload object that is built with options and can be utilized with warpOptions later.
  * 
  * @param options
  */
@@ -123,7 +123,7 @@ public class WorkLoad implements ReliabilityParameters {
 
   /**Getter for the private ArrayList<String> flowNamesInPriorityOrder.
    * 
-   * @return the flowNamesInOriginalOrder
+   * @return the flowNamesInOriginalOrder which is an ArrayList<String>
    */
   public ArrayList<String> getFlowNamesInOriginalOrder() {
     return flowNamesInOriginalOrder;
@@ -131,7 +131,7 @@ public class WorkLoad implements ReliabilityParameters {
 
   /**Getter for private ArrayList<String> flowNamesInPriorityOrder 
    * 
-   * @return the flowNamesInPriorityOrder
+   * @return the flowNamesInPriorityOrder which is an ArrayList<String>
    */
   public ArrayList<String> getFlowNamesInPriorityOrder() {
     return flowNamesInPriorityOrder;
@@ -309,8 +309,8 @@ public class WorkLoad implements ReliabilityParameters {
 
   /**Returns integer flow priority given a flowName
    * 
-   * @param flowName
-   * @return flowNode.getPriority()
+   * @param flowName string who priority you desire
+   * @return flowNode.getPriority() priority of flowName
    */
   
   public Integer getFlowPriority(String flowName) {
@@ -323,10 +323,10 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNode.getPeriod();
   }
 
-  /**getter to access the deadline a specific string flowName has
+  /**Getter to access the deadline a specific string flowName has.
    * 
-   * @param flowName flow whos deadline you want to retrieve
-   * @return flowNode.getDeadline() this is the flow's deadline
+   * @param flowName flow who's deadline you want to retrieve.
+   * @return flowNode.getDeadline() this is the flow's deadline.
    */
   
   public Integer getFlowDeadline(String flowName) {
@@ -681,8 +681,8 @@ public class WorkLoad implements ReliabilityParameters {
  * nodes in the flow to create an array of the node names in
  * the same order as they exist in the flow specification (i.e., Graph file)
  * 
- * @param flowName
- * @return nodes
+ * @param flowName string specifying what flow's nodes you want to retrieve
+ * @return nodes a StringList of the nodes from the flow in question.
  */
   public String[] getNodesInFlow(String flowName) {
     
