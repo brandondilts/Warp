@@ -40,7 +40,16 @@ Below is the break down of work each partner did.
 
 Brandon Dilts:
 -part 2) pretty much finished. Get one issue but i think its a problem with the 
-professors code not java doc comment
+	professors code not java doc comment
+
+-part 6) VisualizationFactory.java is commented. But it has one issue with 
+
+	"C:\Users\ddilt\git\cs2820-bdilts\src\edu\uiowa\cs\warp\VisualizationFactory.java:14: warning: use of default constructor, which does not provide a comment
+	public class VisualizationFactory {"
+
+	Which is the exact same issue part 2 was having despite both of them having 
+	comments. I'll need to work that out
+       ^
 -part 7) WorkLoad.java
 	-constructor done
 	-setFlowsInDMorder() done
@@ -68,8 +77,8 @@ unfinished for HW2
 
 3)develop comments for summary, attributes, and methods in Channels.java
 4)develop comments for attributes, and methods in ChannelAnalysis.java
-5)develop comments for attributes, and methods in ProgramVisualization.java
-6)develop comments for methods in VisualizationFactory.java	
+5)develop comments for attributes, and methods in ProgramVisualization.java.
+
 8)develop comments for methods in Program.java
 	-again, this one has specific requirments.
 
