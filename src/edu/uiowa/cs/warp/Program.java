@@ -60,7 +60,10 @@ public class Program implements SystemAttributes {
     faultModel = warpOptions.getFaultModel();
     }
   }
-
+/**Getter for private WorkLoad workLoad;
+ * 
+ * @return workLoad object from class to provide basic WARP file management functions
+ */
   public WorkLoad toWorkLoad() {
     return workLoad;
   }
@@ -1144,6 +1147,11 @@ public class Program implements SystemAttributes {
     scheduleBuilt = schedule;
   }
 
+  /**Getter for the private ProgramSchedule scheduleBuilt
+   * 
+   * @return scheduleBuilt Is the private variable that is returned showing schedule when it is called
+   */
+  
   public ProgramSchedule getSchedule() {
     return scheduleBuilt;
   }
@@ -1204,17 +1212,29 @@ public class Program implements SystemAttributes {
     return workLoad.getNumFaults();
   }
 
+  /**Get the mapping from node names to index in schedule
+   * 
+   * @return nodeIndexMap Mapping from node name to index in schedule
+   */
+  
   public HashMap<String, Integer> getNodeMapIndex() {
-    var orderedNodes = workLoad.getNodeNamesOrderedAlphabetically(); // create an array of node
-                                                                     // names
-    // sorted alphabetically
-    var nodeIndexMap = new HashMap<String, Integer>(); // create a new mapping from node names to
-                                                       // index in schedule
-    // table
+	/**create an array of node names*/
+    var orderedNodes = workLoad.getNodeNamesOrderedAlphabetically(); 
+                                                                     
+    /** sorted alphabetically. Create a new mapping from node names to index in schedule
+     * 
+     */
+    var nodeIndexMap = new HashMap<String, Integer>(); 
+                                                       
+    /** table*/
     var nNodes = orderedNodes.length;
-    for (int index = 0; index < nNodes; index++) { // set up the node to index mapping
+    
+    /**set up the node to index mapping
+     */
+    for (int index = 0; index < nNodes; index++) { 
       var name = orderedNodes[index];
-      nodeIndexMap.put(name, index); // add name, index mapping to NodeIndex map
+      /**add name, index mapping to NodeIndex map */
+      nodeIndexMap.put(name, index); 
     }
     return nodeIndexMap;
   }

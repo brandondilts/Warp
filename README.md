@@ -39,8 +39,7 @@ Files with added JavaDocs
 Below is the break down of work each partner did.
 
 Brandon Dilts:
--part 2) pretty much finished. Get one issue but i think its a problem with the 
-	professors code not java doc comment
+-part 2) pretty much finished. Get one issue but i think its a problem with the professor's code not java doc comment
 
 -part 6) VisualizationFactory.java is commented. But it has one issue with 
 
@@ -51,20 +50,23 @@ Brandon Dilts:
 	comments. I'll need to work that out
        
 -part 7) WorkLoad.java
-	-constructor done\n
-	-setFlowsInDMorder() done\n
-	-getFlowNamesInPriorityOrder() done\n
-		-getFlowNamesInOriginalOrder() done-by accident not needed\n
-	-setFlowsInRMorder() done\n
-	-getNodesInFlow() done\n
-	-setFlowNamesInOriginalOrder() done\n
-		-setFlowNamesinPriorityOrder() also done by accident\n
-	-setFlowsInPriorityOrder() done\n
-	-getflowpriority done\n
-	-setFlowPriority done\n
-	-getFlowDeadline done\n
+	-constructor done
+	-setFlowsInDMorder() done
+	-getFlowNamesInPriorityOrder() done
+		-getFlowNamesInOriginalOrder() done-by accident not needed
+	-setFlowsInRMorder() done
+	-getNodesInFlow() done
+	-setFlowNamesInOriginalOrder() done
+		-setFlowNamesinPriorityOrder() also done by accident
+	-setFlowsInPriorityOrder() done
+	-getflowpriority done
+	-setFlowPriority done
+	-getFlowDeadline done
 	
+-part 8) Program.java looks good.
 
+I'll go back over all of these and give them another pass over and make additional 
+comments within each method if necessary
 
 Carter Veen:
 -
@@ -75,13 +77,8 @@ Carter Veen:
 <p>
 unfinished for HW2
 
-3)develop comments for summary, attributes, and methods in Channels.java\n
-4)develop comments for attributes, and methods in ChannelAnalysis.java\n
-5)develop comments for attributes, and methods in ProgramVisualization.java.\n
-
-8)develop comments for methods in Program.java
-	-again, this one has specific requirments.
-
-
+3)develop comments for summary, attributes, and methods in Channels.java
+4)develop comments for attributes, and methods in ChannelAnalysis.java
+5)develop comments for attributes, and methods in ProgramVisualization.java.
 
 <br>
