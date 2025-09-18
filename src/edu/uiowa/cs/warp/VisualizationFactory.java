@@ -102,6 +102,12 @@ public class VisualizationFactory {
     return viz;
   }
 
+  /**This is a method that takes an abstract visualization that was create with either createSystemVisualization
+   * or create WorkLoadVisualization and actually displays it.
+   * 
+   * @param viz The visualization that was created earlier.
+   */
+  
   private static void executeVisualizations(Visualization viz) {
     if (viz != null) {
       Options options = viz.getOptions();
@@ -112,6 +118,14 @@ public class VisualizationFactory {
     }
   }
 
+/**Creates visualization by taking in a WorkLoad workload to extend functionality
+ * and WorkLoadVisualizations choice.
+ *   
+ * @param workload Object that builds the nodes and flows described in the description file 
+ * @param choice A WorkLoadVisualization which is an enumerated class with possible visual choices
+ * @return viz Which is the visualization desired as an abstract class
+ */
+  
   private static Visualization createWorkLoadVisualization(WorkLoad workload, WorkLoadVisualizations choice) {
     Visualization viz = null;
     /* create the requested visualization */
@@ -140,6 +154,15 @@ public class VisualizationFactory {
     return viz;
   }
 
+  /**Creates visualization by taking in a warpinterface warp to extend functionality
+   * and SystemVisualizations choice.
+   * 
+   * 
+   * @param warp A warp interface that extends all functionality to other classes
+   * @param choice A SystemVisualization enumeration class that defines different visualization types
+   * @return viz The returned visualization determined by functionality and design requirements
+   */
+  
   private static Visualization createSystemVisualization(WarpInterface warp, SystemVisualizations choice) {
     Visualization viz = null;
     switch (choice) { // select the requested visualization
