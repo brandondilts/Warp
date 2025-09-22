@@ -13,28 +13,35 @@ package edu.uiowa.cs.warp;
  *
  */
 public class ChannelAnalysis {
-  /**Initialized program from program.java with initialized schdule and more  */
+
+/**
+ * Schedule of WARP program
+ */
   private Program program;
-  /**Made from programschedule.java that extends table, makes a schedule table */
+  /**
+   * Table for schedule of WARP program
+   */
   private ProgramSchedule programTable;
-  /**Boolean value that gets set false by ChannelAnalysis if there isn't a conflict  */
+  /**
+   * Determines if a conflict exists
+   */
   private Boolean conflictExists;
 
-  
-  /**Gets initializes this program to grab warp.getprogram as set its programTable
-   * equal to program.getSchedule
+  /**
+   * Allows for a Channel analysis of the WARP program
    * 
-   * @param warp interface that extends functionality to other classes
+   * @param warp The WARP program
    */
   ChannelAnalysis(WarpInterface warp) {
     this.program = warp.getProgram();
     this.programTable = program.getSchedule();
     conflictExists = false;
   }
-  
-  /**Getter for private Boolean conflictExists. 
-   *
-   * @return conflictExists Boolean value that returns false if there is no conflict
+
+  /**
+   * Checks to see if there is a channel conflict
+   * 
+   * @return true if there is a conflict, false if there isn't
    */
   public Boolean isChannelConflict() {
     return conflictExists;
