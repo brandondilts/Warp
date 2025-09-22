@@ -254,7 +254,7 @@ public class WorkLoad implements ReliabilityParameters {
     flowNode.linkTxAndTotalCost.add(DEFAULT_TX_NUM);
   }
 
-/**Retrieves flow priority
+/**Retrieves flow priority of a flow and node
  * 
  * @param flowName string that contains name of flow
  * @param nodeName string that contains name of node
@@ -269,7 +269,8 @@ public class WorkLoad implements ReliabilityParameters {
     while (nodes.hasNext()) {
       var node = nodes.next();
       if (node.getName() == nodeName) {
-        priority = node.getPriority(); // found the src node, set its index
+    	/**Found the src node, set its index */
+        priority = node.getPriority(); 
         break;
       }
     }
@@ -307,7 +308,7 @@ public class WorkLoad implements ReliabilityParameters {
     return flowNode.index;
   }
 
-  /**Returns integer flow priority given a flowName
+  /**Returns integer flow priority given just a flowName
    * 
    * @param flowName string who priority you desire
    * @return flowNode.getPriority() priority of flowName
@@ -698,12 +699,15 @@ public class WorkLoad implements ReliabilityParameters {
     if (flow != null) {
       nodes = new String[flow.nodes.size()];
       for (int i = 0; i < nodes.length; i++) {
-        var node = flow.nodes.get(i); // get the node from the arrayList
-        nodes[i] = node.getName(); // get the name and store it in the array
+    	/**Get the node from the arrayList  */
+        var node = flow.nodes.get(i); 
+        /**Get the name and store it in the array  */
+        nodes[i] = node.getName(); 
       }
 
     } else {
-      nodes = new String[0]; // return empty array
+      /**Return empty array */
+      nodes = new String[0]; 
       System.out.printf("\n\t Warning! No Flow with name %s.\n", flowName);
     }
     return nodes;
