@@ -52,7 +52,7 @@ Carter Veen:
 <br>
 
 <p>
-unfinished for HW2
+Finished for HW2
 
 3)develop comments for summary, attributes, and methods in Channels.java
 4)develop comments for attributes, and methods in ChannelAnalysis.java
