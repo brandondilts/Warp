@@ -13,12 +13,31 @@ package edu.uiowa.cs.warp;
  */
 public class ProgramVisualization extends Visualization {
 
+/**
+ * Suffix for output files
+ */
   private static final String SOURCE_SUFFIX = ".dsl";
+  /**
+   * Table for schedule of WARP program
+   */
   private ProgramSchedule sourceCode;
+  /**
+   * Schedule of WARP program
+   */
   private Program program;
+  /**
+   * Determines if the deadlines for all flows are met
+   */
   private Boolean deadlinesMet;
+  /**
+   * Options object to allow system to function
+   */
   private Options warpOptions;
 
+  /**
+   * Allows for the setup for the visualization of the WARP program
+   * @param warp The WARP Program
+   */
   ProgramVisualization(WarpInterface warp) {
     super(warp, SOURCE_SUFFIX);
     this.program = warp.getProgram();
@@ -27,11 +46,20 @@ public class ProgramVisualization extends Visualization {
     this.warpOptions = warp.getOptions();
   }
 
+  /**
+   * Displays the VIsualization of the WARP Program
+   */
   @Override
   protected GuiWindow displayVisualization() {
     return new GuiWindow(warpOptions, createTitle(), createColumnHeader(), createVisualizationData());
   }
 
+  /**
+   * Creates a header for the visualization.
+   * Includes the program name, scheduler name, 
+   * number of faults, min packet reception rate, 
+   * end to end reliability, and number of channels
+   */
   @Override
   protected Description createHeader() {
     Description header = new Description();
@@ -49,6 +77,10 @@ public class ProgramVisualization extends Visualization {
     return header;
   }
 
+  /**
+   * Creates a footer for the Visualization.
+   * States whether or not all flows meet their deadlines
+   */
   @Override
   protected Description createFooter() {
     Description footer = new Description();
@@ -63,7 +95,10 @@ public class ProgramVisualization extends Visualization {
     return footer;
   }
 
-
+  /**
+   * Creates Headers for each of the columns in the Visualization.
+   * First column header is "Time Slot", and the rest are the node names
+   */
   @Override
   protected String[] createColumnHeader() {
     var orderedNodes = program.toWorkLoad().getNodeNamesOrderedAlphabetically();
@@ -76,6 +111,9 @@ public class ProgramVisualization extends Visualization {
     return columnNames;
   }
 
+  /**
+   * Sets up the data to be displayed in each of the rows and columns in the Visualization
+   */
   @Override
   protected String[][] createVisualizationData() {
     if (visualizationData == null) {
@@ -93,6 +131,10 @@ public class ProgramVisualization extends Visualization {
     return visualizationData;
   }
 
+  /**
+   * Creates a title to be used in the Header of the Visualization
+   * @return States the name of the program the visualization is for
+   */
   private String createTitle() {
     return String.format("WARP program for graph %s\n", program.getName());
   }
