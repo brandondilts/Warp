@@ -40,6 +40,7 @@ Below is the break down of work each partner did.
 
 Brandon Dilts:
 -part 2) Warp.java
+-part 4) ChannelAnalysis.java
 -part 6) VisualizationFactory.java 
 -part 7) WorkLoad.java
 -part 8) Program.java
@@ -55,7 +56,6 @@ Carter Veen:
 unfinished for HW2
 
 3)develop comments for summary, attributes, and methods in Channels.java
-4)develop comments for attributes, and methods in ChannelAnalysis.java
 5)develop comments for attributes, and methods in ProgramVisualization.java.
 
 <br>

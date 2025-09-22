@@ -6,9 +6,10 @@ import java.util.Arrays;
 import java.util.HashMap;
 
 
-/**
+/**Program class to initialize schedule, I think.
+ * 
  * @author sgoddard
- *
+ * @version 2.0 Fall 2025
  */
 // Old Scheduler Worked as class Scheduler{} on Feb 17
 public class Program implements SystemAttributes {

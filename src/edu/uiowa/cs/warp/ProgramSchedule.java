@@ -1,4 +1,5 @@
 package edu.uiowa.cs.warp;
+/**ProgramSchedule class that extends table functionality */
 
 public class ProgramSchedule extends Table<String,InstructionTimeSlot> {
 
