@@ -39,34 +39,11 @@ Files with added JavaDocs
 Below is the break down of work each partner did.
 
 Brandon Dilts:
--part 2) pretty much finished. Get one issue but i think its a problem with the professor's code not java doc comment
-
--part 6) VisualizationFactory.java is commented. But it has one issue with 
-
-	"C:\Users\ddilt\git\cs2820-bdilts\src\edu\uiowa\cs\warp\VisualizationFactory.java:14: warning: use of default constructor, which does not provide a comment
-	public class VisualizationFactory {"
-
-	Which is the exact same issue part 2 was having despite both of them having 
-	comments. I'll need to work that out
-       
+-part 2) Warp.java
+-part 6) VisualizationFactory.java 
 -part 7) WorkLoad.java
-	-constructor done
-	-setFlowsInDMorder() done
-	-getFlowNamesInPriorityOrder() done
-		-getFlowNamesInOriginalOrder() done-by accident not needed
-	-setFlowsInRMorder() done
-	-getNodesInFlow() done
-	-setFlowNamesInOriginalOrder() done
-		-setFlowNamesinPriorityOrder() also done by accident
-	-setFlowsInPriorityOrder() done
-	-getflowpriority done
-	-setFlowPriority done
-	-getFlowDeadline done
-	
--part 8) Program.java looks good.
+-part 8) Program.java
 
-I'll go back over all of these and give them another pass over and make additional 
-comments within each method if necessary
 
 Carter Veen:
 -
