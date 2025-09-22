@@ -46,11 +46,16 @@ Brandon Dilts:
 
 
 Carter Veen:
--part 3) Channels.java
--part 4) ChannelAnalysis.java
--part 5) ProgramVisualization.java
+-
+-
 
 <br>
 
 <p>
+Finished for HW2
+
+3)develop comments for summary, attributes, and methods in Channels.java
+4)develop comments for attributes, and methods in ChannelAnalysis.java
+5)develop comments for attributes, and methods in ProgramVisualization.java.
+
 <br>
