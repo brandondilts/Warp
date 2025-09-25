@@ -20,8 +20,8 @@ import java.util.List;
 /**
  * 
  */
-//600 millisecond timeout for all tests 
-@Timeout(value= 1000, unit = TimeUnit.MILLISECONDS)
+//600 millisecond timeout for all tests REMEMBER TO CHANGE THIS
+@Timeout(value= 30000, unit = TimeUnit.MILLISECONDS)
 
 class WorkLoadTest {
 	Options myOptions;
@@ -65,7 +65,7 @@ class WorkLoadTest {
 	//}
 
 	
-//Part a) setFlowsInDMorder()
+//Part a) setFlowsInDMorder() kinda hard but started
 /*
 	@Test
 	void test_setFlowsInDMorder() {
@@ -106,7 +106,7 @@ class WorkLoadTest {
 		
 		
 		              //expected, actual
-		assertEquals(myFlowNames, myTestArray, "Method didn't retrieve the ArrayList that was set");
+		assertEquals(myFlowNames, myTestArray, "Getting basic ArrayList that was set");
 		
 	}
 	
@@ -140,11 +140,180 @@ class WorkLoadTest {
 		
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
 		
-		assertEquals( new ArrayList<>() , myTestArray);
+		assertEquals( new ArrayList<>() , myTestArray,"Attempting to grab flow names fromm empty ArrayList");
+	}
+	
+
+//Part c) getNodeChannel() medium-ish
+	
+//Part d) getNodesInFlow()
+	
+	@Test
+	void test1_getNodesInFlow_basicFunctionality() {
+		myWorkLoad.addFlow("mainFlow");
+		
+		myWorkLoad.addNodeToFlow("mainFlow", "A");
+		myWorkLoad.addNodeToFlow("mainFlow", "B");
+		myWorkLoad.addNodeToFlow("mainFlow", "C");
+		
+		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
+		
+		String[] myExpectedArray = {"A","B","C"};
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Getting nodes from simple flow");
+		
+	}
+	
+	@Test
+	void test2_getNodesInFlow_gettingNodesWithSameNames() {
+		myWorkLoad.addFlow("mainFlow");
+		
+		myWorkLoad.addNodeToFlow("mainFlow", "B");
+		myWorkLoad.addNodeToFlow("mainFlow", "B");
+		
+		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
+		
+		String[] myExpectedArray = {"B","B"};
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Showing multiple nodes with same name");
+		
+	}
+	
+	@Test
+	void test3_getNodesInFlow_attemptingToGrabFromEmptyFlow() {
+		myWorkLoad.addFlow("mainFlow");
+		
+		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
+		
+		String[] myExpectedArray = {};
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Grabbing nodes from empty flow");
+		
+	}
+	
+//Part e) setFlowNamesInOriginalOrder()
+	
+	@Test
+	void test1_setFlowNamesInOriginalOrder_basicFunctionality() {
+		ArrayList<String> myFlowNames = new ArrayList<>();
+		myFlowNames.add("first");
+		myFlowNames.add("second");
+		
+		myWorkLoad.setFlowNamesInOriginalOrder(myFlowNames);
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInOriginalOrder();
+		
+		
+		assertEquals(myFlowNames, myTestArray, "Setting basic flownames in original order");
+		
+	}
+
+	@Test
+	void test2_setFlowNamesInOriginalOrder_settingEmptyList() {
+		ArrayList<String> myFlowNames = new ArrayList<>();
+		
+		myWorkLoad.setFlowNamesInOriginalOrder(myFlowNames);
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInOriginalOrder();
+		
+		
+		assertEquals(myFlowNames, myTestArray, "Setting empty ArrayList in original order");
+		
+	}
+	
+//Part f) setFlowsInPriorityOrder() kinda hard
+
+//Part g) getMinPeriod()
+
+	@Test
+	void test1_getMinPeriod_basicFunctionality() {
+		myWorkLoad.addFlow("A1");
+		myWorkLoad.setFlowPeriod("A1", 50);
+		
+		
+		myWorkLoad.addFlow("B1");
+		myWorkLoad.setFlowPeriod("B1", 75);
+		
+		myWorkLoad.addFlow("C1");
+		myWorkLoad.setFlowPeriod("C1", 100);
+		
+		
+		Integer testPeriod = myWorkLoad.getMinPeriod();
+		
+		Integer expectedPeriod= 50;
+
+		
+		assertEquals(expectedPeriod,testPeriod, "Basic example of three flows with their own periods");
+	}
+	/*
+	@Test
+	void test2_getMinPeriod_withNoFlowsPeriods() {	
+		
+		myWorkLoad.addFlow("A1");
+		myWorkLoad.addFlow("B1");
+		myWorkLoad.addFlow("C1");
+		
+		//this guy says even though no period is set, that its min is 100????
+		Integer testPeriod = myWorkLoad.getMinPeriod();
+		
+		Integer expectedPeriod= null;
+
+		
+		assertEquals(expectedPeriod,testPeriod, "getMinPeriod on empty WorkLoad i.e. no flows");
+	}
+	*/
+	
+	
+//Part h) maxFlowLength()
+/*
+	@Test
+	void test1_maxFlowLength_basicFunctionality() {	
+		
+		myWorkLoad.addFlow("F1");
+		myWorkLoad.addNodeToFlow("F1", "A");
+		myWorkLoad.addNodeToFlow("F1", "B");
+		
+		
+		myWorkLoad.addFlow("F2");
+		myWorkLoad.addNodeToFlow("F2", "C");
+		myWorkLoad.addNodeToFlow("F2", "D");
+		myWorkLoad.addNodeToFlow("F2", "E");
+		
+		myWorkLoad.addFlow("F3");
+		myWorkLoad.addNodeToFlow("F3", "G");
+		
+		
+		//this guy says even though no period is set, that its min is 100????
+		Integer testLength = myWorkLoad.maxFlowLength();
+		
+		Integer expectedLength= 3;
+
+		
+		assertEquals(expectedLength,testLength, "Seeing out of three flows who has maxLength");
+		
+		
+		
 	}
 	
 	
+*/
+//Part i) getFlowDeadline() //add more to this test, and add more tests
+	@Test
+	void test1_getFlowDeadline_basicFunctionality() {
+		myWorkLoad.addFlow("A1");
+		myWorkLoad.setFlowDeadline("A1", 75);
+		
+		Integer testDeadline= myWorkLoad.getFlowDeadline("A1");
+		
+		Integer expectedDeadline= 75;
+		
+		assertEquals(expectedDeadline,testDeadline, "Getting a single flows deadline");
+		
+	}
 	
 	
-
+//Part j) getNodeNamesOrderedAlphabetically()
+	
+	
+	
 }

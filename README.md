@@ -60,12 +60,21 @@ respectively.
 Below is the break down of work each partner did.
 
 Brandon Dilts
--
+-3) part a. setFlowsINDMorder()---getting close
 -3) part b. getFlowNamesInPriorityOrder()
+-3) part d. getNodesInFlow()
+-3) part e. setFlowNamesInOriginalOrder()
+-3) part f. setFlowsInPriorityOrder()---similar to part a, once i get that one this'll be easy
+-3) part g. getMindPeriod
+-3) part h. getMindPeriod()---almost there
+-3) part i. getFlowDeadline---need to make improvments and more tests but works
 -
 
 Carter Veen
 -
 - 
+
+
+still need: getNodeNamesOrderedAlphabetically(), and all of Channels.java
 
 <br>
