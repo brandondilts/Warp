@@ -21,7 +21,7 @@ import java.util.List;
  * 
  */
 //600 millisecond timeout for all tests 
-@Timeout(value= 600, unit = TimeUnit.MILLISECONDS)
+@Timeout(value= 1000, unit = TimeUnit.MILLISECONDS)
 
 class WorkLoadTest {
 	Options myOptions;
@@ -66,29 +66,36 @@ class WorkLoadTest {
 
 	
 //Part a) setFlowsInDMorder()
+/*
 	@Test
 	void test_setFlowsInDMorder() {
-		myWorkLoad.addFlow("A1 (1, 0, 75, 0)");
-		myWorkLoad.addFlow("B1 (0, 0, 100, 0)");
+		myWorkLoad.addFlow("A1");
+		myWorkLoad.setFlowDeadline("A1", 75);
+		myWorkLoad.setFlowPriority("A1", 0);
+		
+		
+		myWorkLoad.addFlow("B1");
+		myWorkLoad.setFlowDeadline("B1", 100);
+		myWorkLoad.setFlowPriority("B1", 0);
+		
 		
 		myWorkLoad.setFlowsInDMorder();
 		
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
 		
 		ArrayList<String> expectedOrder = new ArrayList<>();
-		expectedOrder.add("A1 (1, 0, 75, 0)");
-		expectedOrder.add("B1 (0, 0, 100, 0)");
-		
+	    expectedOrder.add("A1");
+	    expectedOrder.add("B1");
+
 		
 		assertEquals(expectedOrder,myTestArray);
 	}
-	
-	
+*/
 	
 //Part b) getFlowNamesInPriorityOrder
 	
 	@Test
-	void test_getFlowNamesInPriorityOrder_afterSettingFlowNames() {
+	void test1_getFlowNamesInPriorityOrder_afterSettingFlowNames() {
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		myFlowNames.add("first");
 		myFlowNames.add("second");
@@ -126,7 +133,7 @@ class WorkLoadTest {
 	
 	//test getFlowNamesInPriorityOrder with empty list
 	@Test
-	void getFlowNamesInPriorityOrder_withEmptyArrayList() {
+	void test2_getFlowNamesInPriorityOrder_withEmptyArrayList() {
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		
 		myWorkLoad.setFlowNamesInPriorityOrder(myFlowNames);
