@@ -1,0 +1,120 @@
+/**
+ * 
+ */
+package edu.uiowa.cs.warp;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.ArrayList;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import org.junit.jupiter.api.Timeout;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * 
+ */
+//600 millisecond timeout for all tests 
+@Timeout(value= 600, unit = TimeUnit.MILLISECONDS)
+
+class WorkLoadTest {
+	Options myOptions;
+	WorkLoad myWorkLoad;
+		
+	
+	/**
+	 * @throws java.lang.Exception
+	 */
+	@BeforeAll
+	static void setUpBeforeClass() throws Exception {
+	}
+
+	/**
+	 * @throws java.lang.Exception
+	 */
+	@AfterAll
+	static void tearDownAfterClass() throws Exception {
+	}
+
+	/**
+	 * @throws java.lang.Exception
+	 */
+	@BeforeEach
+	void setUp() throws Exception {
+		myOptions= new Options();
+		myWorkLoad= new WorkLoad(myOptions);
+	}
+
+	/**
+	 * @throws java.lang.Exception
+	 */
+	@AfterEach
+	void tearDown() throws Exception {
+	}
+
+	//@Test
+	//void test() {
+	//	fail("Not yet implemented");
+	//}
+	
+	
+	@Test
+	void testGetFlowNamesInPriorityOrder() {
+		ArrayList<String> myFlowNames = new ArrayList<>();
+		myFlowNames.add("first");
+		myFlowNames.add("second");
+		
+		myWorkLoad.setFlowNamesInPriorityOrder(myFlowNames);
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		
+		              //expected, actual
+		assertEquals(myFlowNames, myTestArray);
+		
+	}
+	
+	
+	//Example in class to see how we would use assertNotEquals
+	/*
+	@Test
+	void shouldFail_when_GetFlowNamesInPriorityOrder_isDifferent() {
+		ArrayList<String> myFlowNames = new ArrayList<>();
+		myFlowNames.add("first");
+		myFlowNames.add("second");
+		
+		ArrayList<String> myIncorrectFlowNames = new ArrayList<>();
+		myFlowNames.add("wrong first");
+		myFlowNames.add("wrong second");
+		
+		myWorkLoad.setFlowNamesInPriorityOrder(myIncorrectFlowNames);
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		assertNotEquals(myFlowNames, myTestArray);	
+	}
+	*/
+	
+	
+	//test getFlowNamesInPriorityOrder with empty list
+	@Test
+	void getFlowNamesInPriorityOrder_withEmptyArrayList() {
+		ArrayList<String> myFlowNames = new ArrayList<>();
+		
+		myWorkLoad.setFlowNamesInPriorityOrder(myFlowNames);
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		assertEquals( new ArrayList<>() , myTestArray);
+	}
+	
+	
+	
+	
+
+}

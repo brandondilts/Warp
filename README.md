@@ -53,4 +53,17 @@ Carter Veen:
 <br>
 
 <p>
+HW3-Oct 7: Created HW3 branch and worked with partner to create Junit tests for
+WorkLoad.java and Channel.java in the test files WorkLoadTest.java and ChannelsTest.java
+respectively.
+
+Below is the break down of work each partner did.
+
+Brandon Dilts
+-3) part b. getFlowNamesInPriorityOrder() finished
+
+Carter Veen
+-
+- 
+
 <br>
