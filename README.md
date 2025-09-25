@@ -60,7 +60,9 @@ respectively.
 Below is the break down of work each partner did.
 
 Brandon Dilts
--3) part b. getFlowNamesInPriorityOrder() finished
+-
+-3) part b. getFlowNamesInPriorityOrder()
+-
 
 Carter Veen
 -

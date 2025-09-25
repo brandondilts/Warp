@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import java.util.concurrent.TimeUnit;
 
+import java.util.List;
 /**
  * 
  */
@@ -48,6 +49,7 @@ class WorkLoadTest {
 	void setUp() throws Exception {
 		myOptions= new Options();
 		myWorkLoad= new WorkLoad(myOptions);
+		
 	}
 
 	/**
@@ -61,10 +63,32 @@ class WorkLoadTest {
 	//void test() {
 	//	fail("Not yet implemented");
 	//}
+
 	
+//Part a) setFlowsInDMorder()
+	@Test
+	void test_setFlowsInDMorder() {
+		myWorkLoad.addFlow("A1 (1, 0, 75, 0)");
+		myWorkLoad.addFlow("B1 (0, 0, 100, 0)");
+		
+		myWorkLoad.setFlowsInDMorder();
+		
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		ArrayList<String> expectedOrder = new ArrayList<>();
+		expectedOrder.add("A1 (1, 0, 75, 0)");
+		expectedOrder.add("B1 (0, 0, 100, 0)");
+		
+		
+		assertEquals(expectedOrder,myTestArray);
+	}
+	
+	
+	
+//Part b) getFlowNamesInPriorityOrder
 	
 	@Test
-	void testGetFlowNamesInPriorityOrder() {
+	void test_getFlowNamesInPriorityOrder_afterSettingFlowNames() {
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		myFlowNames.add("first");
 		myFlowNames.add("second");
@@ -75,7 +99,7 @@ class WorkLoadTest {
 		
 		
 		              //expected, actual
-		assertEquals(myFlowNames, myTestArray);
+		assertEquals(myFlowNames, myTestArray, "Method didn't retrieve the ArrayList that was set");
 		
 	}
 	
@@ -99,7 +123,6 @@ class WorkLoadTest {
 		assertNotEquals(myFlowNames, myTestArray);	
 	}
 	*/
-	
 	
 	//test getFlowNamesInPriorityOrder with empty list
 	@Test
