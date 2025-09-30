@@ -353,7 +353,7 @@ class WorkLoadTest {
 		//WHERE THE FUCK DOES THIS ABC COME FROM????
 		//String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
 		
-		assertEquals(expectedLength,testLength, "Seeing out of three flows who has maxLength");
+		assertEquals(expectedLength,testLength, "Seeing maxLength with no nodes added");
 			
 	}
 */
@@ -391,6 +391,7 @@ class WorkLoadTest {
 		assertEquals(expectedDeadline,testDeadline, "Grabbing a deadline when multiple flows present");
 		
 	}
+	
 	/*Okay, In SchedulableObjects.java, I found these.
 	 * 
 	 * private static final Integer DEFAULT_PERIOD = 100; 
@@ -398,7 +399,6 @@ class WorkLoadTest {
 	 * 
 	 * So period and deadline get defaulted to 100 when nothing is set by users
 	 */
-	
 	@Test
 	void test3_getFlowDeadline_whenNoDeadlineSet() {
 		myWorkLoad.addFlow("A1");
