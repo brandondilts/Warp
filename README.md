@@ -62,11 +62,12 @@ Below is the break down of work each partner did.
 Brandon Dilts
 -3) part a. setFlowsINDMorder()---getting close
 -3) part b. getFlowNamesInPriorityOrder()
+-3) part c. getNodeChannel()
 -3) part d. getNodesInFlow()
 -3) part e. setFlowNamesInOriginalOrder()
 -3) part f. setFlowsInPriorityOrder()---similar to part a, once i get that one this'll be easy
--3) part g. getMindPeriod
--3) part h. getMindPeriod()---almost there
+-3) part g. getMinPeriod()
+-3) part h. maxFlowLength()---started
 -3) part i. getFlowDeadline---need to make improvments and more tests but works
 -3) part j. getNodeNamesOrderedAlphabetically() started. getting funky ABC randomly added
 
