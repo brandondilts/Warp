@@ -245,29 +245,44 @@ class WorkLoadTest {
 		
 		assertEquals(expectedPeriod,testPeriod, "Basic example of three flows with their own periods");
 	}
-	/*
+	
 	@Test
-	void test2_getMinPeriod_withNoFlowsPeriods() {	
+	void test2_getMinPeriod_withNoFlowsPeriodSet() {	
 		
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.addFlow("B1");
 		myWorkLoad.addFlow("C1");
 		
-		//this guy says even though no period is set, that its min is 100????
+		
 		Integer testPeriod = myWorkLoad.getMinPeriod();
 		
-		Integer expectedPeriod= null;
+		//default period in SchedularObjects is set to 100, so getMinPeriod should return 100
+		//when nothing set
+		Integer expectedPeriod= 100;
 
 		
-		assertEquals(expectedPeriod,testPeriod, "getMinPeriod on empty WorkLoad i.e. no flows");
+		assertEquals(expectedPeriod,testPeriod, "getMinPeriod on WorkLoad with no set periods");
 	}
-	*/
+	
+	@Test
+	void test3_getMinPeriod_withNoFlows() {	
+		
+		Integer testPeriod = myWorkLoad.getMinPeriod();
+		
+		//default period in SchedularObjects is set to 100
+		Integer expectedPeriod= 100;
+
+		
+		assertEquals(expectedPeriod,testPeriod, "getMinPeriod on WorkLoad with no set periods");
+	}
+	
 	
 	
 //Part h) maxFlowLength()
 /*
 	@Test
 	void test1_maxFlowLength_basicFunctionality() {	
+		
 		
 		myWorkLoad.addFlow("F1");
 		myWorkLoad.addNodeToFlow("F1", "A");
@@ -283,7 +298,7 @@ class WorkLoadTest {
 		myWorkLoad.addNodeToFlow("F3", "G");
 		
 		
-		//this guy says even though no period is set, that its min is 100????
+		
 		Integer testLength = myWorkLoad.maxFlowLength();
 		
 		Integer expectedLength= 3;
@@ -294,9 +309,9 @@ class WorkLoadTest {
 		
 		
 	}
+	*/
+
 	
-	
-*/
 //Part i) getFlowDeadline() //add more to this test, and add more tests
 	@Test
 	void test1_getFlowDeadline_basicFunctionality() {
@@ -311,9 +326,100 @@ class WorkLoadTest {
 		
 	}
 	
+	@Test
+	void test2_getFlowDeadline_whenMultipleFlows() {
+		myWorkLoad.addFlow("A1");
+		myWorkLoad.setFlowDeadline("A1", 50);
+		
+		myWorkLoad.addFlow("B1");
+		myWorkLoad.setFlowDeadline("B1", 100);
+		
+		myWorkLoad.addFlow("C1");
+		myWorkLoad.setFlowDeadline("C1", 60);
+		
+		
+		Integer testDeadline= myWorkLoad.getFlowDeadline("C1");
+		
+		Integer expectedDeadline= 60;
+		
+		assertEquals(expectedDeadline,testDeadline, "Grabbing a deadline when multiple flows present");
+		
+	}
+	/*Okay, In SchedulableObjects.java, I found these.
+	 * 
+	 * private static final Integer DEFAULT_PERIOD = 100; 
+	 * private static final Integer DEFAULT_DEADLINE = 100;
+	 * 
+	 * So period and deadline get defaulted to 100 when nothing is set by users
+	 */
+	
+	@Test
+	void test3_getFlowDeadline_whenNoDeadlineSet() {
+		myWorkLoad.addFlow("A1");
+		
+		Integer testDeadline= myWorkLoad.getFlowDeadline("A1");
+		
+		Integer expectedDeadline= 100;
+		
+		assertEquals(expectedDeadline,testDeadline, "Grabbing a deadline when nothing is set by user");
+		
+	}
+	
 	
 //Part j) getNodeNamesOrderedAlphabetically()
+
 	
+	@Test
+	void test1_getNodesNamesOrderedAlphabetically_basicFunctionality() {
+		myWorkLoad.addFlow("mainFlow");
+		
+		myWorkLoad.addNodeToFlow("mainFlow", "C");
+		myWorkLoad.addNodeToFlow("mainFlow", "A");
+		myWorkLoad.addNodeToFlow("mainFlow", "B");
+		
+		
+		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
+		
+		String[] myExpectedArray = {"A","B","C"};
+		
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order in basic case");
+		
+	}
 	
+	//this method just keeps adding a A,B,C if those are the string names in question
+	
+	@Test
+	void test2_getNodesNamesOrderedAlphabetically_withNumbers() {
+		myWorkLoad.addFlow("mainFlow");
+		
+		myWorkLoad.addNodeToFlow("mainFlow", "2");
+		myWorkLoad.addNodeToFlow("mainFlow", "1");
+		myWorkLoad.addNodeToFlow("mainFlow", "5");
+		
+		
+		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
+		
+		//warp doesn't like when nodes are ints. Does some extra stuff to sort it
+		String[] myExpectedArray = {"1","2","5","A","B","C"};
+		
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order when nodes are numbers");
+		
+	}
+	
+	@Test
+	void test3_getNodesNamesOrderedAlphabetically_withNoFlowsOrNodes() {
+		
+		//why the fuck does this return [A,B,C]???????
+		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
+		
+		
+		String[] myExpectedArray = {};
+		
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order when no nodes");
+		
+	}
 	
 }

@@ -68,13 +68,13 @@ Brandon Dilts
 -3) part g. getMindPeriod
 -3) part h. getMindPeriod()---almost there
 -3) part i. getFlowDeadline---need to make improvments and more tests but works
--
+-3) part j. getNodeNamesOrderedAlphabetically() started. getting funky ABC randomly added
 
 Carter Veen
 -
 - 
 
 
-still need: getNodeNamesOrderedAlphabetically(), and all of Channels.java
+still need: all of Channels.java
 
 <br>
