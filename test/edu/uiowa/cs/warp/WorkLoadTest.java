@@ -17,16 +17,16 @@ import org.junit.jupiter.api.Timeout;
 import java.util.concurrent.TimeUnit;
 
 import java.util.List;
-/**
- * 
- */
-//600 millisecond timeout for all tests REMEMBER TO CHANGE THIS
-@Timeout(value= 30000, unit = TimeUnit.MILLISECONDS)
+
+
+//Universal timeout for all tests (10 seconds)
+@Timeout(value= 10000, unit = TimeUnit.MILLISECONDS)
 
 class WorkLoadTest {
 	Options myOptions;
 	WorkLoad myWorkLoad;
-		
+	
+	
 	
 	/**
 	 * @throws java.lang.Exception
@@ -47,6 +47,8 @@ class WorkLoadTest {
 	 */
 	@BeforeEach
 	void setUp() throws Exception {
+		// Create a WorkLoad object for each test. These have defaults values
+		// and also are initialized with flows {F0, F1}, and flowMap with ["A","B","C"]
 		myOptions= new Options();
 		myWorkLoad= new WorkLoad(myOptions);
 		
@@ -60,43 +62,91 @@ class WorkLoadTest {
 	}
 
 	
-//Part a) setFlowsInDMorder() kinda hard but started
-/*
+//Part a) setFlowsInDMorder() 
+
+	
+
 	@Test
-	void test_setFlowsInDMorder() {
-		myWorkLoad.addFlow("A1");
-		myWorkLoad.setFlowDeadline("A1", 75);
-		myWorkLoad.setFlowPriority("A1", 0);
+	void test1_setFlowsInDMorder_basicFunctionality() {
+		
+		//First flow
+		myWorkLoad.setFlowDeadline("F0", 75);
+		myWorkLoad.setFlowPriority("F0", 0);
+		
+		//Second flow
+		myWorkLoad.setFlowDeadline("F1", 100);
+		myWorkLoad.setFlowPriority("F1", 0);
 		
 		
-		myWorkLoad.addFlow("B1");
-		myWorkLoad.setFlowDeadline("B1", 100);
-		myWorkLoad.setFlowPriority("B1", 0);
-		
-		
+		//Sort
 		myWorkLoad.setFlowsInDMorder();
 		
+		//Grab sorted version
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
 		
+		//Make expected output
 		ArrayList<String> expectedOrder = new ArrayList<>();
-	    expectedOrder.add("A1");
-	    expectedOrder.add("B1");
+	    expectedOrder.add("F0");
+	    expectedOrder.add("F1");
 
 		
-		assertEquals(expectedOrder,myTestArray);
+		assertEquals(expectedOrder,myTestArray, "Setting basic/simple flows in DM order");
 	}
-*/
+	
+	
+	// Seems priority is the second thing checked when deadlines match so this 
+	// will check if it's implemented correctly.
+	@Test
+	void test2_setFlowsInDMorder_correctlyOrderedWhenFlowDeadlinesSame() {
+		
+		//First flow
+		myWorkLoad.setFlowDeadline("F0", 100);
+		myWorkLoad.setFlowPriority("F0", 20);
+		
+		
+		//Second flow
+		myWorkLoad.setFlowDeadline("F1", 100);
+		myWorkLoad.setFlowPriority("F1", 0);
+		
+		
+		//Third flow, needed to add since F0 and F1 were present by default already
+		myWorkLoad.addFlow("F2");
+		myWorkLoad.setFlowDeadline("F2", 100);
+		myWorkLoad.setFlowPriority("F2", 10);
+		
+		//Sort
+		myWorkLoad.setFlowsInDMorder();
+		
+		//Grab sorted ArrayList
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		
+		//Make expected
+		ArrayList<String> expectedOrder = new ArrayList<>();
+	    expectedOrder.add("F1");
+	    expectedOrder.add("F2");
+	    expectedOrder.add("F0");
+		
+	    
+		assertEquals(expectedOrder,myTestArray, "Ordering correctly when flow's deadlines are equal");
+	}
+
 	
 //Part b) getFlowNamesInPriorityOrder
 	
 	@Test
 	void test1_getFlowNamesInPriorityOrder_afterSettingFlowNames() {
+		
+		//Make a list to set
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		myFlowNames.add("first");
 		myFlowNames.add("second");
 		
+		
+		//Set it to private flowNamesInPriorityOrder
 		myWorkLoad.setFlowNamesInPriorityOrder(myFlowNames);
 		
+		//See if it set
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
 		
 		
@@ -106,33 +156,18 @@ class WorkLoadTest {
 	}
 	
 	
-	//Example in class to see how we would use assertNotEquals
-	/*
-	@Test
-	void shouldFail_when_GetFlowNamesInPriorityOrder_isDifferent() {
-		ArrayList<String> myFlowNames = new ArrayList<>();
-		myFlowNames.add("first");
-		myFlowNames.add("second");
-		
-		ArrayList<String> myIncorrectFlowNames = new ArrayList<>();
-		myFlowNames.add("wrong first");
-		myFlowNames.add("wrong second");
-		
-		myWorkLoad.setFlowNamesInPriorityOrder(myIncorrectFlowNames);
-		
-		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
-		
-		assertNotEquals(myFlowNames, myTestArray);	
-	}
-	*/
-	
-	//test getFlowNamesInPriorityOrder with empty list
 	@Test
 	void test2_getFlowNamesInPriorityOrder_withEmptyArrayList() {
+		
+		//Initialize empty ArrayList
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		
+		
+		//Set it
 		myWorkLoad.setFlowNamesInPriorityOrder(myFlowNames);
 		
+		
+		//Grab it and compare
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
 		
 		assertEquals( new ArrayList<>() , myTestArray,"Attempting to grab flow names fromm empty ArrayList");
@@ -143,12 +178,18 @@ class WorkLoadTest {
 	
 	@Test
 	void test1_getNodeChannel_basicFunctionality() {
+		
+		//Make a new flow and add a node with a set channel
 		myWorkLoad.addFlow("mainFlow");
 		myWorkLoad.addNodeToFlow("mainFlow", "A");
 		myWorkLoad.setNodeChannel("A", 5);
 		
+		
+		//Get the channel just set
 		Integer myTestChannel =myWorkLoad.getNodeChannel("A");
 		
+		
+		//Compare to what is expected
 		Integer myExpectedChannel= 5;
 		
 		assertEquals(myExpectedChannel, myTestChannel,"Getting channel from one node after setting it");
@@ -157,13 +198,44 @@ class WorkLoadTest {
 	
 	@Test
 	void test2_getNodeChannel_defaultCaseWithNoChannelSet() {
+		
+		//Make a new channel and node but don't set channel
 		myWorkLoad.addFlow("mainFlow");
-		myWorkLoad.addNodeToFlow("mainFlow", "A");
 		myWorkLoad.addNodeToFlow("mainFlow", "B");
 		
+		
+		//Grab value and compare to expected
 		Integer myTestChannel =myWorkLoad.getNodeChannel("B");
 		
 		Integer myExpectedChannel= 0;
+		
+		assertEquals(myExpectedChannel, myTestChannel,"Getting channel from one node without setting it.");
+		
+	}
+	
+	@Test
+	void test3_getNodeChannel_getWhenMultipleNodesAndChannels() {
+		
+		//Initialize flow
+		myWorkLoad.addFlow("mainFlow");
+		
+		//First node+channel
+		myWorkLoad.addNodeToFlow("mainFlow", "Z");
+		myWorkLoad.setNodeChannel("Z", 4);
+		
+		//Second node+channel
+		myWorkLoad.addNodeToFlow("mainFlow", "X");
+		myWorkLoad.setNodeChannel("X", 2);
+		
+		//Second node+channel
+		myWorkLoad.addNodeToFlow("mainFlow", "Y");
+		myWorkLoad.setNodeChannel("Y", 5);
+		
+		
+		//Grab value and compare to expected
+		Integer myTestChannel =myWorkLoad.getNodeChannel("X");
+		
+		Integer myExpectedChannel= 2;
 		
 		assertEquals(myExpectedChannel, myTestChannel,"Getting channel from one node without setting it.");
 		
@@ -174,15 +246,19 @@ class WorkLoadTest {
 	
 	@Test
 	void test1_getNodesInFlow_basicFunctionality() {
+		//Make new flow
 		myWorkLoad.addFlow("mainFlow");
 		
-		myWorkLoad.addNodeToFlow("mainFlow", "A");
-		myWorkLoad.addNodeToFlow("mainFlow", "B");
-		myWorkLoad.addNodeToFlow("mainFlow", "C");
+		//Add multiple channels to the flow
+		myWorkLoad.addNodeToFlow("mainFlow", "E");
+		myWorkLoad.addNodeToFlow("mainFlow", "F");
+		myWorkLoad.addNodeToFlow("mainFlow", "G");
 		
+		//Grab the nodes in flow "mainFlow"
 		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
 		
-		String[] myExpectedArray = {"A","B","C"};
+		//Make expected output and test against it
+		String[] myExpectedArray = {"E","F","G"};
 		
 		assertArrayEquals(myExpectedArray, myTestArray,"Getting nodes from simple flow");
 		
@@ -190,13 +266,15 @@ class WorkLoadTest {
 	
 	@Test
 	void test2_getNodesInFlow_gettingNodesWithSameNames() {
+		//Make a flow and add 2 nodes with same name "B"
 		myWorkLoad.addFlow("mainFlow");
-		
 		myWorkLoad.addNodeToFlow("mainFlow", "B");
 		myWorkLoad.addNodeToFlow("mainFlow", "B");
 		
+		//Grab flows
 		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
 		
+		//Make expected output and test against it
 		String[] myExpectedArray = {"B","B"};
 		
 		assertArrayEquals(myExpectedArray, myTestArray,"Showing multiple nodes with same name");
@@ -205,10 +283,13 @@ class WorkLoadTest {
 	
 	@Test
 	void test3_getNodesInFlow_attemptingToGrabFromEmptyFlow() {
+		//Make a flow
 		myWorkLoad.addFlow("mainFlow");
 		
+		//Then grab immediately when nothing is added yet.
 		String[] myTestArray =myWorkLoad.getNodesInFlow("mainFlow");
 		
+		//Make empty list and test against it to make sure it can grab "nothing"
 		String[] myExpectedArray = {};
 		
 		assertArrayEquals(myExpectedArray, myTestArray,"Grabbing nodes from empty flow");
@@ -219,12 +300,16 @@ class WorkLoadTest {
 	
 	@Test
 	void test1_setFlowNamesInOriginalOrder_basicFunctionality() {
+		
+		//Make an arbitrary ArrayList with some values 
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		myFlowNames.add("first");
 		myFlowNames.add("second");
 		
+		//Set flowNamesInOriginalOrder to that  
 		myWorkLoad.setFlowNamesInOriginalOrder(myFlowNames);
 		
+		//Grab what we just set and test
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInOriginalOrder();
 		
 		
@@ -234,10 +319,13 @@ class WorkLoadTest {
 
 	@Test
 	void test2_setFlowNamesInOriginalOrder_settingEmptyList() {
+		//Make an empty ArrayList
 		ArrayList<String> myFlowNames = new ArrayList<>();
 		
+		//Set the value to the empty list
 		myWorkLoad.setFlowNamesInOriginalOrder(myFlowNames);
 		
+		//Grab value we set and test
 		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInOriginalOrder();
 		
 		
@@ -245,15 +333,51 @@ class WorkLoadTest {
 		
 	}
 	
-//Part f) setFlowsInPriorityOrder() kinda hard
+//Part f) setFlowsInPriorityOrder() 
+	
+	@Test
+	void test1_setFlowsInPriorityOrder_basicFunctionality() {
+		
+		//Set first flow; should be last
+		myWorkLoad.setFlowPriority("F0", 75);
+				
+		//Set second flow; should be first
+		myWorkLoad.setFlowPriority("F1", 0);
+		
+		//Add extra third flow just to be sure; should be in the middle
+		myWorkLoad.addFlow("F2");
+		myWorkLoad.setFlowPriority("F2", 50);
+		
+		//Sort
+		myWorkLoad.setFlowsInPriorityOrder();
+		
+		//Grab sorted version based on priority
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		//Make expected output and test to see if setFlowsInPriorityOrder correctly ordered
+		ArrayList<String> expectedOrder = new ArrayList<>();
+	    expectedOrder.add("F1");
+	    expectedOrder.add("F2");
+	    expectedOrder.add("F0");
+
+		
+		assertEquals(expectedOrder,myTestArray, "Ordering three simple flows in priority order");
+	}
+	
+	
+	
+	
+	
+	
+	
 
 //Part g) getMinPeriod()
 
 	@Test
 	void test1_getMinPeriod_basicFunctionality() {
+		//Add three flows and set each of their flowPeriods to a different value
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.setFlowPeriod("A1", 50);
-		
 		
 		myWorkLoad.addFlow("B1");
 		myWorkLoad.setFlowPeriod("B1", 75);
@@ -261,9 +385,10 @@ class WorkLoadTest {
 		myWorkLoad.addFlow("C1");
 		myWorkLoad.setFlowPeriod("C1", 100);
 		
-		
+		//Grab the lowest period and set testPeriod to it
 		Integer testPeriod = myWorkLoad.getMinPeriod();
 		
+		//Test to see if we correctly retrieve 50
 		Integer expectedPeriod= 50;
 
 		
@@ -273,15 +398,17 @@ class WorkLoadTest {
 	@Test
 	void test2_getMinPeriod_withNoFlowsPeriodSet() {	
 		
+		//Make some flows with no periods set
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.addFlow("B1");
 		myWorkLoad.addFlow("C1");
 		
-		
+		//Grab period
 		Integer testPeriod = myWorkLoad.getMinPeriod();
 		
-		//default period in SchedularObjects is set to 100, so getMinPeriod should return 100
-		//when nothing set
+		/* Found out as I was making this that the default period in SchedularObjects 
+		 * is set to 100, so getMinPeriod should return 100 when nothing is set.
+		 */
 		Integer expectedPeriod= 100;
 
 		
@@ -291,9 +418,14 @@ class WorkLoadTest {
 	@Test
 	void test3_getMinPeriod_withNoFlows() {	
 		
+		/* Also realised during writing this that there are 2 default flows "F0" and "F1"
+		 * with default nodes {"A","B","C"} with default period values of 100
+		 */
+		
+		//Immediately grab min period without setting/adding anyting
 		Integer testPeriod = myWorkLoad.getMinPeriod();
 		
-		//default period in SchedularObjects is set to 100
+		//default period in SchedularObjects is set to 100 so we should expect 100 back
 		Integer expectedPeriod= 100;
 
 		
@@ -307,65 +439,70 @@ class WorkLoadTest {
 	@Test
 	void test1_maxFlowLength_basicFunctionality() {	
 		
-		//I tried using "F1" as the first flow and it didn't like it. 
-		//Not sure if the default first flow when you make a WorkLoad is 
-		//F1 or what but changing it made it work
-		
+		//Create three new flows with varying amount of additional nodes
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.addNodeToFlow("A1", "a");
 		myWorkLoad.addNodeToFlow("A1", "b");
-		
 		
 		myWorkLoad.addFlow("B2");
 		myWorkLoad.addNodeToFlow("B2", "c");
 		myWorkLoad.addNodeToFlow("B2", "d");
 		myWorkLoad.addNodeToFlow("B2", "e");
+		myWorkLoad.addNodeToFlow("B2", "f");
 		
 		myWorkLoad.addFlow("C3");
-		myWorkLoad.addNodeToFlow("C3", "f");
+		myWorkLoad.addNodeToFlow("C3", "g");
 		
 		
-		
+		/* Get the maxFlowLength from each of the 5 flows (F0 and F1 are included with their 
+		 * 3 nodes, so max flow should have at least 4 to make code easier to understand)
+		 */
 		Integer testLength = myWorkLoad.maxFlowLength();
 		
-		Integer expectedLength= 3;
+		//Make expected integer value and test
+		Integer expectedLength= 4;
 
 		
 		assertEquals(expectedLength,testLength, "Seeing out of three flows who has maxLength");
 			
 	}
 	
-	/*
+	
 	@Test
-	void test2_maxFlowLength_noAddedNodes() {	
+	void test2_maxFlowLength_whenNodesHaveNumbers() {	
 		
-		//I tried using "F1" as the first flow and it didn't like it. 
-		//Not sure if the default first flow when you make a WorkLoad is 
-		//F1 or what but changing it made it work
-		
+		//Add flow with multiple nodes with integers
 		myWorkLoad.addFlow("A1");
+		myWorkLoad.addNodeToFlow("A1", "1");
+		myWorkLoad.addNodeToFlow("A1", "2");
+		myWorkLoad.addNodeToFlow("A1", "3");
+		myWorkLoad.addNodeToFlow("A1", "4");
 		
 		
+		//Grab max flow
 		Integer testLength = myWorkLoad.maxFlowLength();
 		
-		Integer expectedLength= 0;
-
-		//WHERE THE FUCK DOES THIS ABC COME FROM????
-		//String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
+		//Make our expected answer and test against it
+		Integer expectedLength= 4;
 		
 		assertEquals(expectedLength,testLength, "Seeing maxLength with no nodes added");
 			
 	}
-*/
+
 	
-//Part i) getFlowDeadline() //add more to this test, and add more tests
+//Part i) getFlowDeadline() 
+	
 	@Test
 	void test1_getFlowDeadline_basicFunctionality() {
+		//Add generic flow and set its deadline
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.setFlowDeadline("A1", 75);
 		
+		
+		//Get deadline and set testDeadline equal to it
 		Integer testDeadline= myWorkLoad.getFlowDeadline("A1");
 		
+		//Make our expected answer and test
 		Integer expectedDeadline= 75;
 		
 		assertEquals(expectedDeadline,testDeadline, "Getting a single flows deadline");
@@ -374,6 +511,8 @@ class WorkLoadTest {
 	
 	@Test
 	void test2_getFlowDeadline_whenMultipleFlows() {
+		
+		//Make 3 flows with each of their own deadlines
 		myWorkLoad.addFlow("A1");
 		myWorkLoad.setFlowDeadline("A1", 50);
 		
@@ -384,27 +523,35 @@ class WorkLoadTest {
 		myWorkLoad.setFlowDeadline("C1", 60);
 		
 		
+		//Get flowDeadline from a specific flow out of the three
 		Integer testDeadline= myWorkLoad.getFlowDeadline("C1");
 		
+		
+		//Make the answer we expect and see if it checks out
 		Integer expectedDeadline= 60;
 		
 		assertEquals(expectedDeadline,testDeadline, "Grabbing a deadline when multiple flows present");
 		
 	}
 	
-	/*Okay, In SchedulableObjects.java, I found these.
+	/* In SchedulableObjects.java, I found these.
 	 * 
 	 * private static final Integer DEFAULT_PERIOD = 100; 
 	 * private static final Integer DEFAULT_DEADLINE = 100;
 	 * 
-	 * So period and deadline get defaulted to 100 when nothing is set by users
+	 * So period and deadline get defaulted to 100 when nothing is set by users.
+	 * This will examine if this functionality is correct.
 	 */
 	@Test
 	void test3_getFlowDeadline_whenNoDeadlineSet() {
+		
+		//Make a flow and set no deadline
 		myWorkLoad.addFlow("A1");
 		
+		//Grab deadline
 		Integer testDeadline= myWorkLoad.getFlowDeadline("A1");
 		
+		//Found out that all nodes by default have deadline of 100, so it should come to 100
 		Integer expectedDeadline= 100;
 		
 		assertEquals(expectedDeadline,testDeadline, "Grabbing a deadline when nothing is set by user");
@@ -413,21 +560,28 @@ class WorkLoadTest {
 	
 	
 //Part j) getNodeNamesOrderedAlphabetically()
-
 	
+/* I am not convinced this method is working correctly. Workload initializes three nodes
+ * {A,B,C} to the node table and never rewrites them even when you add new ones. So 
+ * whenever you try to getNodesNamesOrderedAlphabetically, it always includes them (?)
+ * since it's looking at all nodes from ALL flows, not just the ones I care about. Unless 
+ * you add ABC, then it doesn't overlap. It just doesn't seem correct.
+*/
+
 	@Test
 	void test1_getNodesNamesOrderedAlphabetically_basicFunctionality() {
-		myWorkLoad.addFlow("mainFlow");
 		
+		//Create flow and add 3 nodes to it out of order
+		myWorkLoad.addFlow("mainFlow");
 		myWorkLoad.addNodeToFlow("mainFlow", "C");
-		myWorkLoad.addNodeToFlow("mainFlow", "A");
+	    myWorkLoad.addNodeToFlow("mainFlow", "A");
 		myWorkLoad.addNodeToFlow("mainFlow", "B");
 		
-		
+		//Order them alphabetically and set myTestArray equal to output
 		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
-		
+
+		//Create what we expect and see if its correct
 		String[] myExpectedArray = {"A","B","C"};
-		
 		
 		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order in basic case");
 		
@@ -435,23 +589,22 @@ class WorkLoadTest {
 	
 	@Test
 	void test2_getNodesNamesOrderedAlphabetically_withMultipleFlows() {
+		//Create multiple flows with their own unique nodes
 		myWorkLoad.addFlow("mainFlow");
-		
 		myWorkLoad.addNodeToFlow("mainFlow", "C");
 		myWorkLoad.addNodeToFlow("mainFlow", "A");
 		myWorkLoad.addNodeToFlow("mainFlow", "D");
 		
-		
 		myWorkLoad.addFlow("secondFlow");
-		
 		myWorkLoad.addNodeToFlow("secondFlow", "F");
 		myWorkLoad.addNodeToFlow("secondFlow", "E");
 		myWorkLoad.addNodeToFlow("secondFlow", "B");
 		
 		
-		
+		////Order them alphabetically and set myTestArray equal to output
 		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
 		
+		//Create what we expect and see if its correct
 		String[] myExpectedArray = {"A","B","C","D","E","F"};
 		
 		
@@ -459,40 +612,27 @@ class WorkLoadTest {
 		
 	}
 	
-	//this method just keeps adding a A,B,C if those are the string names in question
-	//ask about this 
 	@Test
 	void test3_getNodesNamesOrderedAlphabetically_withNumbers() {
+		//Make new Flow and add nodes to it out of order
 		myWorkLoad.addFlow("mainFlow");
-		
 		myWorkLoad.addNodeToFlow("mainFlow", "2");
 		myWorkLoad.addNodeToFlow("mainFlow", "1");
 		myWorkLoad.addNodeToFlow("mainFlow", "5");
 		
 		
+		//Grab sorted String[]
 		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
 		
-		//warp doesn't like when nodes are ints. Does some extra stuff to sort it
+		/* {"A","B","C"} are nodes set by default in flows F0 and F1 I believe and 
+		 * they don't seem to leave when adding new nodes to other flows. So I 
+		 * expect this String[] back.
+		 */
 		String[] myExpectedArray = {"1","2","5","A","B","C"};
 		
-		
+		//Test to see if it gives correct output
 		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order when nodes are numbers");
 		
 	}
-	/*
-	@Test
-	void test4_getNodesNamesOrderedAlphabetically_withNoFlowsOrNodes() {
-		
-		//why the fuck does this return [A,B,C]???????
-		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
-		
-		
-		String[] myExpectedArray = {};
-		
-		
-		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order when no nodes");
-		
-	}
-	*/
 	
 }
