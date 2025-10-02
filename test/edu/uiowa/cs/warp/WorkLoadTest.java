@@ -64,7 +64,6 @@ class WorkLoadTest {
 	
 //Part a) setFlowsInDMorder() 
 
-	
 
 	@Test
 	void test1_setFlowsInDMorder_basicFunctionality() {
@@ -365,12 +364,37 @@ class WorkLoadTest {
 	}
 	
 	
-	
-	
-	
-	
-	
+	@Test
+	void test2_setFlowsInPriorityOrder_allSamePriority() {
+		
+		//Set first flow to 0
+		myWorkLoad.setFlowPriority("F0", 0);
+				
+		//Set second flow to 0
+		myWorkLoad.setFlowPriority("F1", 0);
+		
+		//Add extra third flow, also set to 0
+		myWorkLoad.addFlow("F2");
+		myWorkLoad.setFlowPriority("F2", 0);
+		
+		//Sort
+		myWorkLoad.setFlowsInPriorityOrder();
+		
+		//Grab sorted version based on priority
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		// Make expected output which should just be how they came in due to them all
+		// having the same priority.
+		ArrayList<String> expectedOrder = new ArrayList<>();
+	    expectedOrder.add("F0");
+	    expectedOrder.add("F1");
+	    expectedOrder.add("F2");
 
+		
+		assertEquals(expectedOrder,myTestArray, "Ordering three flows with same priority");
+	}
+	
+	
 //Part g) getMinPeriod()
 
 	@Test
@@ -601,7 +625,7 @@ class WorkLoadTest {
 		myWorkLoad.addNodeToFlow("secondFlow", "B");
 		
 		
-		////Order them alphabetically and set myTestArray equal to output
+		//Order them alphabetically and set myTestArray equal to output
 		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
 		
 		//Create what we expect and see if its correct
