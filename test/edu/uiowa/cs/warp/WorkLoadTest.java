@@ -129,6 +129,45 @@ class WorkLoadTest {
 	    
 		assertEquals(expectedOrder,myTestArray, "Ordering correctly when flow's deadlines are equal");
 	}
+	
+	@Test
+	void test3_setFlowsInDMorder_withInputFileStressTest() {
+		
+		//Recreate Options so we can set input file
+		myOptions= new Options();
+		myOptions.setInputFile("StressTest.txt");
+		
+		myWorkLoad= new WorkLoad(myOptions);
+		
+		
+		//Sort
+		myWorkLoad.setFlowsInDMorder();
+		
+		//Grab sorted version of StessTest.txt
+		ArrayList<String> myTestArray = myWorkLoad.getFlowNamesInPriorityOrder();
+		
+		//Make expected output, not sure how to make this look cleaner....
+		ArrayList<String> expectedOrder = new ArrayList<>();
+	    expectedOrder.add("F1");
+	    expectedOrder.add("AF1");
+	    expectedOrder.add("F2");
+	    expectedOrder.add("AF2");
+	    expectedOrder.add("F3");
+	    expectedOrder.add("F4");
+	    expectedOrder.add("AF4");
+	    expectedOrder.add("F5");
+	    expectedOrder.add("AF5");
+	    expectedOrder.add("F6");
+	    expectedOrder.add("F7");
+	    expectedOrder.add("F8");
+	    expectedOrder.add("F9");
+	    expectedOrder.add("F10");
+	    expectedOrder.add("AF10");
+	    
+		
+		assertEquals(expectedOrder,myTestArray, "Setting flows in DM order from StressTest.txt");
+	}
+	
 
 	
 //Part b) getFlowNamesInPriorityOrder
@@ -294,6 +333,35 @@ class WorkLoadTest {
 		assertArrayEquals(myExpectedArray, myTestArray,"Grabbing nodes from empty flow");
 		
 	}
+	
+	@Test
+	void test4_getNodesInFlow_withInputFileStressTest() {
+		
+		//Recreate Options so we can set input file
+		myOptions= new Options();
+		myOptions.setInputFile("StressTest.txt");
+		
+		myWorkLoad= new WorkLoad(myOptions);
+		
+		
+		//Grab sorted version of StessTest.txt
+		String[] myTestArray =myWorkLoad.getNodesInFlow("F9");
+		
+		//Make expected output, not sure how to make this look cleaner....
+		String[] myExpectedArray = {"A", "B", "C", "D", "E", "J", "K", "L"};
+	    
+		
+		assertArrayEquals(myExpectedArray, myTestArray,"Grabbing number of nodes from flow F9 in StressTest");
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 //Part e) setFlowNamesInOriginalOrder()
 	
@@ -512,6 +580,52 @@ class WorkLoadTest {
 		assertEquals(expectedLength,testLength, "Seeing maxLength with no nodes added");
 			
 	}
+	
+	@Test
+	void test3_maxFlowLength_withInputFileStressTest() {
+		
+		//Recreate Options so we can set input file
+		myOptions= new Options();
+		myOptions.setInputFile("StressTest.txt");
+		myWorkLoad= new WorkLoad(myOptions);
+		
+		
+		//Grab max flow
+		Integer testLength = myWorkLoad.maxFlowLength();
+
+		
+		//Make expected output
+		Integer expectedLength= 8;
+	    
+		
+		assertEquals(expectedLength,testLength, "Getting max flow length from StressTest.txt");
+	}
+	
+	@Test
+	void test4_maxFlowLength_withAddedNodesToStressTest() {
+		
+		//Recreate Options so we can set input file, but then add additional nodes to longer flows
+		myOptions= new Options();
+		myOptions.setInputFile("StressTest.txt");
+		myWorkLoad= new WorkLoad(myOptions);
+		
+		myWorkLoad.addNodeToFlow("F9", "X");
+		myWorkLoad.addNodeToFlow("F9", "Y");
+		myWorkLoad.addNodeToFlow("F9", "Z");
+		
+		
+		//Grab max flow
+		Integer testLength = myWorkLoad.maxFlowLength();
+
+		
+		//Make expected output
+		Integer expectedLength= 11;
+	    
+		
+		assertEquals(expectedLength,testLength, "Getting max flow length from StressTest.txt "
+													+ "after changing input file");
+		
+	}
 
 	
 //Part i) getFlowDeadline() 
@@ -658,5 +772,30 @@ class WorkLoadTest {
 		assertArrayEquals(myExpectedArray, myTestArray,"Getting alphabetical order when nodes are numbers");
 		
 	}
+	
+	
+	
+	@Test
+	void test4_getNodesNamesOrderedAlphabetically_withInputFileExample2() {
+		
+		//Recreate Options so we can set input file
+		myOptions= new Options();
+		myOptions.setInputFile("Example2.txt");
+		
+		myWorkLoad= new WorkLoad(myOptions);
+		
+		
+		//Grab node alphabetically sorted String[]
+		String[] myTestArray =myWorkLoad.getNodeNamesOrderedAlphabetically();
+		
+		
+		//Make expected output
+		String[] myExpectedArray = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "P", "Q", 
+									"R", "S", "T", "U", "V", "W", "X", "Y", "Z"};
+	    
+		
+		assertArrayEquals(myExpectedArray,myTestArray, "Getting names in alphabetical order from Example2.txt");
+	}
+	
 	
 }
