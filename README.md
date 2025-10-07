@@ -60,22 +60,12 @@ respectively.
 Below is the break down of work each partner did.
 
 Brandon Dilts
--3) part a. setFlowsINDMorder()
--3) part b. getFlowNamesInPriorityOrder()
--3) part c. getNodeChannel()
--3) part d. getNodesInFlow()
--3) part e. setFlowNamesInOriginalOrder()
--3) part f. setFlowsInPriorityOrder()
--3) part g. getMinPeriod()
--3) part h. maxFlowLength()
--3) part i. getFlowDeadline
--3) part j. getNodeNamesOrderedAlphabetically()
+-setup (make test files/folder)
+-all of WorkLoadTest.java
 
 Carter Veen
--
+-all of ChannelsTest.java
 - 
 
-
-still need: all of Channels.java
 
 <br>

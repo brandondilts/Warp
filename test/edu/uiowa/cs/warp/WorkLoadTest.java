@@ -19,8 +19,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.List;
 
 
-//Universal timeout for all tests (10 seconds)
-@Timeout(value= 10000, unit = TimeUnit.MILLISECONDS)
+//Universal timeout for all tests (5 seconds)
+@Timeout(value= 5000, unit = TimeUnit.MILLISECONDS)
 
 class WorkLoadTest {
 	Options myOptions;
