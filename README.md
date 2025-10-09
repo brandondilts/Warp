@@ -67,7 +67,12 @@ Brandon Dilts
 Carter Veen
 -all of ChannelsTest.java
 
+<br>
 
+<p>
+HW4-Oct 7: Made HW4 branch and made a new top level folder "UML_LAB" where we created 
+UML documents for the warp code (as well as their screenshots). These files include:
+Visualization.uml, WorkLoad.uml, and Channel.uml
 
 
 
