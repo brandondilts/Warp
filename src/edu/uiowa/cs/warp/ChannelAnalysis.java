@@ -14,9 +14,6 @@ package edu.uiowa.cs.warp;
  */
 public class ChannelAnalysis {
 
-/**
- * Schedule of WARP program
- */
   private Program program;
   /**
    * Table for schedule of WARP program
@@ -46,4 +43,13 @@ public class ChannelAnalysis {
   public Boolean isChannelConflict() {
     return conflictExists;
   }
+  
+  /**
+   * Schedule of WARP program
+   */
+  public ProgramSchedule getChannelAnalysisTable() {
+        // TODO implement this operation
+        //throw new UnsupportedOperationException("not implemented");
+	  return programTable;
+     }
 }
