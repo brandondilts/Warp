@@ -77,3 +77,19 @@ Visualization.uml, WorkLoad.uml, and Channel.uml
 
 
 <br>
+
+<p>
+HW5-Oct 28: Made HW5 branch and refactored code for findNextAvailableChannel() in program.java. We also made 
+new javaDoc comments as well as remade WorkLoad.uml/.umlcd to reflect these changes. 
+
+Below is the break down of work each partner did.
+
+Brandon Dilts
+-
+
+Connor Pospisil
+-
+
+
+
+<br>
