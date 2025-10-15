@@ -85,6 +85,7 @@ new javaDoc comments as well as remade WorkLoad.uml/.umlcd to reflect these chan
 Below is the break down of work each partner did.
 
 Brandon Dilts
+-Initialized javaDoc comments
 -
 
 Connor Pospisil
