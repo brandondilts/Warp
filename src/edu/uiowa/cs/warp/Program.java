@@ -4,6 +4,7 @@ import edu.uiowa.cs.utilities.Utilities;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Set;
 
 
 /**Program class to initialize schedule, I think.
@@ -1065,6 +1066,118 @@ public class Program implements SystemAttributes {
 	  /**returns UNKNOWN to indicate no channel found. This should never happen. */
 	  return newChannel; 
   }
+  
+  
+  
+  
+  
+  
+  
+  /**
+   * Finds the next available channel for a node at the given time.
+   * Avoids reusing channels used in the previous time slot by the same source or sink nodes.
+   *
+   * @param schedule      the current program schedule
+   * @param nodeName      the name of the node being scheduled
+   * @param currentTime   the current time slot index
+   * @param srcNodeIndex  index of the source node
+   * @param snkNodeIndex  index of the sink node
+   * @return the next available channel, or UNKNOWN if none found
+   */
+  private String findNextAvailableChannel_CHATGPT_RENDER(ProgramSchedule schedule, String nodeName, Integer currentTime,
+                                          Integer srcNodeIndex, Integer snkNodeIndex) {
+
+      var newChannel = UNKNOWN;
+      var dsl = new WarpDSL();
+      var channels = channelsAvailable.getChannelSet(currentTime);
+
+      // Remove channels used in the prior time slot (if any)
+      if (currentTime > 0) {
+          removeUsedChannels(schedule, dsl, currentTime, srcNodeIndex, snkNodeIndex, channels);
+      }
+
+      // Get next channel after last used one for this node
+      int channel = getNextChannelIndex(workLoad.getNodeChannel(nodeName));
+
+      // Find a valid channel from the available set
+      while (!channels.isEmpty()) {
+          var channelStr = String.valueOf(channel);
+          if (channels.remove(channelStr)) {
+              newChannel = channelStr;
+              break;
+          }
+          channel = getNextChannelIndex(channel + 1);
+      }
+
+      return newChannel;
+  }
+
+  
+  // HELPER 1 of findNextAvailableChannel
+  
+  /**
+   * Removes from the available channels those used by source and sink nodes
+   * in the previous time slot.
+   *
+   * @param schedule      the program schedule
+   * @param dsl           WarpDSL instance for instruction parsing
+   * @param currentTime   current time slot index
+   * @param srcNodeIndex  index of the source node
+   * @param snkNodeIndex  index of the sink node
+   * @param channels      set of currently available channels
+   */
+  private void removeUsedChannels(ProgramSchedule schedule, WarpDSL dsl, Integer currentTime,
+                                  Integer srcNodeIndex, Integer snkNodeIndex, Set<String> channels) {
+
+      int priorTime = currentTime - 1;
+      var priorSlot = schedule.get(priorTime);
+
+      removeChannelsUsedByNode(dsl, priorSlot.get(srcNodeIndex), channels);
+      removeChannelsUsedByNode(dsl, priorSlot.get(snkNodeIndex), channels);
+  }
+  
+  
+  // Helper to HELPER 1 (removeUsedChannels), for simplicity
+  
+  /**
+   * Removes all channels used by the given node instruction from the available set.
+   *
+   * @param dsl         WarpDSL instance for instruction parsing
+   * @param instruction instruction from which to extract used channels
+   * @param channels    set of currently available channels
+   */
+  private void removeChannelsUsedByNode(WarpDSL dsl, String instruction, Set<String> channels) {
+      var parameters = dsl.getInstructionParameters(instruction);
+      for (var param : parameters) {
+          channels.remove(param.getChannel());
+      }
+  }
+
+  // HELPER 2 of findNextAvailableChannel
+  
+  /**
+   * Computes the next valid channel index, wrapping around if necessary.
+   *
+   * @param channel current channel index
+   * @return the next valid channel index
+   */
+  private int getNextChannelIndex(int channel) {
+      if (channel >= getNumChannels()) {
+          return 0;
+      }
+      return channel;
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   public void selectPriority() {
     setScheduleSelected(ScheduleChoices.PRIORITY);
