@@ -968,87 +968,102 @@ public class Program implements SystemAttributes {
     return vacantSlot;
   }
 
-  private String findNextAvailableChannel(ProgramSchedule schedule, String nodeName,
-      Integer currentTime, Integer srcNodeIndex, Integer snkNodeIndex) {
+  /**Summary will be here. each of the inputs/return will need summary as well
+   * 
+   * @param schedule
+   * @param nodeName
+   * @param currentTime
+   * @param srcNodeIndex
+   * @param snkNodeIndex
+   * @return newChannel
+   */
+  private String findNextAvailableChannel(ProgramSchedule schedule, String nodeName, Integer currentTime, 
+		  Integer srcNodeIndex, Integer snkNodeIndex) {
 
-    var newChannel = UNKNOWN; // indicates no channel was available. The caller will need to check
-                              // this result
+	  /**indicates no channel was available. The caller will need to check this result*/
+	  var newChannel = UNKNOWN; 
 
-    // create an instance of the Warp DSL class for parsing instructions
-    var dsl = new WarpDSL();
-    InstructionTimeSlot priorInstructionTimeSlot;
+	  /** create an instance of the Warp DSL class for parsing instructions*/
+	  var dsl = new WarpDSL();
+	  InstructionTimeSlot priorInstructionTimeSlot;
 
-    var channels = channelsAvailable.getChannelSet(currentTime);
-    if (currentTime > 0) { // get the prior schedule time slot to see what channels were used in
-                           // that slot, which have to be avoided here
-      Integer priorTime = currentTime - 1;
-      priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot
-      var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
-      var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
+	  var channels = channelsAvailable.getChannelSet(currentTime);
+	  if (currentTime > 0) { 
+		  /**get the prior schedule time slot to see what channels were used in
+		   *   that slot, which have to be avoided here
+		   */ 
+		  Integer priorTime = currentTime - 1;
+		  priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot
+		  var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
+		  var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
 
-      // extract the channels used by the src and snk nodes in the prior time slot and store them in
-      // an array
-      var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); // get
-                                                                                              // the
-                                                                                              // parameters
-                                                                                              // from
-                                                                                              // the
-                                                                                              // instruction
-                                                                                              // in
-                                                                                              // the
-                                                                                              // src
-                                                                                              // node's
-                                                                                              // prior
-                                                                                              // time
-                                                                                              // slot
-      for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-        var instructionParameters = instructionParametersArrayList.get(i); // get a copy of the
-                                                                           // paramaters
-        channels.remove(instructionParameters.getChannel());
-      }
-      instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); // get the
-                                                                                          // parameters
-                                                                                          // from
-                                                                                          // the
-                                                                                          // instruction
-                                                                                          // in the
-                                                                                          // snk
-                                                                                          // node's
-                                                                                          // prior
-                                                                                          // time
-                                                                                          // slot
-      for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-        var instructionParameters = instructionParametersArrayList.get(i); // get a copy of the
-                                                                           // paramaters
-        channels.remove(instructionParameters.getChannel());
-      }
-    }
-    Integer channel = workLoad.getNodeChannel(nodeName); // get the last used channel for the node
-    channel++; // increment the channel because we don't use the same channel in consecutive time
-               // slots for the same node
-    if (channel >= getNumChannels()) { // valid range is 0..NumChannels-1. Reset when channel hits
-                                       // max
-      channel = 0;
-    }
-    var channelFound = false;
-    while (!channelFound && !channels.isEmpty()) { // loop until a channel is found or we run out of
-                                                   // channels to assign
-      var channelString = String.valueOf(channel);
-      var channelRemoved = channels.remove(channelString);
-      if (channelRemoved) {
-        // newChannel has the channel
-        newChannel = channelString;
-        channelFound = true;
-      } else {
-        // try another channel
-        channel += 1;
-        if (channel >= getNumChannels()) { // valid range is 0..NumChannels-1. Reset when channel
-                                           // hits max
-          channel = 0;
-        }
-      }
-    }
-    return newChannel; // returns UNKNOWN to indicate no channel found. This should never happen.
+		  /** extract the channels used by the src and snk nodes in the prior time slot and store them in
+		   * an array
+		   */
+
+		  /**Get the parameters from the instruction in the src node's prior time slot*/
+		  var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+
+
+		  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+			  /**Get a copy of the parameters */
+			  var instructionParameters = instructionParametersArrayList.get(i); 
+
+			  channels.remove(instructionParameters.getChannel());
+		  }
+
+		  /**Get the parameters from the instruction in the snk node's prior time slot*/
+
+		  instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
+
+
+		  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+			  /** Get a copy of the parameters*/ 
+			  var instructionParameters = instructionParametersArrayList.get(i); 
+
+			  channels.remove(instructionParameters.getChannel());
+		  }
+	  }
+
+	  /** get the last used channel for the node*/
+
+	  Integer channel = workLoad.getNodeChannel(nodeName); 
+
+	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
+
+	  channel++; 
+
+	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/
+
+	  if (channel >= getNumChannels()) { 
+		  channel = 0;
+	  }
+
+	  /**loop until a channel is found or we run out of channels to assign*/
+
+	  var channelFound = false;
+	  while (!channelFound && !channels.isEmpty()) {                                                
+		  var channelString = String.valueOf(channel);
+		  var channelRemoved = channels.remove(channelString);
+		  if (channelRemoved) {
+			  /** newChannel has the channel*/
+			  newChannel = channelString;
+			  channelFound = true;
+		  } else {
+			  /** try another channel*/
+			  channel += 1;
+
+			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
+
+			  if (channel >= getNumChannels()) { 
+				  channel = 0;
+			  }
+		  }
+	  }
+	  /**returns UNKNOWN to indicate no channel found. This should never happen. */
+	  return newChannel; 
   }
 
   public void selectPriority() {
