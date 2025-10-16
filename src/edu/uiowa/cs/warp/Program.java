@@ -1007,7 +1007,7 @@ public class Program implements SystemAttributes {
 	  /** create an instance of the Warp DSL class for parsing instructions*/
 	  var dsl = new WarpDSL();
 
-	  //this was moved into removeNode helper since its only used there
+	  //this was moved into removeChannels helper since its only used there
 	  //InstructionTimeSlot priorInstructionTimeSlot;
 
 	  var channels = channelsAvailable.getChannelSet(currentTime);
@@ -1070,7 +1070,7 @@ public class Program implements SystemAttributes {
 	  //LEFT OFF HERE------------------------------------------------------------
 
 
-
+//--------This can be refactored--------------------------------------------------------------------
 
 	  /** get the last used channel for the node*/
 
@@ -1086,6 +1086,11 @@ public class Program implements SystemAttributes {
 		  channel = 0;
 	  }
 
+	  
+	  
+//---------Below can prolly be refactored-----------------------------------------------------------
+	  
+	  
 	  /**loop until a channel is found or we run out of channels to assign*/
 
 	  var channelFound = false;
@@ -1107,6 +1112,9 @@ public class Program implements SystemAttributes {
 			  }
 		  }
 	  }
+//----------------------------------------------------------------------------------------------
+	  
+	  
 	  /**returns UNKNOWN to indicate no channel found. This should never happen. */
 	  return newChannel; 
   }
