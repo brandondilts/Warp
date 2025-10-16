@@ -1077,7 +1077,7 @@ public class Program implements SystemAttributes {
 	   */
 
 	  Integer channel = workLoad.getNodeChannel(nodeName); 
-	  updateChannel(channel);
+	  channel=updateChannel(channel);
 	  
 	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
 
@@ -1094,7 +1094,7 @@ public class Program implements SystemAttributes {
 	  
 	  
 	  
-//---------Below can prolly be refactored-----------------------------------------------------------
+//---------Last part. last line is refactored code, didnt comment out yet.-----------------------------------------------------------
 	  
 	  
 	  /**loop until a channel is found or we run out of channels to assign*/
@@ -1118,6 +1118,12 @@ public class Program implements SystemAttributes {
 			  }
 		  }
 	  }
+	  
+	  
+	  //this is the helper method for everything above. not sure if its 100% correct
+	  newChannel=findNewChannel(channels, channel, newChannel);
+	  
+	  
 //----------------------------------------------------------------------------------------------
 	  
 	  
@@ -1204,6 +1210,34 @@ public class Program implements SystemAttributes {
 	  
 	  return channel;
   }
+  
+  
+  //not sure if newChannel is a string
+  private String findNewChannel(Set<String> channels, Integer channel, String newChannel) {
+	  var channelFound = false;
+	  while (!channelFound && !channels.isEmpty()) {                                                
+		  var channelString = String.valueOf(channel);
+		  var channelRemoved = channels.remove(channelString);
+		  if (channelRemoved) {
+			  /** newChannel has the channel*/
+			  newChannel = channelString;
+			  channelFound = true;
+		  } else {
+			  /** try another channel*/
+			  channel += 1;
+
+			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
+
+			  if (channel >= getNumChannels()) { 
+				  channel = 0;
+			  }
+		  }
+	  }
+	  
+	  return newChannel;
+  }
+  
+  
   
   
   
