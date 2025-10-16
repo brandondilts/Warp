@@ -968,65 +968,109 @@ public class Program implements SystemAttributes {
     }
     return vacantSlot;
   }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-  /**Summary will be here. each of the inputs/return will need summary as well
+  /**Finds the next available channel for a node at the given time. Avoids reusing channels used in the 
+   * previous time slot by the same source or sink nodes.
    * 
-   * @param schedule
-   * @param nodeName
-   * @param currentTime
-   * @param srcNodeIndex
-   * @param snkNodeIndex
-   * @return newChannel
+   * @param schedule, the current program schedule
+   * @param nodeName, the name of the node being scheduled
+   * @param currentTime, the current time slot index
+   * @param srcNodeIndex, index of the source node
+   * @param snkNodeIndex, index of the snk node
+   * @return newChannel, the next available channel
    */
   private String findNextAvailableChannel(ProgramSchedule schedule, String nodeName, Integer currentTime, 
-		  Integer srcNodeIndex, Integer snkNodeIndex) {
+		  									Integer srcNodeIndex, Integer snkNodeIndex) {
 
 	  /**indicates no channel was available. The caller will need to check this result*/
 	  var newChannel = UNKNOWN; 
 
 	  /** create an instance of the Warp DSL class for parsing instructions*/
 	  var dsl = new WarpDSL();
-	  InstructionTimeSlot priorInstructionTimeSlot;
+
+	  //this was moved into removeNode helper since its only used there
+	  //InstructionTimeSlot priorInstructionTimeSlot;
 
 	  var channels = channelsAvailable.getChannelSet(currentTime);
+
+
+
+
 	  if (currentTime > 0) { 
-		  /**get the prior schedule time slot to see what channels were used in
+		  /**Get the prior schedule time slot to see what channels were used in
 		   *   that slot, which have to be avoided here
 		   */ 
-		  Integer priorTime = currentTime - 1;
-		  priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot
-		  var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
-		  var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
+		  //Integer priorTime = currentTime - 1;
+		  //priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot
+
+
+		  //var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
+		  //var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
+
+
+		  /**Helper method that removed priorTime, priorInstructionTimeSlot, srcPriorInstruction, snkPriorInstruction,
+		   * and instructionParametersArrayList initialization and following loops for simplicity and computes them in this method 
+		   * instead. Takes in dsl, channels, schedule, srcNodeIndex, snkNodeIndex to pass the info along to next method, and 
+		   * priorTime is the first arguement currentTime-1.
+		   */
+		  removeChannels(currentTime - 1, dsl, channels, schedule, srcNodeIndex, snkNodeIndex);
+
+
+
+
 
 		  /** extract the channels used by the src and snk nodes in the prior time slot and store them in
 		   * an array
 		   */
 
 		  /**Get the parameters from the instruction in the src node's prior time slot*/
-		  var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+		  //var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+		  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+		  //
+		  //		  /**Get a copy of the parameters */
+		  //	var instructionParameters = instructionParametersArrayList.get(i); 
 
+		  //	channels.remove(instructionParameters.getChannel());
+		  //}
 
-		  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-			  /**Get a copy of the parameters */
-			  var instructionParameters = instructionParametersArrayList.get(i); 
-
-			  channels.remove(instructionParameters.getChannel());
-		  }
 
 		  /**Get the parameters from the instruction in the snk node's prior time slot*/
+		  //instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
+		  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
 
-		  instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
+		  /** Get a copy of the parameters*/ 
+		  //	var instructionParameters = instructionParametersArrayList.get(i); 
 
-
-		  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-			  /** Get a copy of the parameters*/ 
-			  var instructionParameters = instructionParametersArrayList.get(i); 
-
-			  channels.remove(instructionParameters.getChannel());
-		  }
+		  //	channels.remove(instructionParameters.getChannel());
+		  //}
+		  
+		  
 	  }
+	  
+	  
+	  //LEFT OFF HERE------------------------------------------------------------
+
+
+
 
 	  /** get the last used channel for the node*/
 
@@ -1070,104 +1114,60 @@ public class Program implements SystemAttributes {
   
   
   
-  
-  
-  
-  /**
-   * Finds the next available channel for a node at the given time.
-   * Avoids reusing channels used in the previous time slot by the same source or sink nodes.
-   *
-   * @param schedule      the current program schedule
-   * @param nodeName      the name of the node being scheduled
-   * @param currentTime   the current time slot index
-   * @param srcNodeIndex  index of the source node
-   * @param snkNodeIndex  index of the sink node
-   * @return the next available channel, or UNKNOWN if none found
+  /**Helper method that grabs prior timeslots and grabs the index of its src and snk nodes. It extracts
+   * the channels used by these nodes and put them into an array. Then for every channel present from the previous,
+   * remove it from the current channels available. 
+   * 
+   * @param priorTime, previous time slot
+   * @param dsl, an instance of the Warp DSL class for parsing instructions
+   * @param channels, available channels at the CURRENT time
+   * @param schedule, the current program schedule
+   * @param srcNodeIndex, index of the source node
+   * @param snkNodeIndex, index of the snk node
    */
-  private String findNextAvailableChannel_CHATGPT_RENDER(ProgramSchedule schedule, String nodeName, Integer currentTime,
-                                          Integer srcNodeIndex, Integer snkNodeIndex) {
 
-      var newChannel = UNKNOWN;
-      var dsl = new WarpDSL();
-      var channels = channelsAvailable.getChannelSet(currentTime);
+  private void removeChannels(Integer priorTime, WarpDSL dsl, Set<String> channels, ProgramSchedule schedule, 
+		  					Integer srcNodeIndex, Integer snkNodeIndex) {
+	  /**Get the prior schedule time slot to see what channels were used in
+	   *   that slot, which have to be avoided here
+	   */ 
 
-      // Remove channels used in the prior time slot (if any)
-      if (currentTime > 0) {
-          removeUsedChannels(schedule, dsl, currentTime, srcNodeIndex, snkNodeIndex, channels);
-      }
+	  InstructionTimeSlot priorInstructionTimeSlot;
+	  priorInstructionTimeSlot = schedule.get(priorTime);
 
-      // Get next channel after last used one for this node
-      int channel = getNextChannelIndex(workLoad.getNodeChannel(nodeName));
+	  var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
+	  var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
 
-      // Find a valid channel from the available set
-      while (!channels.isEmpty()) {
-          var channelStr = String.valueOf(channel);
-          if (channels.remove(channelStr)) {
-              newChannel = channelStr;
-              break;
-          }
-          channel = getNextChannelIndex(channel + 1);
-      }
+	  /** Extract the channels used by the src and snk nodes in the prior time slot and store them in
+	   * an array, then remove if needed
+	   */
 
-      return newChannel;
+	  /**Get the parameters from the instruction in the src node's prior time slot*/
+	  var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+	  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+		  /**Get a copy of the parameters */
+		  var instructionParameters = instructionParametersArrayList.get(i); 
+		  
+		  /**Remove this channel from previous instruction from our current channels available */
+		  channels.remove(instructionParameters.getChannel());
+	  }
+
+
+	  /**Get the parameters from the instruction in the snk node's prior time slot*/
+	  instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
+	  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+		  /** Get a copy of the parameters*/ 
+		  var instructionParameters = instructionParametersArrayList.get(i); 
+
+		  /**Remove this channel from previous instruction from our current channels available */
+		  channels.remove(instructionParameters.getChannel());
+	  }
+
   }
 
-  
-  // HELPER 1 of findNextAvailableChannel
-  
-  /**
-   * Removes from the available channels those used by source and sink nodes
-   * in the previous time slot.
-   *
-   * @param schedule      the program schedule
-   * @param dsl           WarpDSL instance for instruction parsing
-   * @param currentTime   current time slot index
-   * @param srcNodeIndex  index of the source node
-   * @param snkNodeIndex  index of the sink node
-   * @param channels      set of currently available channels
-   */
-  private void removeUsedChannels(ProgramSchedule schedule, WarpDSL dsl, Integer currentTime,
-                                  Integer srcNodeIndex, Integer snkNodeIndex, Set<String> channels) {
 
-      int priorTime = currentTime - 1;
-      var priorSlot = schedule.get(priorTime);
-
-      removeChannelsUsedByNode(dsl, priorSlot.get(srcNodeIndex), channels);
-      removeChannelsUsedByNode(dsl, priorSlot.get(snkNodeIndex), channels);
-  }
-  
-  
-  // Helper to HELPER 1 (removeUsedChannels), for simplicity
-  
-  /**
-   * Removes all channels used by the given node instruction from the available set.
-   *
-   * @param dsl         WarpDSL instance for instruction parsing
-   * @param instruction instruction from which to extract used channels
-   * @param channels    set of currently available channels
-   */
-  private void removeChannelsUsedByNode(WarpDSL dsl, String instruction, Set<String> channels) {
-      var parameters = dsl.getInstructionParameters(instruction);
-      for (var param : parameters) {
-          channels.remove(param.getChannel());
-      }
-  }
-
-  // HELPER 2 of findNextAvailableChannel
-  
-  /**
-   * Computes the next valid channel index, wrapping around if necessary.
-   *
-   * @param channel current channel index
-   * @return the next valid channel index
-   */
-  private int getNextChannelIndex(int channel) {
-      if (channel >= getNumChannels()) {
-          return 0;
-      }
-      return channel;
-  }
-  
   
   
   
