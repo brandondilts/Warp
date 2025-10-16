@@ -87,6 +87,7 @@ Below is the break down of work each partner did.
 Brandon Dilts
 -Initialized javaDoc comments for entire base file program.java
 -Added removeChannels(), and started its javaDoc.
+-Added updateChannel(), and started its javaDoc.
 
 
 Connor Pospisil

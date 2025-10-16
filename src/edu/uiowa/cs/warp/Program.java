@@ -1066,26 +1066,32 @@ public class Program implements SystemAttributes {
 		  
 	  }
 	  
+
 	  
-	  //LEFT OFF HERE------------------------------------------------------------
-
-
-//--------This can be refactored--------------------------------------------------------------------
-
-	  /** get the last used channel for the node*/
+	  
+	  
+	  
+	  
+	  /**Get the last used channel for the node, then increment it because you don't want same channel in consecutive
+	   * timeslots. Make it channel 0 if it exceeds max amount of channels available
+	   */
 
 	  Integer channel = workLoad.getNodeChannel(nodeName); 
-
+	  updateChannel(channel);
+	  
 	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
 
-	  channel++; 
+	  //channel++; 
 
 	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/
 
-	  if (channel >= getNumChannels()) { 
-		  channel = 0;
-	  }
+	  //if (channel >= getNumChannels()) { 
+	  //	channel = 0;
+	  //}
 
+	  
+	  
+	  
 	  
 	  
 //---------Below can prolly be refactored-----------------------------------------------------------
@@ -1175,7 +1181,32 @@ public class Program implements SystemAttributes {
 
   }
 
+  
+  
 
+  /**Helper method that updates the channel when we go on to another time slot, because we don't want them to be 
+   * consecutive. Increases by one, unless we've gone over max channels available, then cycle back to one.
+   * 
+   * @param channel, last channel we were on
+   * @return channel, now incremented by one, unless the incremented value is higher than availabe channels, in that case then 0
+   */
+  
+  private Integer updateChannel(Integer channel) {
+	  
+	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
+	  channel++; 
+
+	  
+	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/
+	  if (channel >= getNumChannels()) { 
+		  channel = 0;
+	  }
+	  
+	  return channel;
+  }
+  
+  
+  
   
   
   
