@@ -976,17 +976,6 @@ public class Program implements SystemAttributes {
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 
   /**Finds the next available channel for a node at the given time. Avoids reusing channels used in the 
    * previous time slot by the same source or sink nodes.
@@ -1069,7 +1058,7 @@ public class Program implements SystemAttributes {
 
 	  
 	  
-	  
+//---------------------------------------------------------------------------------------------------
 	  
 	  
 	  /**Get the last used channel for the node, then increment it because you don't want same channel in consecutive
@@ -1094,33 +1083,33 @@ public class Program implements SystemAttributes {
 	  
 	  
 	  
-//---------Last part. last line is refactored code, didnt comment out yet.-----------------------------------------------------------
+//--------------------------------------------------------------------
 	  
 	  
 	  /**loop until a channel is found or we run out of channels to assign*/
 
-	  var channelFound = false;
-	  while (!channelFound && !channels.isEmpty()) {                                                
-		  var channelString = String.valueOf(channel);
-		  var channelRemoved = channels.remove(channelString);
-		  if (channelRemoved) {
+	  //var channelFound = false;
+	  //while (!channelFound && !channels.isEmpty()) {                                                
+		  //var channelString = String.valueOf(channel);
+		 // var channelRemoved = channels.remove(channelString);
+		//  if (channelRemoved) {
 			  /** newChannel has the channel*/
-			  newChannel = channelString;
-			  channelFound = true;
-		  } else {
+			//  newChannel = channelString;
+		//	  channelFound = true;
+	//	  } else {
 			  /** try another channel*/
-			  channel += 1;
+//			  channel += 1;
 
 			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
 
-			  if (channel >= getNumChannels()) { 
-				  channel = 0;
-			  }
-		  }
-	  }
+			  //if (channel >= getNumChannels()) { 
+				//  channel = 0;
+			//  }
+		//  }
+	  //}
+
 	  
-	  
-	  //this is the helper method for everything above. not sure if its 100% correct
+	  /**Helper method that will return the next available channel.*/
 	  newChannel=findNewChannel(channels, channel, newChannel);
 	  
 	  
@@ -1212,8 +1201,17 @@ public class Program implements SystemAttributes {
   }
   
   
-  //not sure if newChannel is a string
+  /**This method scans through available channels, removes the one it picks (so it can’t be reused), and 
+   * returns that channel’s name as a string.
+   * 
+   * @param channels, available channels to look through
+   * @param channel, this the starting channel the loop below begins with. 
+   * @param newChannel, just passing in the variable so it can be set later. Should be UNKNOWN
+   * @return newChannel, final channel that is ultimately the next available 
+   */
   private String findNewChannel(Set<String> channels, Integer channel, String newChannel) {
+	  
+	  /**loop until a channel is found or we run out of channels to assign*/
 	  var channelFound = false;
 	  while (!channelFound && !channels.isEmpty()) {                                                
 		  var channelString = String.valueOf(channel);
