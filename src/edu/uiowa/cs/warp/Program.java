@@ -1152,7 +1152,43 @@ public class Program implements SystemAttributes {
 	   */
 
 	  /**Get the parameters from the instruction in the src node's prior time slot*/
-	  var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+	  //var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
+	  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+		  /**Get a copy of the parameters */
+//		  var instructionParameters = instructionParametersArrayList.get(i); 
+		  
+		  /**Remove this channel from previous instruction from our current channels available */
+	//	  channels.remove(instructionParameters.getChannel());
+	  //}
+	  extracted(dsl, channels, srcPriorInstruction);
+
+	  /**Get the parameters from the instruction in the snk node's prior time slot*/
+	  //instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
+	  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
+
+		  /** Get a copy of the parameters*/ 
+//		  var instructionParameters = instructionParametersArrayList.get(i); 
+
+		  /**Remove this channel from previous instruction from our current channels available */
+	//	  channels.remove(instructionParameters.getChannel());
+	  //}
+
+	  extracted(dsl, channels, snkPriorInstruction);
+  }
+
+  /**Helper function for method removeChannels() where we get parameters from said priorinstruction
+   * copy the parameters of each instruction in the ArrayList. Grab channel from this parameter and
+   * remove it from our available channels.
+   * 
+   * 
+   * @param dsl, an instance of the Warp DSL class for parsing instructions
+   * @param channels, available channels at the CURRENT time
+   * @param priorInstruction, String of instruction of prior timeslot
+   */
+  private void extracted(WarpDSL dsl, Set<String> channels, String priorInstruction ) {
+	  /**Get the parameters from the instruction in the node's prior time slot*/
+	  var instructionParametersArrayList = dsl.getInstructionParameters(priorInstruction ); 
 	  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
 
 		  /**Get a copy of the parameters */
@@ -1161,21 +1197,9 @@ public class Program implements SystemAttributes {
 		  /**Remove this channel from previous instruction from our current channels available */
 		  channels.remove(instructionParameters.getChannel());
 	  }
-
-
-	  /**Get the parameters from the instruction in the snk node's prior time slot*/
-	  instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
-	  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-		  /** Get a copy of the parameters*/ 
-		  var instructionParameters = instructionParametersArrayList.get(i); 
-
-		  /**Remove this channel from previous instruction from our current channels available */
-		  channels.remove(instructionParameters.getChannel());
-	  }
-
+	  
+	  
   }
-
   
   
 
