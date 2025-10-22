@@ -985,139 +985,48 @@ public class Program implements SystemAttributes {
    * @param currentTime, the current time slot index
    * @param srcNodeIndex, index of the source node
    * @param snkNodeIndex, index of the snk node
-   * @return newChannel, the next available channel
+   * @return openChannel, the next available channel
    */
   private String findNextAvailableChannel(ProgramSchedule schedule, String nodeName, Integer currentTime, 
 		  									Integer srcNodeIndex, Integer snkNodeIndex) {
 
 	  /**indicates no channel was available. The caller will need to check this result*/
-	  var newChannel = UNKNOWN; 
+	  var openChannel = UNKNOWN; 
 
 	  /** create an instance of the Warp DSL class for parsing instructions*/
 	  var dsl = new WarpDSL();
-
-	  //this was moved into removeChannels helper since its only used there
-	  //InstructionTimeSlot priorInstructionTimeSlot;
-
-	  var channels = channelsAvailable.getChannelSet(currentTime);
-
+	  var availableChannels = channelsAvailable.getChannelSet(currentTime);
 
 
 
 	  if (currentTime > 0) { 
-		  /**Get the prior schedule time slot to see what channels were used in
-		   *   that slot, which have to be avoided here
-		   */ 
-		  //Integer priorTime = currentTime - 1;
-		  //priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot
-
-
-		  //var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);
-		  //var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);
-
-
+		  
 		  /**Helper method that removed priorTime, priorInstructionTimeSlot, srcPriorInstruction, snkPriorInstruction,
 		   * and instructionParametersArrayList initialization and following loops for simplicity and computes them in this method 
 		   * instead. Takes in dsl, channels, schedule, srcNodeIndex, snkNodeIndex to pass the info along to next method, and 
 		   * priorTime is the first arguement currentTime-1.
 		   */
-		  removeChannels(currentTime - 1, dsl, channels, schedule, srcNodeIndex, snkNodeIndex);
+		  removeChannels(currentTime - 1, dsl, availableChannels, schedule, srcNodeIndex, snkNodeIndex);
 
-
-
-
-
-		  /** extract the channels used by the src and snk nodes in the prior time slot and store them in
-		   * an array
-		   */
-
-		  /**Get the parameters from the instruction in the src node's prior time slot*/
-		  //var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
-		  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-		  //
-		  //		  /**Get a copy of the parameters */
-		  //	var instructionParameters = instructionParametersArrayList.get(i); 
-
-		  //	channels.remove(instructionParameters.getChannel());
-		  //}
-
-
-		  /**Get the parameters from the instruction in the snk node's prior time slot*/
-		  //instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
-		  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-		  /** Get a copy of the parameters*/ 
-		  //	var instructionParameters = instructionParametersArrayList.get(i); 
-
-		  //	channels.remove(instructionParameters.getChannel());
-		  //}
-		  
 		  
 	  }
-	  
-
-	  
-	  
-//---------------------------------------------------------------------------------------------------
 	  
 	  
 	  /**Get the last used channel for the node, then increment it because you don't want same channel in consecutive
 	   * timeslots. Make it channel 0 if it exceeds max amount of channels available
 	   */
-
-	  Integer channel = workLoad.getNodeChannel(nodeName); 
-	  channel=updateChannel(channel);
-	  
-	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
-
-	  //channel++; 
-
-	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/
-
-	  //if (channel >= getNumChannels()) { 
-	  //	channel = 0;
-	  //}
-
+	  Integer indexChannel = workLoad.getNodeChannel(nodeName); 
+	  indexChannel=updateChannel(indexChannel);
 	  
 	  
-	  
-	  
-	  
-//--------------------------------------------------------------------
-	  
-	  
-	  /**loop until a channel is found or we run out of channels to assign*/
-
-	  //var channelFound = false;
-	  //while (!channelFound && !channels.isEmpty()) {                                                
-		  //var channelString = String.valueOf(channel);
-		 // var channelRemoved = channels.remove(channelString);
-		//  if (channelRemoved) {
-			  /** newChannel has the channel*/
-			//  newChannel = channelString;
-		//	  channelFound = true;
-	//	  } else {
-			  /** try another channel*/
-//			  channel += 1;
-
-			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
-
-			  //if (channel >= getNumChannels()) { 
-				//  channel = 0;
-			//  }
-		//  }
-	  //}
-
 	  
 	  /**Helper method that will return the next available channel.*/
-	  newChannel=findNewChannel(channels, channel, newChannel);
+	  openChannel =findNewChannel(availableChannels, indexChannel, openChannel );
 	  
-	  
-//----------------------------------------------------------------------------------------------
 	  
 	  
 	  /**returns UNKNOWN to indicate no channel found. This should never happen. */
-	  return newChannel; 
+	  return openChannel ; 
   }
   
   
@@ -1129,13 +1038,13 @@ public class Program implements SystemAttributes {
    * 
    * @param priorTime, previous time slot
    * @param dsl, an instance of the Warp DSL class for parsing instructions
-   * @param channels, available channels at the CURRENT time
+   * @param availableChannels, available channels at the CURRENT time
    * @param schedule, the current program schedule
    * @param srcNodeIndex, index of the source node
    * @param snkNodeIndex, index of the snk node
    */
 
-  private void removeChannels(Integer priorTime, WarpDSL dsl, Set<String> channels, ProgramSchedule schedule, 
+  private void removeChannels(Integer priorTime, WarpDSL dsl, Set<String> availableChannels, ProgramSchedule schedule, 
 		  					Integer srcNodeIndex, Integer snkNodeIndex) {
 	  /**Get the prior schedule time slot to see what channels were used in
 	   *   that slot, which have to be avoided here
@@ -1150,31 +1059,10 @@ public class Program implements SystemAttributes {
 	  /** Extract the channels used by the src and snk nodes in the prior time slot and store them in
 	   * an array, then remove if needed
 	   */
-
-	  /**Get the parameters from the instruction in the src node's prior time slot*/
-	  //var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); 
-	  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-		  /**Get a copy of the parameters */
-//		  var instructionParameters = instructionParametersArrayList.get(i); 
-		  
-		  /**Remove this channel from previous instruction from our current channels available */
-	//	  channels.remove(instructionParameters.getChannel());
-	  //}
-	  extracted(dsl, channels, srcPriorInstruction);
-
-	  /**Get the parameters from the instruction in the snk node's prior time slot*/
-	  //instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); 
-	  //for (int i = 0; i < instructionParametersArrayList.size(); i++) {
-
-		  /** Get a copy of the parameters*/ 
-//		  var instructionParameters = instructionParametersArrayList.get(i); 
-
-		  /**Remove this channel from previous instruction from our current channels available */
-	//	  channels.remove(instructionParameters.getChannel());
-	  //}
-
-	  extracted(dsl, channels, snkPriorInstruction);
+	  extracted(dsl, availableChannels, srcPriorInstruction);
+	  extracted(dsl, availableChannels, snkPriorInstruction);
+	  
+	  
   }
 
   /**Helper function for method removeChannels() where we get parameters from said priorinstruction
@@ -1183,10 +1071,10 @@ public class Program implements SystemAttributes {
    * 
    * 
    * @param dsl, an instance of the Warp DSL class for parsing instructions
-   * @param channels, available channels at the CURRENT time
+   * @param availableChannels, available channels at the CURRENT time
    * @param priorInstruction, String of instruction of prior timeslot
    */
-  private void extracted(WarpDSL dsl, Set<String> channels, String priorInstruction ) {
+  private void extracted(WarpDSL dsl, Set<String> availableChannels, String priorInstruction ) {
 	  /**Get the parameters from the instruction in the node's prior time slot*/
 	  var instructionParametersArrayList = dsl.getInstructionParameters(priorInstruction ); 
 	  for (int i = 0; i < instructionParametersArrayList.size(); i++) {
@@ -1195,7 +1083,7 @@ public class Program implements SystemAttributes {
 		  var instructionParameters = instructionParametersArrayList.get(i); 
 		  
 		  /**Remove this channel from previous instruction from our current channels available */
-		  channels.remove(instructionParameters.getChannel());
+		  availableChannels.remove(instructionParameters.getChannel());
 	  }
 	  
 	  
@@ -1206,72 +1094,53 @@ public class Program implements SystemAttributes {
   /**Helper method that updates the channel when we go on to another time slot, because we don't want them to be 
    * consecutive. Increases by one, unless we've gone over max channels available, then cycle back to one.
    * 
-   * @param channel, last channel we were on
-   * @return channel, now incremented by one, unless the incremented value is higher than availabe channels, in that case then 0
+   * @param indexChannel, last channel we were on
+   * @return indexChannel, now incremented by one, unless the incremented value is higher than availabe channels, in that case then 0
    */
   
-  private Integer updateChannel(Integer channel) {
+  private Integer updateChannel(Integer indexChannel) {
 	  
 	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/
-	  channel++; 
+	  indexChannel++; 
 
 	  
 	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/
-	  if (channel >= getNumChannels()) { 
-		  channel = 0;
+	  if (indexChannel >= getNumChannels()) { 
+		  indexChannel = 0;
 	  }
 	  
-	  return channel;
+	  return indexChannel;
   }
   
   
   /**This method scans through available channels, removes the one it picks (so it can’t be reused), and 
    * returns that channel’s name as a string.
    * 
-   * @param channels, available channels to look through
-   * @param channel, this the starting channel the loop below begins with. 
-   * @param newChannel, just passing in the variable so it can be set later. Should be UNKNOWN
-   * @return newChannel, final channel that is ultimately the next available 
+   * @param availableChannels, available channels to look through
+   * @param indexChannel, this the starting channel the loop below begins with. 
+   * @param openChannel, just passing in the variable so it can be set later. Should be UNKNOWN
+   * @return openChannel, final channel that is ultimately the next available 
    */
-  private String findNewChannel(Set<String> channels, Integer channel, String newChannel) {
+  private String findNewChannel(Set<String> availableChannels, Integer indexChannel, String openChannel) {
 	  
 	  /**loop until a channel is found or we run out of channels to assign*/
 	  var channelFound = false;
-	  while (!channelFound && !channels.isEmpty()) {                                                
-		  var channelString = String.valueOf(channel);
-		  var channelRemoved = channels.remove(channelString);
+	  while (!channelFound && !availableChannels.isEmpty()) {                                                
+		  var channelString = String.valueOf(indexChannel);
+		  var channelRemoved = availableChannels.remove(channelString);
 		  if (channelRemoved) {
 			  /** newChannel has the channel*/
-			  newChannel = channelString;
+			  openChannel = channelString;
 			  channelFound = true;
 		  } else {
-			  /** try another channel*/
-			  //channel += 1;
-
-			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
-
-			  //if (channel >= getNumChannels()) { 
-				//  channel = 0;
-			  //}
-			  
-			  channel = updateChannel(channel);
+			  /** try another channel, increment unless we go over max channels, then go back to 0*/
+			  indexChannel = updateChannel(indexChannel);
 			  
 		  }
 	  }
 	  
-	  return newChannel;
+	  return openChannel;
   }
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
   
   

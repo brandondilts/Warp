@@ -4,7 +4,7 @@
     <eAnnotations xmi:id="_6-5xwKeaEfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
       <contents xmi:type="ecore:EAnnotation" xmi:id="_6-6Y0KeaEfC9ddHFmiJaJw" source="codegen">
         <details xmi:id="_6-6Y0aeaEfC9ddHFmiJaJw" key="codegenDirectory" value="/cs2820-fall25/src"/>
-        <details xmi:id="_930foKeaEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractMap.java;2633489473/1;/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractWarpAction.java;1565351679/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activation.java;3634548837/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activations.java;3305092594/1;/cs2820-fall25/src/edu/uiowa/cs/warp/BasicPoset.java;3238489715/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;3871691049/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;678060769/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Channels.java;1277540253/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CodeFragment.java;1941462046/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CombinedActivation.java;3978818808/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CommunicationGraphVisualization.java;1210635999/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ConnectivityPoset.java;3754377617/1;/cs2820-fall25/src/edu/uiowa/cs/warp/DeadlineComparator.java;492899634/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Description.java;2596849957/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Edge.java;1242144003/1;/cs2820-fall25/src/edu/uiowa/cs/warp/EdgeMap.java;3152562338/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionAnalysis.java;2067643482/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionVisualization.java;2891124592/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FileManager.java;2473593040/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Flow.java;889275975/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowMap.java;3735737588/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowNodeToActivationMap.java;4234899521/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizListener.java;3174600907/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizVisualization.java;3458530748/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Gui.java;1763302332/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GuiWindow.java;649977820/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileEditor.java;4014190197/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileMenu.java;3984019663/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InstructionTimeSlot.java;3408505142/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyAnalysis.java;1072197440/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyVisualization.java;2496837613/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatestReleaseTimeComparator.java;1106993157/1;/cs2820-fall25/src/edu/uiowa/cs/warp/MaxPhaseComparator.java;1745026972/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Node.java;1243472081/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NodeMap.java;2177811796/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NonPreemptiveSchedule.java;387408079/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NotImplentedVisualization.java;1296318903/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observable.java;3746948948/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observer.java;1829406991/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsEditor.java;1325216884/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsMenu.java;3468935839/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PeriodComparator.java;3057078727/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Poset.java;4263200805/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PreemptiveSchedule.java;3080876127/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PrintAction.java;1651292742/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PriorityComparator.java;349151360/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ZoomAction.java;2854173997/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramSchedule.java;3056425190/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramVisualization.java;2722620637/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeComparator.java;2065273961/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeQueue.java;1776494724/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityAnalysis.java;2150678013/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityParameters.java;378857794/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityRow.java;3195166460/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityTable.java;2918095589/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityVisualization.java;3572538415/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReportVisualization.java;2640366257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Row.java;3413533457/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadVisualization.java;2999610205/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObjectQueue.java;3263525257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Schedule.java;849861630/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTable.java;970860350/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTime.java;2579980776/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SensorNetworkVisualization.java;2905023494/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ShowOptionsAction.java;2613110072/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SimulatorInput.java;3699590899/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SortedPeriodQueue.java;3537725478/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SystemAttributes.java;3485295146/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Table.java;2577872269/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ViewMenu.java;1105137832/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualizable.java;815189421/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualization.java;2325806100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/VisualizationFactory.java;2932992945/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Warp.java;3531956100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadListener.java;1478656677/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpDSL.java;4028865099/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpGraph.java;3888457775/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpInterface.java;1209177618/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpPoset.java;4000167019/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpSystem.java;3250418422/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoad.java;1504524397/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpController.java;1946840755/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObject.java;2451757979/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Program.java;1569466990/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Options.java;3584614944/1;/cs2820-fall25/test/edu/uiowa/cs/warp/ChannelsTest.java;2471127833/1;/cs2820-fall25/test/edu/uiowa/cs/warp/WorkLoadTest.java;1457122061/1;"/>
+        <details xmi:id="_930foKeaEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractMap.java;2633489473/1;/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractWarpAction.java;1565351679/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activation.java;3634548837/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activations.java;3305092594/1;/cs2820-fall25/src/edu/uiowa/cs/warp/BasicPoset.java;3238489715/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;3871691049/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;678060769/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Channels.java;1277540253/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CodeFragment.java;1941462046/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CombinedActivation.java;3978818808/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CommunicationGraphVisualization.java;1210635999/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ConnectivityPoset.java;3754377617/1;/cs2820-fall25/src/edu/uiowa/cs/warp/DeadlineComparator.java;492899634/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Description.java;2596849957/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Edge.java;1242144003/1;/cs2820-fall25/src/edu/uiowa/cs/warp/EdgeMap.java;3152562338/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionAnalysis.java;2067643482/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionVisualization.java;2891124592/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FileManager.java;2473593040/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Flow.java;889275975/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowMap.java;3735737588/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowNodeToActivationMap.java;4234899521/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizListener.java;3174600907/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizVisualization.java;3458530748/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Gui.java;1763302332/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GuiWindow.java;649977820/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileEditor.java;4014190197/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileMenu.java;3984019663/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InstructionTimeSlot.java;3408505142/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyAnalysis.java;1072197440/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyVisualization.java;2496837613/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatestReleaseTimeComparator.java;1106993157/1;/cs2820-fall25/src/edu/uiowa/cs/warp/MaxPhaseComparator.java;1745026972/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Node.java;1243472081/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NodeMap.java;2177811796/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NonPreemptiveSchedule.java;387408079/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NotImplentedVisualization.java;1296318903/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observable.java;3746948948/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observer.java;1829406991/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsEditor.java;1325216884/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsMenu.java;3468935839/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PeriodComparator.java;3057078727/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Poset.java;4263200805/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PreemptiveSchedule.java;3080876127/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PrintAction.java;1651292742/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PriorityComparator.java;349151360/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ZoomAction.java;2854173997/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramSchedule.java;3056425190/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramVisualization.java;2722620637/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeComparator.java;2065273961/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeQueue.java;1776494724/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityAnalysis.java;2150678013/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityParameters.java;378857794/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityRow.java;3195166460/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityTable.java;2918095589/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityVisualization.java;3572538415/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReportVisualization.java;2640366257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Row.java;3413533457/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadVisualization.java;2999610205/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObjectQueue.java;3263525257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Schedule.java;849861630/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTable.java;970860350/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTime.java;2579980776/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SensorNetworkVisualization.java;2905023494/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ShowOptionsAction.java;2613110072/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SimulatorInput.java;3699590899/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SortedPeriodQueue.java;3537725478/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SystemAttributes.java;3485295146/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Table.java;2577872269/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ViewMenu.java;1105137832/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualizable.java;815189421/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualization.java;2325806100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/VisualizationFactory.java;2932992945/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Warp.java;3531956100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadListener.java;1478656677/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpDSL.java;4028865099/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpGraph.java;3888457775/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpInterface.java;1209177618/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpPoset.java;4000167019/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpSystem.java;3250418422/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoad.java;1504524397/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpController.java;1946840755/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObject.java;2451757979/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Program.java;53919452/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Options.java;3584614944/1;/cs2820-fall25/test/edu/uiowa/cs/warp/ChannelsTest.java;2471127833/1;/cs2820-fall25/test/edu/uiowa/cs/warp/WorkLoadTest.java;1457122061/1;"/>
       </contents>
     </eAnnotations>
     <elementImport xmi:id="_7zURQKeaEfC9ddHFmiJaJw">
@@ -14268,7 +14268,7 @@ Instead, this controller class was created to separate the menu&#xD;
               </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_73veQKeaEfC9ddHFmiJaJw" name="Program">
-              <ownedComment xmi:id="_0_t_oK9zEfC9ddHFmiJaJw">
+              <ownedComment xmi:id="_3Za5kK-BEfC9ddHFmiJaJw">
                 <body>Program class to initialize schedule, I think.&#xD;
 &#xD;
 @author sgoddard&#xD;
@@ -15398,133 +15398,42 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
                 <language>java</language>
                 <body>/**indicates no channel was available. The caller will need to check this result*/&#xD;
-	  var newChannel = UNKNOWN; &#xD;
+	  var openChannel = UNKNOWN; &#xD;
 &#xD;
 	  /** create an instance of the Warp DSL class for parsing instructions*/&#xD;
 	  var dsl = new WarpDSL();&#xD;
-&#xD;
-	  //this was moved into removeChannels helper since its only used there&#xD;
-	  //InstructionTimeSlot priorInstructionTimeSlot;&#xD;
-&#xD;
-	  var channels = channelsAvailable.getChannelSet(currentTime);&#xD;
-&#xD;
+	  var availableChannels = channelsAvailable.getChannelSet(currentTime);&#xD;
 &#xD;
 &#xD;
 &#xD;
 	  if (currentTime > 0) { &#xD;
-		  /**Get the prior schedule time slot to see what channels were used in&#xD;
-		   *   that slot, which have to be avoided here&#xD;
-		   */ &#xD;
-		  //Integer priorTime = currentTime - 1;&#xD;
-		  //priorInstructionTimeSlot = schedule.get(priorTime); // get a copy of the prior time slot&#xD;
-&#xD;
-&#xD;
-		  //var srcPriorInstruction = priorInstructionTimeSlot.get(srcNodeIndex);&#xD;
-		  //var snkPriorInstruction = priorInstructionTimeSlot.get(snkNodeIndex);&#xD;
-&#xD;
-&#xD;
+		  &#xD;
 		  /**Helper method that removed priorTime, priorInstructionTimeSlot, srcPriorInstruction, snkPriorInstruction,&#xD;
 		   * and instructionParametersArrayList initialization and following loops for simplicity and computes them in this method &#xD;
 		   * instead. Takes in dsl, channels, schedule, srcNodeIndex, snkNodeIndex to pass the info along to next method, and &#xD;
 		   * priorTime is the first arguement currentTime-1.&#xD;
 		   */&#xD;
-		  removeChannels(currentTime - 1, dsl, channels, schedule, srcNodeIndex, snkNodeIndex);&#xD;
+		  removeChannels(currentTime - 1, dsl, availableChannels, schedule, srcNodeIndex, snkNodeIndex);&#xD;
 &#xD;
-&#xD;
-&#xD;
-&#xD;
-&#xD;
-		  /** extract the channels used by the src and snk nodes in the prior time slot and store them in&#xD;
-		   * an array&#xD;
-		   */&#xD;
-&#xD;
-		  /**Get the parameters from the instruction in the src node's prior time slot*/&#xD;
-		  //var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); &#xD;
-		  //for (int i = 0; i &lt; instructionParametersArrayList.size(); i++) {&#xD;
-		  //&#xD;
-		  //		  /**Get a copy of the parameters */&#xD;
-		  //	var instructionParameters = instructionParametersArrayList.get(i); &#xD;
-&#xD;
-		  //	channels.remove(instructionParameters.getChannel());&#xD;
-		  //}&#xD;
-&#xD;
-&#xD;
-		  /**Get the parameters from the instruction in the snk node's prior time slot*/&#xD;
-		  //instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); &#xD;
-		  //for (int i = 0; i &lt; instructionParametersArrayList.size(); i++) {&#xD;
-&#xD;
-		  /** Get a copy of the parameters*/ &#xD;
-		  //	var instructionParameters = instructionParametersArrayList.get(i); &#xD;
-&#xD;
-		  //	channels.remove(instructionParameters.getChannel());&#xD;
-		  //}&#xD;
-		  &#xD;
 		  &#xD;
 	  }&#xD;
-	  &#xD;
-&#xD;
-	  &#xD;
-	  &#xD;
-//---------------------------------------------------------------------------------------------------&#xD;
 	  &#xD;
 	  &#xD;
 	  /**Get the last used channel for the node, then increment it because you don't want same channel in consecutive&#xD;
 	   * timeslots. Make it channel 0 if it exceeds max amount of channels available&#xD;
 	   */&#xD;
-&#xD;
-	  Integer channel = workLoad.getNodeChannel(nodeName); &#xD;
-	  channel=updateChannel(channel);&#xD;
-	  &#xD;
-	  /**increment the channel because we don't use the same channel in consecutive time slots for the same node*/&#xD;
-&#xD;
-	  //channel++; &#xD;
-&#xD;
-	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/&#xD;
-&#xD;
-	  //if (channel >= getNumChannels()) { &#xD;
-	  //	channel = 0;&#xD;
-	  //}&#xD;
-&#xD;
+	  Integer indexChannel = workLoad.getNodeChannel(nodeName); &#xD;
+	  indexChannel=updateChannel(indexChannel);&#xD;
 	  &#xD;
 	  &#xD;
-	  &#xD;
-	  &#xD;
-	  &#xD;
-//--------------------------------------------------------------------&#xD;
-	  &#xD;
-	  &#xD;
-	  /**loop until a channel is found or we run out of channels to assign*/&#xD;
-&#xD;
-	  //var channelFound = false;&#xD;
-	  //while (!channelFound &amp;&amp; !channels.isEmpty()) {                                                &#xD;
-		  //var channelString = String.valueOf(channel);&#xD;
-		 // var channelRemoved = channels.remove(channelString);&#xD;
-		//  if (channelRemoved) {&#xD;
-			  /** newChannel has the channel*/&#xD;
-			//  newChannel = channelString;&#xD;
-		//	  channelFound = true;&#xD;
-	//	  } else {&#xD;
-			  /** try another channel*/&#xD;
-//			  channel += 1;&#xD;
-&#xD;
-			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/&#xD;
-&#xD;
-			  //if (channel >= getNumChannels()) { &#xD;
-				//  channel = 0;&#xD;
-			//  }&#xD;
-		//  }&#xD;
-	  //}&#xD;
-&#xD;
 	  &#xD;
 	  /**Helper method that will return the next available channel.*/&#xD;
-	  newChannel=findNewChannel(channels, channel, newChannel);&#xD;
+	  openChannel =findNewChannel(availableChannels, indexChannel, openChannel );&#xD;
 	  &#xD;
-	  &#xD;
-//----------------------------------------------------------------------------------------------&#xD;
 	  &#xD;
 	  &#xD;
 	  /**returns UNKNOWN to indicate no channel found. This should never happen. */&#xD;
-	  return newChannel; &#xD;
+	  return openChannel ; &#xD;
   </body>
               </ownedBehavior>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_8HM2t6eaEfC9ddHFmiJaJw" name="selectPriority" specification="_73x6g6eaEfC9ddHFmiJaJw">
@@ -15747,7 +15656,7 @@ Instead, this controller class was created to separate the menu&#xD;
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_IVGfIqrCEfC9ddHFmiJaJw" name="dsl" type="_73K2gKeaEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_IVGfI6rCEfC9ddHFmiJaJw" name="channels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_IVGfI6rCEfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_IVGfJKrCEfC9ddHFmiJaJw" name="schedule" type="_72kZkKeaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_IVGfJarCEfC9ddHFmiJaJw" name="srcNodeIndex">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
@@ -15769,34 +15678,14 @@ Instead, this controller class was created to separate the menu&#xD;
 	  /** Extract the channels used by the src and snk nodes in the prior time slot and store them in&#xD;
 	   * an array, then remove if needed&#xD;
 	   */&#xD;
-&#xD;
-	  /**Get the parameters from the instruction in the src node's prior time slot*/&#xD;
-	  var instructionParametersArrayList = dsl.getInstructionParameters(srcPriorInstruction); &#xD;
-	  for (int i = 0; i &lt; instructionParametersArrayList.size(); i++) {&#xD;
-&#xD;
-		  /**Get a copy of the parameters */&#xD;
-		  var instructionParameters = instructionParametersArrayList.get(i); &#xD;
-		  &#xD;
-		  /**Remove this channel from previous instruction from our current channels available */&#xD;
-		  channels.remove(instructionParameters.getChannel());&#xD;
-	  }&#xD;
-&#xD;
-&#xD;
-	  /**Get the parameters from the instruction in the snk node's prior time slot*/&#xD;
-	  instructionParametersArrayList = dsl.getInstructionParameters(snkPriorInstruction); &#xD;
-	  for (int i = 0; i &lt; instructionParametersArrayList.size(); i++) {&#xD;
-&#xD;
-		  /** Get a copy of the parameters*/ &#xD;
-		  var instructionParameters = instructionParametersArrayList.get(i); &#xD;
-&#xD;
-		  /**Remove this channel from previous instruction from our current channels available */&#xD;
-		  channels.remove(instructionParameters.getChannel());&#xD;
-	  }&#xD;
-&#xD;
+	  extracted(dsl, availableChannels, srcPriorInstruction);&#xD;
+	  extracted(dsl, availableChannels, snkPriorInstruction);&#xD;
+	  &#xD;
+	  &#xD;
   </body>
               </ownedBehavior>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_zeZuUKrHEfC9ddHFmiJaJw" name="updateChannel" specification="_zeYgMKrHEfC9ddHFmiJaJw">
-                <ownedParameter xmi:id="_zeZuUarHEfC9ddHFmiJaJw" name="channel">
+                <ownedParameter xmi:id="_zeZuUarHEfC9ddHFmiJaJw" name="indexChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_zeZuUqrHEfC9ddHFmiJaJw" direction="return">
@@ -15805,23 +15694,23 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
                 <language>java</language>
                 <body>/**increment the channel because we don't use the same channel in consecutive time slots for the same node*/&#xD;
-	  channel++; &#xD;
+	  indexChannel++; &#xD;
 &#xD;
 	  &#xD;
 	  /**valid range is 0..NumChannels-1. Reset when channel hits max*/&#xD;
-	  if (channel >= getNumChannels()) { &#xD;
-		  channel = 0;&#xD;
+	  if (indexChannel >= getNumChannels()) { &#xD;
+		  indexChannel = 0;&#xD;
 	  }&#xD;
 	  &#xD;
-	  return channel;&#xD;
+	  return indexChannel;&#xD;
   </body>
               </ownedBehavior>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_bvmkcKrMEfC9ddHFmiJaJw" name="findNewChannel" specification="_bvlWUKrMEfC9ddHFmiJaJw">
-                <ownedParameter xmi:id="_bvmkcarMEfC9ddHFmiJaJw" name="channels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_bvmkcqrMEfC9ddHFmiJaJw" name="channel">
+                <ownedParameter xmi:id="_bvmkcarMEfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_bvmkcqrMEfC9ddHFmiJaJw" name="indexChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
-                <ownedParameter xmi:id="_bvmkc6rMEfC9ddHFmiJaJw" name="newChannel">
+                <ownedParameter xmi:id="_bvmkc6rMEfC9ddHFmiJaJw" name="openChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_bvmkdKrMEfC9ddHFmiJaJw" direction="return">
@@ -15831,34 +15720,47 @@ Instead, this controller class was created to separate the menu&#xD;
                 <language>java</language>
                 <body>/**loop until a channel is found or we run out of channels to assign*/&#xD;
 	  var channelFound = false;&#xD;
-	  while (!channelFound &amp;&amp; !channels.isEmpty()) {                                                &#xD;
-		  var channelString = String.valueOf(channel);&#xD;
-		  var channelRemoved = channels.remove(channelString);&#xD;
+	  while (!channelFound &amp;&amp; !availableChannels.isEmpty()) {                                                &#xD;
+		  var channelString = String.valueOf(indexChannel);&#xD;
+		  var channelRemoved = availableChannels.remove(channelString);&#xD;
 		  if (channelRemoved) {&#xD;
 			  /** newChannel has the channel*/&#xD;
-			  newChannel = channelString;&#xD;
+			  openChannel = channelString;&#xD;
 			  channelFound = true;&#xD;
 		  } else {&#xD;
-			  /** try another channel*/&#xD;
-			  //channel += 1;&#xD;
-&#xD;
-			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/&#xD;
-&#xD;
-			  //if (channel >= getNumChannels()) { &#xD;
-				//  channel = 0;&#xD;
-			  //}&#xD;
-			  &#xD;
-			  channel = updateChannel(channel);&#xD;
+			  /** try another channel, increment unless we go over max channels, then go back to 0*/&#xD;
+			  indexChannel = updateChannel(indexChannel);&#xD;
 			  &#xD;
 		  }&#xD;
 	  }&#xD;
 	  &#xD;
-	  return newChannel;&#xD;
+	  return openChannel;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_rzZ84K96EfC9ddHFmiJaJw" name="extracted" specification="_rzYHsK96EfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_rzZ84a96EfC9ddHFmiJaJw" name="dsl" type="_73K2gKeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_rzZ84q96EfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_rzZ84696EfC9ddHFmiJaJw" name="priorInstruction">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>/**Get the parameters from the instruction in the node's prior time slot*/&#xD;
+	  var instructionParametersArrayList = dsl.getInstructionParameters(priorInstruction ); &#xD;
+	  for (int i = 0; i &lt; instructionParametersArrayList.size(); i++) {&#xD;
+&#xD;
+		  /**Get a copy of the parameters */&#xD;
+		  var instructionParameters = instructionParametersArrayList.get(i); &#xD;
+		  &#xD;
+		  /**Remove this channel from previous instruction from our current channels available */&#xD;
+		  availableChannels.remove(instructionParameters.getChannel());&#xD;
+	  }&#xD;
+	  &#xD;
+	  &#xD;
   </body>
               </ownedBehavior>
               <ownedOperation xmi:id="_73wsYKeaEfC9ddHFmiJaJw" name="initializeClassAttributes" visibility="private" method="_8HMPlqeaEfC9ddHFmiJaJw"/>
               <ownedOperation xmi:id="_73wsYaeaEfC9ddHFmiJaJw" name="toWorkLoad" method="_8HMPl6eaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umsK9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3ZbgoK-BEfC9ddHFmiJaJw">
                   <body>Getter for private WorkLoad workLoad;&#xD;
 &#xD;
 @return workLoad object from class to provide basic WARP file management functions</body>
@@ -15947,7 +15849,7 @@ Instead, this controller class was created to separate the menu&#xD;
               <ownedOperation xmi:id="_73x6haeaEfC9ddHFmiJaJw" name="selectDM" method="_8HM2uaeaEfC9ddHFmiJaJw"/>
               <ownedOperation xmi:id="_73x6hqeaEfC9ddHFmiJaJw" name="selectRtHART" method="_8HM2uqeaEfC9ddHFmiJaJw"/>
               <ownedOperation xmi:id="_73yhkKeaEfC9ddHFmiJaJw" name="getSchedule" method="_8HM2v6eaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umta9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgpq-BEfC9ddHFmiJaJw">
                   <body>Getter for the private ProgramSchedule scheduleBuilt&#xD;
    * &#xD;
    * @return scheduleBuilt Is the private variable that is returned showing schedule when it is called</body>
@@ -15989,7 +15891,7 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_73zvtaeaEfC9ddHFmiJaJw" name="getNodeMapIndex" method="_8HNdoKeaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umtq9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgp6-BEfC9ddHFmiJaJw">
                   <body>Get the mapping from node names to index in schedule&#xD;
    * &#xD;
    * @return nodeIndexMap Mapping from node name to index in schedule</body>
@@ -16060,7 +15962,7 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_8FKPPKeaEfC9ddHFmiJaJw" name="findNextAvailableChannel" visibility="private" method="_8HM2sKeaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umsa9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgoa-BEfC9ddHFmiJaJw">
                   <body>Finds the next available channel for a node at the given time. Avoids reusing channels used in the &#xD;
    * previous time slot by the same source or sink nodes.&#xD;
    * &#xD;
@@ -16069,7 +15971,7 @@ Instead, this controller class was created to separate the menu&#xD;
    * @param currentTime, the current time slot index&#xD;
    * @param srcNodeIndex, index of the source node&#xD;
    * @param snkNodeIndex, index of the snk node&#xD;
-   * @return newChannel, the next available channel</body>
+   * @return openChannel, the next available channel</body>
                 </ownedComment>
                 <ownedParameter xmi:id="_8FKPPaeaEfC9ddHFmiJaJw" name="schedule" type="_72kZkKeaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_8FKPPqeaEfC9ddHFmiJaJw" name="nodeName">
@@ -16095,14 +15997,14 @@ Instead, this controller class was created to separate the menu&#xD;
                 <ownedParameter xmi:id="_8GBK0aeaEfC9ddHFmiJaJw" name="choice" type="_8F4n8aeaEfC9ddHFmiJaJw"/>
               </ownedOperation>
               <ownedOperation xmi:id="_IVFRAKrCEfC9ddHFmiJaJw" name="removeChannels" visibility="private" method="_IVGfIKrCEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umsq9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgoq-BEfC9ddHFmiJaJw">
                   <body>Helper method that grabs prior timeslots and grabs the index of its src and snk nodes. It extracts&#xD;
    * the channels used by these nodes and put them into an array. Then for every channel present from the previous,&#xD;
    * remove it from the current channels available. &#xD;
    * &#xD;
    * @param priorTime, previous time slot&#xD;
    * @param dsl, an instance of the Warp DSL class for parsing instructions&#xD;
-   * @param channels, available channels at the CURRENT time&#xD;
+   * @param availableChannels, available channels at the CURRENT time&#xD;
    * @param schedule, the current program schedule&#xD;
    * @param srcNodeIndex, index of the source node&#xD;
    * @param snkNodeIndex, index of the snk node</body>
@@ -16111,7 +16013,7 @@ Instead, this controller class was created to separate the menu&#xD;
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_IVFRAqrCEfC9ddHFmiJaJw" name="dsl" type="_73K2gKeaEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_IVFRA6rCEfC9ddHFmiJaJw" name="channels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_IVFRA6rCEfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_IVFRBKrCEfC9ddHFmiJaJw" name="schedule" type="_72kZkKeaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_IVFRBarCEfC9ddHFmiJaJw" name="srcNodeIndex">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
@@ -16121,14 +16023,14 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_zeYgMKrHEfC9ddHFmiJaJw" name="updateChannel" visibility="private" method="_zeZuUKrHEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_ums69zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3ZbgpK-BEfC9ddHFmiJaJw">
                   <body>Helper method that updates the channel when we go on to another time slot, because we don't want them to be &#xD;
    * consecutive. Increases by one, unless we've gone over max channels available, then cycle back to one.&#xD;
    * &#xD;
-   * @param channel, last channel we were on&#xD;
-   * @return channel, now incremented by one, unless the incremented value is higher than availabe channels, in that case then 0</body>
+   * @param indexChannel, last channel we were on&#xD;
+   * @return indexChannel, now incremented by one, unless the incremented value is higher than availabe channels, in that case then 0</body>
                 </ownedComment>
-                <ownedParameter xmi:id="_zeYgMarHEfC9ddHFmiJaJw" name="channel">
+                <ownedParameter xmi:id="_zeYgMarHEfC9ddHFmiJaJw" name="indexChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_zeYgMqrHEfC9ddHFmiJaJw" direction="return">
@@ -16136,23 +16038,40 @@ Instead, this controller class was created to separate the menu&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_bvlWUKrMEfC9ddHFmiJaJw" name="findNewChannel" visibility="private" method="_bvmkcKrMEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_0_umtK9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgpa-BEfC9ddHFmiJaJw">
                   <body>This method scans through available channels, removes the one it picks (so it can’t be reused), and &#xD;
    * returns that channel’s name as a string.&#xD;
    * &#xD;
-   * @param channels, available channels to look through&#xD;
-   * @param channel, this the starting channel the loop below begins with. &#xD;
-   * @param newChannel, just passing in the variable so it can be set later. Should be UNKNOWN&#xD;
-   * @return newChannel, final channel that is ultimately the next available</body>
+   * @param availableChannels, available channels to look through&#xD;
+   * @param indexChannel, this the starting channel the loop below begins with. &#xD;
+   * @param openChannel, just passing in the variable so it can be set later. Should be UNKNOWN&#xD;
+   * @return openChannel, final channel that is ultimately the next available</body>
                 </ownedComment>
-                <ownedParameter xmi:id="_bvlWUarMEfC9ddHFmiJaJw" name="channels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_bvlWUqrMEfC9ddHFmiJaJw" name="channel">
+                <ownedParameter xmi:id="_bvlWUarMEfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_bvlWUqrMEfC9ddHFmiJaJw" name="indexChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
                 </ownedParameter>
-                <ownedParameter xmi:id="_bvlWU6rMEfC9ddHFmiJaJw" name="newChannel">
+                <ownedParameter xmi:id="_bvlWU6rMEfC9ddHFmiJaJw" name="openChannel">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
                 </ownedParameter>
                 <ownedParameter xmi:id="_bvlWVKrMEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_rzYHsK96EfC9ddHFmiJaJw" name="extracted" visibility="private" method="_rzZ84K96EfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_3Zbgo6-BEfC9ddHFmiJaJw">
+                  <body>Helper function for method removeChannels() where we get parameters from said priorinstruction&#xD;
+   * copy the parameters of each instruction in the ArrayList. Grab channel from this parameter and&#xD;
+   * remove it from our available channels.&#xD;
+   * &#xD;
+   * &#xD;
+   * @param dsl, an instance of the Warp DSL class for parsing instructions&#xD;
+   * @param availableChannels, available channels at the CURRENT time&#xD;
+   * @param priorInstruction, String of instruction of prior timeslot</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_rzYHsa96EfC9ddHFmiJaJw" name="dsl" type="_73K2gKeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_rzYHsq96EfC9ddHFmiJaJw" name="availableChannels" type="_8EFRJaeaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_rzYHs696EfC9ddHFmiJaJw" name="priorInstruction">
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
                 </ownedParameter>
               </ownedOperation>
@@ -20366,4 +20285,5 @@ they can be overridden by command-line options or the graphical user interface.&
   <UMLLabProfile:Patch xmi:id="_937NUKeaEfC9ddHFmiJaJw" base_Element="_73AecKeaEfC9ddHFmiJaJw" patchText="@@ -298,34 +298,32 @@&#xA; emVisualizations&#xA;-()&#xA;  %7B%0D%0A    SOURCE, &#xA;@@ -548,18 +548,16 @@&#xA; izations&#xA;-()&#xA;  %7B%0D%0A    &#xA;" conflicting="false"/>
   <UMLLabProfile:Generics xmi:id="_IVF4EKrCEfC9ddHFmiJaJw" genericsValue="String" base_Element="_IVFRA6rCEfC9ddHFmiJaJw"/>
   <UMLLabProfile:Generics xmi:id="_bvlWVarMEfC9ddHFmiJaJw" genericsValue="String" base_Element="_bvlWUarMEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Generics xmi:id="_rzYHtK96EfC9ddHFmiJaJw" genericsValue="String" base_Element="_rzYHsq96EfC9ddHFmiJaJw"/>
 </xmi:XMI>
