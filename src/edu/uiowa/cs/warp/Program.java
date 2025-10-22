@@ -1222,13 +1222,16 @@ public class Program implements SystemAttributes {
 			  channelFound = true;
 		  } else {
 			  /** try another channel*/
-			  channel += 1;
+			  //channel += 1;
 
 			  /**Valid range is 0..NumChannels-1. Rest when channel hits max*/
 
-			  if (channel >= getNumChannels()) { 
-				  channel = 0;
-			  }
+			  //if (channel >= getNumChannels()) { 
+				//  channel = 0;
+			  //}
+			  
+			  channel = updateChannel(channel);
+			  
 		  }
 	  }
 	  
