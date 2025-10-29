@@ -98,3 +98,27 @@ Connor Pospisil
 
 
 <br>
+
+<p>
+Sprint1-Nov 11: Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
+warp's process for 'ca' option. Also potentially made an UML class diagram of methods that will be used 
+without their implementation yet. Also a powerpoint explaining what our general workflow (i.e. explaining how 
+each public method and it's potential public helpers will have at least one JUnit test to test functionality,
+java Doc will be utilized extensibly describing inputs/outputs/general logic, etc).
+
+ChannelVisualization will need these methods:... 
+
+
+Below is the break down of work each partner did.
+
+Brandon Dilts
+-
+
+Connor Pospisil
+-
+
+
+
+
+
+<br>
