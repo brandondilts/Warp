@@ -100,8 +100,6 @@ Connor Pospisil
 <br>
 
 # Sprint1-Nov 11: 
-<br>
-
 # Important Document: Sequence Diagram 
 	Explanantion:
 	- Generally speaking, low interest/relevant attribute sets/gets are not detailed.​
