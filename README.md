@@ -99,23 +99,53 @@ Connor Pospisil
 
 <br>
 
-<p>
-Sprint1-Nov 11: Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
+# Sprint1-Nov 11: 
+
+## Important Document: Sequence Diagram 
+	Explanantion:
+	- Generally speaking, low interest/relevant attribute sets/gets are not detailed.​
+
+	- Also, ".getOptions()" calls are denoted only for the first few instances, then is forgone for
+	  every other to reduce clutter​
+
+	- Sequence diagram and its source code can be found in the top level folder named "Design
+	  Folder"
+
+## Important Document: Power Point
+	Explanation: 
+	General capturing of what we are planning to do. For example, it discusses the tasks to be done, a simple timeline to show order,
+	a list of Who will do what, our testing plan, how we intend to document, and a simple explanation of important documents of a 
+	sprint. 
+
+## Readme's specific high-level overview
+Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
 warp's process for 'ca' option. Also potentially made an UML class diagram of methods that will be used 
 without their implementation yet. Also a powerpoint explaining what our general workflow (i.e. explaining how 
 each public method and it's potential public helpers will have at least one JUnit test to test functionality,
 java Doc will be utilized extensibly describing inputs/outputs/general logic, etc).
 
-ChannelVisualization will need these methods:... 
+## Visualization Methods
+	ChannelVisualization will need these methods:
+		- displayVisualization()
+		- createHeader()
+		- createFooter()
+		- createColumnHeader()
+		- createVizualizationChannelData()
+		- createTitle()
 
 
-Below is the break down of work each partner did.
+# Below is the break down of work each partner did (Sprint1)
 
-Brandon Dilts
--
+	Brandon Dilts
+	- Created the Sequence Diagram 
 
-Connor Pospisil
--
+	Connor Pospisil
+	- Documentation: Power point and Readme
+	- Created UML Class diagram (potential future use)
+	
+	Sean Mukunza 
+	- Documentation: Power point and Readme
+
 
 
 
