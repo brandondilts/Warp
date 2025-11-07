@@ -100,8 +100,9 @@ Connor Pospisil
 <br>
 
 # Sprint1-Nov 11: 
+<br>
 
-Important Document: Sequence Diagram 
+# Important Document: Sequence Diagram 
 	Explanantion:
 	- Generally speaking, low interest/relevant attribute sets/gets are not detailed.​
 
@@ -111,13 +112,13 @@ Important Document: Sequence Diagram
 	- Sequence diagram and its source code can be found in the top level folder named "Design
 	  Folder"
 
-Important Document: Power Point
+# Important Document: Power Point
 	Explanation: 
 	General capturing of what we are planning to do. For example, it discusses the tasks to be done, a simple timeline to show order,
 	a list of Who will do what, our testing plan, how we intend to document, and a simple explanation of important documents of a 
 	sprint. 
 
-Readme's specific high-level overview
+# Readme's specific high-level overview
 
 Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
 warp's process for 'ca' option. Also potentially made an UML class diagram of methods that will be used 
@@ -125,7 +126,7 @@ without their implementation yet. Also a powerpoint explaining what our general 
 each public method and it's potential public helpers will have at least one JUnit test to test functionality,
 java Doc will be utilized extensibly describing inputs/outputs/general logic, etc).
 
-Visualization Methods
+# Visualization Methods
 	ChannelVisualization will need these methods:
 		- displayVisualization()
 		- createHeader()
@@ -135,7 +136,7 @@ Visualization Methods
 		- createTitle()
 
 
-Below is the break down of work each partner did (Sprint1)
+# Below is the break down of work each partner did (Sprint1) 
 
 	Brandon Dilts
 	- Created the Sequence Diagram 
