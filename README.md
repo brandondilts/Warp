@@ -145,7 +145,9 @@ java Doc will be utilized extensibly describing inputs/outputs/general logic, et
 	
 	Sean Mukunza 
 	- Documentation: Power point and Readme
-
+	
+	Dallas 
+	- Documentation: Power point
 
 
 
