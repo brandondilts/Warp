@@ -115,6 +115,7 @@ Connor Pospisil
 	General capturing of what we are planning to do. For example, it discusses the tasks to be done, a simple timeline to show order,
 	a list of Who will do what, our testing plan, how we intend to document, and a simple explanation of important documents of a 
 	sprint. 
+	- Can be found in the "Design Folder"
 
 # Readme's specific high-level overview
 
