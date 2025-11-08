@@ -130,7 +130,7 @@ java Doc will be utilized extensibly describing inputs/outputs/general logic, et
 		- createHeader()
 		- createFooter()
 		- createColumnHeader()
-		- createVizualizationChannelData()
+		- createVizualizationData()
 		- createTitle()
 
 
