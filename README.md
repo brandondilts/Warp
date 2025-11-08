@@ -146,7 +146,7 @@ java Doc will be utilized extensibly describing inputs/outputs/general logic, et
 	Sean Mukunza 
 	- Documentation: Power point and Readme
 	
-	Dallas 
+	Dallas Jackson
 	- Documentation: Power point
 
 
