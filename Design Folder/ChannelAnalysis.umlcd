@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.yattasolutions.uml.diagrams.classifier:ClassDiagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.yattasolutions.diagrams="http://ns.yatta-solutions.com/umllab/diagrams/1.1.0" xmlns:com.yattasolutions.uml.diagrams.classifier="http://ns.yatta-solutions.com/umllab/diagrams/classifier/1.1.0" xmi:id="_EbZV4LzaEfC9ddHFmiJaJw">
+  <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eycj8LzaEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_FdMKELzaEfC9ddHFmiJaJw" targetItem="_FdQbibzaEfC9ddHFmiJaJw" sourceItem="_Fc9gkLzaEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_FdMxIbzaEfC9ddHFmiJaJw" targetItem="_FdRCkLzaEfC9ddHFmiJaJw" sourceItem="_FdMxILzaEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_FdNYMbzaEfC9ddHFmiJaJw" targetItem="_FdRClbzaEfC9ddHFmiJaJw" sourceItem="_FdNYMLzaEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_FdNYM7zaEfC9ddHFmiJaJw" targetItem="_FdRCmrzaEfC9ddHFmiJaJw" sourceItem="_FdNYMrzaEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_FdP0cLzaEfC9ddHFmiJaJw" sourceAnchor="108.0,0.0" targetAnchor="109.0,225.0" target="_HFtnELzaEfC9ddHFmiJaJw" source="_FdQbibzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EytCoLzaEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_HFuOJLzaEfC9ddHFmiJaJw" position="536.0,201.0"/>
+    <stereotypes xmi:id="_FdP0cbzaEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EytpsLzaEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <nameVisual xmi:id="_FdP0crzaEfC9ddHFmiJaJw" text="">
+      <visualProperties xmi:id="_HNtsgLzaEfC9ddHFmiJaJw" position="-81.0,-31.0"/>
+    </nameVisual>
+    <sourceRole xmi:id="_FdP0c7zaEfC9ddHFmiJaJw" aggregationKind="NONE" name="">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EytCobzaEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_HNtFcLzaEfC9ddHFmiJaJw" position="-17.0,-53.0"/>
+      <visibility xmi:id="_FdP0dLzaEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_FdP0dbzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_FdP0drzaEfC9ddHFmiJaJw" aggregationKind="NONE" name="program" navigable="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyqmYLzaEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_HNtsgbzaEfC9ddHFmiJaJw" position="2.0,6.0"/>
+      <visibility xmi:id="_FdP0d7zaEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_FdP0eLzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_FdQbgLzaEfC9ddHFmiJaJw" sourceAnchor="356.0,0.0" targetAnchor="78.0,238.0" target="_HFuOILzaEfC9ddHFmiJaJw" source="_FdQbibzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EytpsbzaEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_HFuOJbzaEfC9ddHFmiJaJw" position="720.0,135.0"/>
+    <stereotypes xmi:id="_FdQbgbzaEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eytps7zaEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <nameVisual xmi:id="_FdQbgrzaEfC9ddHFmiJaJw" text="">
+      <visualProperties xmi:id="_HNuTkbzaEfC9ddHFmiJaJw" position="-81.0,-24.0"/>
+    </nameVisual>
+    <sourceRole xmi:id="_FdQbg7zaEfC9ddHFmiJaJw" aggregationKind="NONE" name="">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EytpsrzaEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_HNuTkLzaEfC9ddHFmiJaJw" position="-17.0,-49.0"/>
+      <visibility xmi:id="_FdQbhLzaEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_FdQbhbzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_FdQbhrzaEfC9ddHFmiJaJw" aggregationKind="NONE" name="programTable" navigable="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyrNcLzaEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_HNu6oLzaEfC9ddHFmiJaJw" position="2.0,1.0"/>
+      <visibility xmi:id="_FdQbh7zaEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_FdQbiLzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_Fc9gkLzaEfC9ddHFmiJaJw" sourceConnectionVisual="_FdMKELzaEfC9ddHFmiJaJw" text="Performs a channel analysis of the WARP program.&#xD;&#xA;&lt;p>&#xD;&#xA;&#xD;&#xA;CS2820 Fall 2025 Project: Implement this class to analyze the use of&#xD;&#xA;channels by the Warp program. A channel analysis table is created that&#xD;&#xA;shows the nodes and flows using each channel in each time slot.&#xD;&#xA;&#xD;&#xA;@author sgoddard&#xD;&#xA;@version 2.0 Fall 2025&#xD;&#xA; *" item="_FdQbibzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eyr0h7zaEfC9ddHFmiJaJw"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_FdMxILzaEfC9ddHFmiJaJw" sourceConnectionVisual="_FdMxIbzaEfC9ddHFmiJaJw" text="Checks to see if there is a channel conflict&#xD;&#xA;   * &#xD;&#xA;   * @return true if there is a conflict, false if there isn't" item="_FdRCkLzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EysbkbzaEfC9ddHFmiJaJw"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_FdNYMLzaEfC9ddHFmiJaJw" sourceConnectionVisual="_FdNYMbzaEfC9ddHFmiJaJw" text="Schedule of WARP program" item="_FdRClbzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EysbkrzaEfC9ddHFmiJaJw"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_FdNYMrzaEfC9ddHFmiJaJw" sourceConnectionVisual="_FdNYM7zaEfC9ddHFmiJaJw" text="Allows for a Channel analysis of the WARP program&#xD;&#xA;   * &#xD;&#xA;   * @param warp The WARP program" item="_FdRCmrzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EysbkLzaEfC9ddHFmiJaJw"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_HFtnELzaEfC9ddHFmiJaJw" name="Program" associationsIn="_FdP0cLzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoKILzaEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_HFtnEbzaEfC9ddHFmiJaJw" position="344.0,16.0" size="219.0,225.0"/>
+    <stereotypes xmi:id="_HFtnErzaEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoKIbzaEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_HFtnE7zaEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_FdQbibzaEfC9ddHFmiJaJw" comments="_Fc9gkLzaEfC9ddHFmiJaJw" targetConnectionVisual="_FdMKELzaEfC9ddHFmiJaJw" name="ChannelAnalysis" associationsOut="_FdP0cLzaEfC9ddHFmiJaJw _FdQbgLzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyeZILzaEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_FdQbirzaEfC9ddHFmiJaJw" position="345.0,305.0" size="371.0,123.0"/>
+    <visibility xmi:id="_FdQbi7zaEfC9ddHFmiJaJw" label="+"/>
+    <attributes xmi:id="_FdQbjLzaEfC9ddHFmiJaJw" name="program">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyqmYLzaEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_FdQbjbzaEfC9ddHFmiJaJw" name="LegacyStyledElement">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyqmYbzaEfC9ddHFmiJaJw"/>
+      </stereotypes>
+      <visibility xmi:id="_FdQbjrzaEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_FdQbj7zaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_FdQbkLzaEfC9ddHFmiJaJw" name="Program">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoKILzaEfC9ddHFmiJaJw"/>
+      </type>
+    </attributes>
+    <attributes xmi:id="_FdQbkbzaEfC9ddHFmiJaJw" name="programTable">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyrNcLzaEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_FdQbkrzaEfC9ddHFmiJaJw" name="LegacyStyledElement">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyrNcbzaEfC9ddHFmiJaJw"/>
+      </stereotypes>
+      <visibility xmi:id="_FdQbk7zaEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_FdQblLzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_FdQblbzaEfC9ddHFmiJaJw" name="ProgramSchedule">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoxMLzaEfC9ddHFmiJaJw"/>
+      </type>
+    </attributes>
+    <attributes xmi:id="_FdQblrzaEfC9ddHFmiJaJw" name="conflictExists">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyrNcrzaEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_FdQbl7zaEfC9ddHFmiJaJw" name="LegacyStyledElement">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyrNc7zaEfC9ddHFmiJaJw"/>
+      </stereotypes>
+      <visibility xmi:id="_FdQbmLzaEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_FdQbmbzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_FdQbmrzaEfC9ddHFmiJaJw" name="Boolean">
+        <modelElement href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+      </type>
+    </attributes>
+    <operations xmi:id="_FdRCkLzaEfC9ddHFmiJaJw" comments="_FdMxILzaEfC9ddHFmiJaJw" targetConnectionVisual="_FdMxIbzaEfC9ddHFmiJaJw" name="isChannelConflict">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eyg1YLzaEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_FdRCkbzaEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_FdRCkrzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <outParameters xmi:id="_FdRCk7zaEfC9ddHFmiJaJw">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyhccLzaEfC9ddHFmiJaJw"/>
+        <type xmi:id="_FdRClLzaEfC9ddHFmiJaJw" name="Boolean">
+          <modelElement href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        </type>
+      </outParameters>
+    </operations>
+    <operations xmi:id="_FdRClbzaEfC9ddHFmiJaJw" comments="_FdNYMLzaEfC9ddHFmiJaJw" targetConnectionVisual="_FdNYMbzaEfC9ddHFmiJaJw" name="getChannelAnalysisTable">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyhccbzaEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_FdRClrzaEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_FdRCl7zaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <outParameters xmi:id="_FdRCmLzaEfC9ddHFmiJaJw">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eyp_VLzaEfC9ddHFmiJaJw"/>
+        <type xmi:id="_FdRCmbzaEfC9ddHFmiJaJw" name="ProgramSchedule">
+          <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoxMLzaEfC9ddHFmiJaJw"/>
+        </type>
+      </outParameters>
+    </operations>
+    <operations xmi:id="_FdRCmrzaEfC9ddHFmiJaJw" comments="_FdNYMrzaEfC9ddHFmiJaJw" targetConnectionVisual="_FdNYM7zaEfC9ddHFmiJaJw" name="ChannelAnalysis">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EypYQ7zaEfC9ddHFmiJaJw"/>
+      <keywords xmi:id="_FdRCm7zaEfC9ddHFmiJaJw" keyword="create"/>
+      <visibility xmi:id="_FdRCnLzaEfC9ddHFmiJaJw" label="~"/>
+      <cardinality xmi:id="_FdRCnbzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <outParameters xmi:id="_FdRCnrzaEfC9ddHFmiJaJw">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eyp_U7zaEfC9ddHFmiJaJw"/>
+        <type xmi:id="_FdRCn7zaEfC9ddHFmiJaJw" name="ChannelAnalysis">
+          <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyeZILzaEfC9ddHFmiJaJw"/>
+        </type>
+      </outParameters>
+      <parameters xmi:id="_FdRCoLzaEfC9ddHFmiJaJw" name="warp">
+        <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_Eyp_ULzaEfC9ddHFmiJaJw"/>
+        <cardinality xmi:id="_FdRCobzaEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+        <type xmi:id="_FdRCorzaEfC9ddHFmiJaJw" name="WarpInterface">
+          <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EypYQbzaEfC9ddHFmiJaJw"/>
+        </type>
+      </parameters>
+    </operations>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_HFuOILzaEfC9ddHFmiJaJw" name="ProgramSchedule" associationsIn="_FdQbgLzaEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EyoxMLzaEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_HFuOIbzaEfC9ddHFmiJaJw" position="623.0,16.0" size="195.0,238.0"/>
+    <stereotypes xmi:id="_HFuOIrzaEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/ChannelAnalysis.uml#_EypYQLzaEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_HFuOI7zaEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
+</com.yattasolutions.uml.diagrams.classifier:ClassDiagram>

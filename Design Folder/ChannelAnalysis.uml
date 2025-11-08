@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:UMLLabProfile="http:///schemas/UMLLabProfile/NS/0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http:///schemas/UMLLabProfile/NS/0 pathmap://UMLLAB_PROFILES/UMLLab.profile.uml#UMLLabProfile-Annotation_2-UMLLabProfile">
+  <uml:Model xmi:id="_EZsswLzaEfC9ddHFmiJaJw" name="ChannelAnalysis">
+    <eAnnotations xmi:id="_EsZmULzaEfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
+      <contents xmi:type="ecore:EAnnotation" xmi:id="_EsZmUbzaEfC9ddHFmiJaJw" source="codegen">
+        <details xmi:id="_EsZmUrzaEfC9ddHFmiJaJw" key="codegenDirectory" value="/cs2820-fall25/src"/>
+        <details xmi:id="_EzOAALzaEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;3871691049/1;"/>
+      </contents>
+    </eAnnotations>
+    <elementImport xmi:id="_EyfnQLzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#boolean"/>
+    </elementImport>
+    <elementImport xmi:id="_EyfnQbzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#byte"/>
+    </elementImport>
+    <elementImport xmi:id="_EyfnQrzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#char"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOULzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#double"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOUbzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#float"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOUrzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#int"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOU7zaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#long"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOVLzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/JavaPrimitiveTypes.library.uml#short"/>
+    </elementImport>
+    <elementImport xmi:id="_EygOVbzaEfC9ddHFmiJaJw">
+      <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+    </elementImport>
+    <packagedElement xmi:type="uml:Package" xmi:id="_EyauwLzaEfC9ddHFmiJaJw" name="edu">
+      <packagedElement xmi:type="uml:Package" xmi:id="_EyauwbzaEfC9ddHFmiJaJw" name="uiowa">
+        <packagedElement xmi:type="uml:Package" xmi:id="_EyauwrzaEfC9ddHFmiJaJw" name="cs">
+          <packagedElement xmi:type="uml:Package" xmi:id="_Eycj8LzaEfC9ddHFmiJaJw" name="warp">
+            <packagedElement xmi:type="uml:Class" xmi:id="_EyeZILzaEfC9ddHFmiJaJw" name="ChannelAnalysis">
+              <ownedComment xmi:id="_Eyr0h7zaEfC9ddHFmiJaJw">
+                <body>Performs a channel analysis of the WARP program.&#xD;
+&lt;p>&#xD;
+&#xD;
+CS2820 Fall 2025 Project: Implement this class to analyze the use of&#xD;
+channels by the Warp program. A channel analysis table is created that&#xD;
+shows the nodes and flows using each channel in each time slot.&#xD;
+&#xD;
+@author sgoddard&#xD;
+@version 2.0 Fall 2025&#xD;
+ *</body>
+              </ownedComment>
+              <ownedAttribute xmi:id="_EyqmYLzaEfC9ddHFmiJaJw" name="program" visibility="private" type="_EyoKILzaEfC9ddHFmiJaJw" association="_EytCoLzaEfC9ddHFmiJaJw"/>
+              <ownedAttribute xmi:id="_EyrNcLzaEfC9ddHFmiJaJw" name="programTable" visibility="private" type="_EyoxMLzaEfC9ddHFmiJaJw" association="_EytpsbzaEfC9ddHFmiJaJw"/>
+              <ownedAttribute xmi:id="_EyrNcrzaEfC9ddHFmiJaJw" name="conflictExists" visibility="private">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+              </ownedAttribute>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0gLzaEfC9ddHFmiJaJw" name="ChannelAnalysis" specification="_EypYQ7zaEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_Eyr0gbzaEfC9ddHFmiJaJw" name="warp" type="_EypYQbzaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_Eyr0grzaEfC9ddHFmiJaJw" type="_EyeZILzaEfC9ddHFmiJaJw" direction="return"/>
+                <language>java</language>
+                <body>this.program = warp.getProgram();&#xD;
+ this.programTable = program.getSchedule();&#xD;
+ conflictExists = false;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0g7zaEfC9ddHFmiJaJw" name="isChannelConflict" specification="_Eyg1YLzaEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_Eyr0hLzaEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>return conflictExists;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0hbzaEfC9ddHFmiJaJw" name="getChannelAnalysisTable" specification="_EyhccbzaEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_Eyr0hrzaEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return"/>
+                <language>java</language>
+                <body>// TODO implement this operation&#xD;
+     //throw new UnsupportedOperationException(&quot;not implemented&quot;);&#xD;
+	  return programTable;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedOperation xmi:id="_Eyg1YLzaEfC9ddHFmiJaJw" name="isChannelConflict" method="_Eyr0g7zaEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_EysbkbzaEfC9ddHFmiJaJw">
+                  <body>Checks to see if there is a channel conflict&#xD;
+   * &#xD;
+   * @return true if there is a conflict, false if there isn't</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_EyhccLzaEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_EyhccbzaEfC9ddHFmiJaJw" name="getChannelAnalysisTable" method="_Eyr0hbzaEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_EysbkrzaEfC9ddHFmiJaJw">
+                  <body>Schedule of WARP program</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_Eyp_VLzaEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_EypYQ7zaEfC9ddHFmiJaJw" name="ChannelAnalysis" visibility="package" method="_Eyr0gLzaEfC9ddHFmiJaJw">
+                <eAnnotations xmi:id="_Eyp_UbzaEfC9ddHFmiJaJw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+                  <details xmi:id="_Eyp_UrzaEfC9ddHFmiJaJw" key="create"/>
+                </eAnnotations>
+                <ownedComment xmi:id="_EysbkLzaEfC9ddHFmiJaJw">
+                  <body>Allows for a Channel analysis of the WARP program&#xD;
+   * &#xD;
+   * @param warp The WARP program</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_Eyp_ULzaEfC9ddHFmiJaJw" name="warp" type="_EypYQbzaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_Eyp_U7zaEfC9ddHFmiJaJw" type="_EyeZILzaEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_EyoKILzaEfC9ddHFmiJaJw" name="Program"/>
+            <packagedElement xmi:type="uml:Class" xmi:id="_EyoxMLzaEfC9ddHFmiJaJw" name="ProgramSchedule"/>
+            <packagedElement xmi:type="uml:Interface" xmi:id="_EypYQbzaEfC9ddHFmiJaJw" name="WarpInterface"/>
+            <packagedElement xmi:type="uml:Association" xmi:id="_EytCoLzaEfC9ddHFmiJaJw" name="" memberEnd="_EytCobzaEfC9ddHFmiJaJw _EyqmYLzaEfC9ddHFmiJaJw">
+              <ownedEnd xmi:id="_EytCobzaEfC9ddHFmiJaJw" name="" type="_EyeZILzaEfC9ddHFmiJaJw" association="_EytCoLzaEfC9ddHFmiJaJw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_EytpsbzaEfC9ddHFmiJaJw" name="" memberEnd="_EytpsrzaEfC9ddHFmiJaJw _EyrNcLzaEfC9ddHFmiJaJw">
+              <ownedEnd xmi:id="_EytpsrzaEfC9ddHFmiJaJw" name="" type="_EyeZILzaEfC9ddHFmiJaJw" association="_EytpsbzaEfC9ddHFmiJaJw"/>
+            </packagedElement>
+          </packagedElement>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <profileApplication xmi:id="_Esa0cLzaEfC9ddHFmiJaJw">
+      <eAnnotations xmi:id="_Esa0cbzaEfC9ddHFmiJaJw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="pathmap://UMLLAB_PROFILES/UMLLab.profile.uml#UMLLabProfile-Annotation_2-UMLLabProfile"/>
+      </eAnnotations>
+      <appliedProfile href="pathmap://UMLLAB_PROFILES/UMLLab.profile.uml#UMLLabProfile"/>
+    </profileApplication>
+  </uml:Model>
+  <UMLLabProfile:TargetLanguage xmi:id="_EscCkLzaEfC9ddHFmiJaJw" base_Package="_EZsswLzaEfC9ddHFmiJaJw">
+    <languageName>java</languageName>
+  </UMLLabProfile:TargetLanguage>
+  <UMLLabProfile:Reference xmi:id="_EyoKIbzaEfC9ddHFmiJaJw" base_Element="_EyoKILzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_EypYQLzaEfC9ddHFmiJaJw" base_Element="_EyoxMLzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_EypYQrzaEfC9ddHFmiJaJw" base_Element="_EypYQbzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_EyqmYbzaEfC9ddHFmiJaJw" base_Element="_EyqmYLzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_EyrNcbzaEfC9ddHFmiJaJw" base_Element="_EyrNcLzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_EyrNc7zaEfC9ddHFmiJaJw" base_Element="_EyrNcrzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_EytpsLzaEfC9ddHFmiJaJw" base_Element="_EytCoLzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_Eytps7zaEfC9ddHFmiJaJw" base_Element="_EytpsbzaEfC9ddHFmiJaJw"/>
+</xmi:XMI>

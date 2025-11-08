@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.yattasolutions.uml.diagrams.classifier:ClassDiagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.yattasolutions.diagrams="http://ns.yatta-solutions.com/umllab/diagrams/1.1.0" xmlns:com.yattasolutions.uml.diagrams.classifier="http://ns.yatta-solutions.com/umllab/diagrams/classifier/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmi:id="_UEdHsLzVEfC9ddHFmiJaJw">
+  <eAnnotations xmi:id="_hrGjkLzVEfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
+    <contents xsi:type="ecore:EAnnotation" xmi:id="_hrGjkbzVEfC9ddHFmiJaJw" source="visual-filters/hideNonPublicElements">
+      <details xmi:id="_hrGjkrzVEfC9ddHFmiJaJw" key="isActive" value="false"/>
+    </contents>
+  </eAnnotations>
+  <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcAsELzVEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_WEuWULzVEfC9ddHFmiJaJw" targetItem="_WEz16bzVEfC9ddHFmiJaJw" sourceItem="_WEeesLzVEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_WEwykLzVEfC9ddHFmiJaJw" sourceAnchor="405.0,50.0" targetAnchor="0.0,179.0" target="_XDu8QLzVEfC9ddHFmiJaJw" source="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Uct2sLzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_XDvjU7zVEfC9ddHFmiJaJw" position="1024.0,228.0"/>
+    <stereotypes xmi:id="_WEwykbzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucvr4LzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <nameVisual xmi:id="_WEwykrzVEfC9ddHFmiJaJw" text="">
+      <visualProperties xmi:id="_XJEIMLzVEfC9ddHFmiJaJw" position="-5.0,2.0"/>
+    </nameVisual>
+    <sourceRole xmi:id="_WEwyk7zVEfC9ddHFmiJaJw" aggregationKind="NONE" name="">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Uct2sbzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_XJDhIbzVEfC9ddHFmiJaJw" position="14.0,-49.0"/>
+      <visibility xmi:id="_WEwylLzVEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_WEwylbzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_WEwylrzVEfC9ddHFmiJaJw" aggregationKind="NONE" name="warp" navigable="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcnwErzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_XJEvQLzVEfC9ddHFmiJaJw" position="-72.0,-49.0"/>
+      <visibility xmi:id="_WEwyl7zVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEwymLzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_WEz14LzVEfC9ddHFmiJaJw" sourceAnchor="0.0,55.0" targetAnchor="150.0,80.0" target="_XDu8RLzVEfC9ddHFmiJaJw" source="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucvr4bzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_XDvjVLzVEfC9ddHFmiJaJw" position="378.0,134.0"/>
+    <stereotypes xmi:id="_WEz14bzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucw6ALzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <nameVisual xmi:id="_WEz14rzVEfC9ddHFmiJaJw" text="">
+      <visualProperties xmi:id="_XJF9YLzVEfC9ddHFmiJaJw" position="-17.0,-19.999999999999943"/>
+    </nameVisual>
+    <sourceRole xmi:id="_WEz147zVEfC9ddHFmiJaJw" aggregationKind="NONE" name="">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucvr4rzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_XJFWULzVEfC9ddHFmiJaJw" position="-28.0,2.0"/>
+      <visibility xmi:id="_WEz15LzVEfC9ddHFmiJaJw" label="+"/>
+      <cardinality xmi:id="_WEz15bzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_WEz15rzVEfC9ddHFmiJaJw" aggregationKind="NONE" name="ca" navigable="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcplQLzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_XJF9YbzVEfC9ddHFmiJaJw" position="19.0,-49.0"/>
+      <visibility xmi:id="_WEz157zVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEz16LzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:GeneralizationVisual" xmi:id="_YFzdQLzVEfC9ddHFmiJaJw" sourceAnchor="203.0,0.0" targetAnchor="41.0,46.0" superClass="_YF0EULzVEfC9ddHFmiJaJw" subClass="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UclT0LzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_YF0EVLzVEfC9ddHFmiJaJw" position="378.0,115.0"/>
+  </edges>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_WEeesLzVEfC9ddHFmiJaJw" sourceConnectionVisual="_WEuWULzVEfC9ddHFmiJaJw" text="Creates the visualizations for the channel analysis of the WARP program.&#xD;&#xA;&lt;p>&#xD;&#xA;&#xD;&#xA;CS2820 Fall 2025 Project: Implement this class to create the file visualization that is requested&#xD;&#xA;in Warp.&#xD;&#xA;&#xD;&#xA;@author sgoddard&#xD;&#xA;@version 2.0 Fall 2025&#xD;&#xA; *" item="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcsBgLzVEfC9ddHFmiJaJw"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_YF0EULzVEfC9ddHFmiJaJw" name="Visualization" subclassedBy="_YFzdQLzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UccJ4LzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_YF0EUbzVEfC9ddHFmiJaJw" position="464.0,125.0" size="-1.0,-1.0"/>
+    <stereotypes xmi:id="_YF0EUrzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucd_ELzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_YF0EU7zVEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_XDu8RLzVEfC9ddHFmiJaJw" name="ChannelAnalysis" associationsIn="_WEz14LzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UchCYLzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_XDvjULzVEfC9ddHFmiJaJw" position="15.0,216.0" size="150.0,160.0"/>
+    <stereotypes xmi:id="_XDvjUbzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Uci3kLzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_XDvjUrzVEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_WEz16bzVEfC9ddHFmiJaJw" comments="_WEeesLzVEfC9ddHFmiJaJw" targetConnectionVisual="_WEuWULzVEfC9ddHFmiJaJw" name="ChannelVisualization" associationsOut="_WEwykLzVEfC9ddHFmiJaJw _WEz14LzVEfC9ddHFmiJaJw" generalizations="_YFzdQLzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcGysLzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_WEz16rzVEfC9ddHFmiJaJw" position="302.0,241.0" size="-1.0,-1.0"/>
+    <visibility xmi:id="_WEz167zVEfC9ddHFmiJaJw" label="+"/>
+    <attributes xmi:id="_WEz17LzVEfC9ddHFmiJaJw" defaultValue="&quot;.ch&quot;" name="SOURCE_SUFFIX" staticAttribute="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Ucmh8LzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_hrHKoLzVEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_WEz17bzVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEz17rzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_WEz177zVEfC9ddHFmiJaJw" name="String">
+        <modelElement href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      </type>
+    </attributes>
+    <attributes xmi:id="_WEz18LzVEfC9ddHFmiJaJw" defaultValue="&quot;Channel Analysis&quot;" name="OBJECT_NAME" staticAttribute="true">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcnwELzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_hrHKobzVEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_WEz18bzVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEz18rzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_WEz187zVEfC9ddHFmiJaJw" name="String">
+        <modelElement href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      </type>
+    </attributes>
+    <attributes xmi:id="_WEz19LzVEfC9ddHFmiJaJw" name="warp">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcnwErzVEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_WEz19bzVEfC9ddHFmiJaJw" name="LegacyStyledElement">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_Uco-MLzVEfC9ddHFmiJaJw"/>
+      </stereotypes>
+      <visibility xmi:id="_WEz19rzVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEz197zVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_WEz1-LzVEfC9ddHFmiJaJw" name="WarpInterface">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcfNMLzVEfC9ddHFmiJaJw"/>
+      </type>
+    </attributes>
+    <attributes xmi:id="_WEz1-bzVEfC9ddHFmiJaJw" name="ca">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcplQLzVEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_WEz1-rzVEfC9ddHFmiJaJw" name="LegacyStyledElement">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcqzYLzVEfC9ddHFmiJaJw"/>
+      </stereotypes>
+      <visibility xmi:id="_WEz1-7zVEfC9ddHFmiJaJw" label="-"/>
+      <cardinality xmi:id="_WEz1_LzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <type xmi:id="_WEz1_bzVEfC9ddHFmiJaJw" name="ChannelAnalysis">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UchCYLzVEfC9ddHFmiJaJw"/>
+      </type>
+    </attributes>
+    <operations xmi:id="_WEz1_rzVEfC9ddHFmiJaJw" name="ChannelVisualization">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcjeoLzVEfC9ddHFmiJaJw"/>
+      <visualProperties xmi:id="_hrHKorzVEfC9ddHFmiJaJw"/>
+      <keywords xmi:id="_WEz1_7zVEfC9ddHFmiJaJw" keyword="create"/>
+      <visibility xmi:id="_WEz2ALzVEfC9ddHFmiJaJw" label="~"/>
+      <cardinality xmi:id="_WEz2AbzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+      <outParameters xmi:id="_WEz2ArzVEfC9ddHFmiJaJw">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UckswrzVEfC9ddHFmiJaJw"/>
+        <type xmi:id="_WEz2A7zVEfC9ddHFmiJaJw" name="ChannelVisualization">
+          <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcGysLzVEfC9ddHFmiJaJw"/>
+        </type>
+      </outParameters>
+      <parameters xmi:id="_WEz2BLzVEfC9ddHFmiJaJw" name="warp">
+        <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UckFsLzVEfC9ddHFmiJaJw"/>
+        <cardinality xmi:id="_WEz2BbzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
+        <type xmi:id="_WEz2BrzVEfC9ddHFmiJaJw" name="WarpInterface">
+          <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcfNMLzVEfC9ddHFmiJaJw"/>
+        </type>
+      </parameters>
+    </operations>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:InterfaceVisual" xmi:id="_XDu8QLzVEfC9ddHFmiJaJw" name="WarpInterface" associationsIn="_WEwykLzVEfC9ddHFmiJaJw">
+    <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcfNMLzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_XDu8QbzVEfC9ddHFmiJaJw" position="899.0,112.0" size="251.0,233.0"/>
+    <stereotypes xmi:id="_XDu8QrzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="../src/edu/uiowa/cs/warp/cs2820-fall252.uml#_UcgbULzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_XDu8Q7zVEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
+</com.yattasolutions.uml.diagrams.classifier:ClassDiagram>

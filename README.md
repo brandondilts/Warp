@@ -120,10 +120,10 @@ Connor Pospisil
 # Readme's specific high-level overview
 
 Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
-warp's process for 'ca' option. Also potentially made an UML class diagram of methods that will be used 
-without their implementation yet. Also a powerpoint explaining what our general workflow (i.e. explaining how 
-each public method and it's potential public helpers will have at least one JUnit test to test functionality,
-java Doc will be utilized extensibly describing inputs/outputs/general logic, etc).
+warp's process for 'ca' option. Also initialized UML class diagrams for ChannelAnalysis/Visualization. A
+powerpoint explaining what our general workflow (i.e. explaining how each public method and it's potential 
+public helpers will have at least one JUnit test to test functionality, java Doc will be utilized extensibly 
+describing inputs/outputs/general logic, etc).
 
 # Visualization Methods
 	ChannelVisualization will need these methods:
@@ -139,6 +139,7 @@ java Doc will be utilized extensibly describing inputs/outputs/general logic, et
 
 	Brandon Dilts
 	- Created the Sequence Diagram 
+	- created uml diagrams for later sprints.
 
 	Connor Pospisil
 	- Documentation: Power point and Readme
