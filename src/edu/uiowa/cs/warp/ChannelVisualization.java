@@ -111,7 +111,8 @@ public class ChannelVisualization extends Visualization {
   @Override
   protected String[][] createVisualizationData() {
     if (visualizationData == null) {
-      int numRows = program.getSchedule().getNumRows();
+      //int numRows = program.getSchedule().getNumRows();
+      int numRows = warp.getNumChannels();
       int numColumns = program.toWorkLoad().getHyperPeriod();
       visualizationData = new String[numRows][numColumns + 1];
 
