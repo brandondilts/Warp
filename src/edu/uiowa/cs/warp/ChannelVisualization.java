@@ -66,7 +66,7 @@ public class ChannelVisualization extends Visualization {
     header.add(String.format("numFaults: %d\n", warpOptions.getNumFaults()));
     //header.add(String.format("M: %s\n", String.valueOf(warpOptions.getMinPacketReceptionRate())));
     //header.add(String.format("E2E: %s\n", String.valueOf(warpOptions.getE2E())));
-    //header.add(String.format("nChannels: %d\n", warpOptions.getNumChannels()));
+    header.add(String.format("nChannels: %d\n", warpOptions.getNumChannels()));
     return header;
   }
 
