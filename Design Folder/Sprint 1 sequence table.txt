@@ -36,13 +36,13 @@ activate Options
 
 Options->FileManager:fm = new FileManager();
 activate FileManager
-FileManager->Options: return from constructor
+FileManager-->Options: return from constructor
 deactivate FileManager
 deactivate Options
 
 Options->FileManager:fm.verifyGraphFileName(inputFile);
 activate FileManager
-FileManager->Options: return fileName
+FileManager-->Options: return fileName
 deactivate FileManager
 
 
@@ -50,14 +50,14 @@ Options->Options: ensureFileExists('fileName');
 activate Options
 Options->FileManager:fm.verifyGraphFileName(inputFile);
 activate FileManager
-FileManager->Options: return fileName
+FileManager-->Options: return fileName
 deactivate FileManager
 
 
 Options->Options:setInputFile(fileName);
 deactivate Options
 deactivate Options
-Options->Warp: return from Options constr.
+Options-->Warp: return from Options constr.
 deactivate Options
 
 Warp->WorkLoad: WorkLoad workLoad = new WorkLoad(warpOptions);
@@ -68,7 +68,7 @@ WorkLoad->WorkLoad:setDefaultParameters();
 Options<-WorkLoad:warpOptions = new Options(options);
 activate Options
 
-Options->WorkLoad: return from constr.
+Options-->WorkLoad: return from constr.
 deactivate Options
 
 
@@ -79,9 +79,9 @@ activate WorkLoadListener
 
 WorkLoadListener->WorkLoadListener:new WorkLoadListener(workLoad); (this is in buildNodesAndFlows)
 
-WorkLoad<-WorkLoadListener:return 
+WorkLoad<--WorkLoadListener:return 
 deactivate WorkLoadListener
-Warp<-WorkLoad:return from WorkLoad constr.
+Warp<--WorkLoad:return from WorkLoad constr.
 deactivate WorkLoad
 
 Warp->WarpSystem: WarpInterface warp = new WarpSystem(workLoad);
@@ -89,11 +89,11 @@ activate WarpSystem
 
 WarpSystem->Options:this.warpOptions = workLoad.getOptions();
 activate Options
-Options-> WarpSystem: return
+Options--> WarpSystem: return
 deactivate Options
 WarpSystem->WarpSystem:initializeSystem();
 
-WarpSystem->Warp: return from constr.
+WarpSystem-->Warp: return from constr.
 deactivate WarpSystem
 
 Warp->VisualizationFactory: VisualizationFactory.createWarpVisualizations(warp);
@@ -101,7 +101,7 @@ activate VisualizationFactory
 
 VisualizationFactory->Options:Options warpOptions = warp.getOptions();
 activate Options
-Options->VisualizationFactory:return options
+Options-->VisualizationFactory:return options
 deactivate Options
 
 
@@ -122,21 +122,21 @@ WorkLoadVisualization->Visualization:super(options, INPUT_FILE_SUFFIX);
 activate Visualization
 Visualization->Options:fm = options.getFileManager();
 activate Options
-Options->Visualization: return fm
+Options-->Visualization: return fm
 deactivate Options
 
 Visualization->Options:inputFileName = options.getInputFileName();
 activate Options
-Options->Visualization: return inputFile
+Options-->Visualization: return inputFile
 deactivate Options
 
 Visualization->FileManager:fileNameTemplate = fm.createFileNameTemplate(inputFileName, options.getOutputSubDirectory());
 activate FileManager
-FileManager->Visualization: return fileNameTemplate
+FileManager-->Visualization: return fileNameTemplate
 deactivate FileManager
 
 
-WorkLoadVisualization<-Visualization:return from Visualization constr.
+WorkLoadVisualization<--Visualization:return from Visualization constr.
 deactivate Visualization
 
 
@@ -145,7 +145,7 @@ activate WorkLoadVisualization
 
 WorkLoadVisualization->Options:FileManager fm = options.getFileManager();
 activate Options
-Options->WorkLoadVisualization: return fm
+Options-->WorkLoadVisualization: return fm
 deactivate Options
 
 
@@ -159,21 +159,21 @@ FileManager->FileManager:verifyGraphFileName(inputFile);
 FileManager->FileManager:String inputFileName = getGraphFileName();
 FileManager->FileManager:graphFileContents = readGraphFileContents(inputFileName);
 
-FileManager->WorkLoadVisualization:return graphFileContents
+FileManager-->WorkLoadVisualization:return graphFileContents
 deactivate FileManager
 
 WorkLoadVisualization->FileManager:this.inputFileName = fm.getGraphFileName();
 activate FileManager
-FileManager->WorkLoadVisualization:return fileName
+FileManager-->WorkLoadVisualization:return fileName
 deactivate FileManager
 
 WorkLoadVisualization->Description:description = new Description(inputGraphString);
 activate Description
-Description->WorkLoadVisualization: return ArrayList "description" 
+Description-->WorkLoadVisualization: return ArrayList "description" 
 deactivate Description
 deactivate WorkLoadVisualization
 
-WorkLoadVisualization->VisualizationFactory: return new viz
+WorkLoadVisualization-->VisualizationFactory: return new viz
 deactivate WorkLoadVisualization
 deactivate VisualizationFactory
 
@@ -191,24 +191,24 @@ activate Visualization
 
 Visualization->FileManager:fm.createFile(fileNameTemplate, nameExtension, suffix);
 activate FileManager
-FileManager->Visualization:return fileString
+FileManager-->Visualization:return fileString
 deactivate FileManager
 deactivate Visualization
 
 Visualization->WorkLoadVisualization:Description fileContent = fileVisualization();
 activate WorkLoadVisualization
-WorkLoadVisualization->Visualization:return description
+WorkLoadVisualization-->Visualization:return description
 deactivate WorkLoadVisualization
 
 Visualization->FileManager:fm.writeFile(fileName, fileContent.toString());
 activate FileManager
 
 
-Visualization<-FileManager:return
+Visualization<--FileManager:return
 deactivate FileManager
 
 
-VisualizationFactory<-Visualization:return new File(fileName);
+VisualizationFactory<--Visualization:return new File(fileName);
 deactivate Visualization
 
 VisualizationFactory->Options:options.displayRequested()
@@ -225,17 +225,17 @@ activate WorkLoadVisualization
 WorkLoadVisualization->GuiWindow: new GuiWindow(options, inputFileName, visualization());
 activate GuiWindow
 
-GuiWindow->WorkLoadVisualization:return new window object
+GuiWindow-->WorkLoadVisualization:return new window object
 deactivate GuiWindow
-WorkLoadVisualization->Visualization:back from making window
+WorkLoadVisualization-->Visualization:back from making window
 
 deactivate WorkLoadVisualization
 
 Visualization->GuiWindow: window.setVisible();
 activate GuiWindow
-GuiWindow->Visualization: makes .txt visible in GUI
+GuiWindow-->Visualization: makes .txt visible in GUI
 deactivate GuiWindow
-VisualizationFactory<-Visualization: return window
+VisualizationFactory<--Visualization: return window
 deactivate Visualization
 deactivate VisualizationFactory
 deactivate VisualizationFactory
@@ -251,7 +251,7 @@ VisualizationFactory->ProgramVisualization:viz = new ProgramVisualization(warp);
 activate ProgramVisualization
 ProgramVisualization->Visualization:super(warp, SOURCE_SUFFIX);
 activate Visualization
-Visualization-> ProgramVisualization: back from constr.
+Visualization--> ProgramVisualization: back from constr.
 deactivate Visualization
 
 ProgramVisualization->WarpSystem:this.program = warp.getProgram();
@@ -271,28 +271,28 @@ activate Program
 
 Program->Program: buildOriginalProgram();
 deactivate Program
-Program->WarpSystem:Back from making Program
+Program-->WarpSystem:Back from making Program
 deactivate Program
 deactivate WarpSystem
-WarpSystem->ProgramVisualization: return program
+WarpSystem-->ProgramVisualization: return program
 deactivate WarpSystem
 
 ProgramVisualization->Program:this.sourceCode = program.getSchedule();
 activate Program
-Program->ProgramVisualization:return scheduleBuilt;
+Program-->ProgramVisualization:return scheduleBuilt;
 deactivate Program
 
 ProgramVisualization->WarpSystem:this.deadlinesMet = warp.deadlinesMet();
 activate WarpSystem
-WarpSystem->ProgramVisualization:return result
+WarpSystem-->ProgramVisualization:return result
 deactivate WarpSystem
 
 ProgramVisualization->WarpSystem:this.warpOptions = warp.getOptions();
 activate WarpSystem
-WarpSystem->ProgramVisualization: return warpOptions
+WarpSystem-->ProgramVisualization: return warpOptions
 deactivate WarpSystem
 
-ProgramVisualization->VisualizationFactory: return from ProgramVisualization constr.
+ProgramVisualization-->VisualizationFactory: return from ProgramVisualization constr.
 deactivate ProgramVisualization
 deactivate VisualizationFactory
 
@@ -302,12 +302,12 @@ VisualizationFactory->VisualizationFactory:executeVisualizations(viz);
 activate VisualizationFactory
 VisualizationFactory->Visualization:viz.toFile();  
 activate Visualization
-Visualization->VisualizationFactory:return new File(fileName);
+Visualization-->VisualizationFactory:return new File(fileName);
 deactivate Visualization
 
 VisualizationFactory->Visualization:viz.toDisplay();
 activate Visualization
-Visualization->VisualizationFactory:return window (this is the graph with nodes by time)
+Visualization-->VisualizationFactory:return window (this is the graph with nodes by time)
 deactivate Visualization
 deactivate VisualizationFactory
 deactivate VisualizationFactory
@@ -326,21 +326,60 @@ VisualizationFactory->ChannelVisualization:viz = (new ChannelVisualization(warp)
 activate ChannelVisualization
 ChannelVisualization->Visualization: super(warp, SOURCE_SUFFIX);
 activate Visualization
-Visualization->ChannelVisualization:back from constr.
+Visualization-->ChannelVisualization:back from constr.
 deactivate Visualization
 
 ChannelVisualization->WarpSystem:this.ca = warp.getChannelAnalysis();
 activate WarpSystem
 WarpSystem->ChannelAnalysis:ca = new ChannelAnalysis(this);
 activate ChannelAnalysis
-ChannelAnalysis->WarpSystem:return from constr.
+
+ChannelAnalysis->WarpSystem:this.program = warp.getProgram();
+activate WarpSystem
+WarpSystem->WarpSystem:ensureProgramExists();
+
+WarpSystem-->ChannelAnalysis:return program;
+deactivate WarpSystem
+
+ChannelAnalysis->Program:this.programTable = program.getSchedule();
+activate Program
+Program-->ChannelAnalysis:return scheduleBuilt
+deactivate Program
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ChannelAnalysis-->WarpSystem:return from constr.
 deactivate ChannelAnalysis
 
 
-WarpSystem->ChannelVisualization:return ca
+WarpSystem-->ChannelVisualization:return ca
 deactivate WarpSystem
 
-ChannelVisualization->VisualizationFactory:returning from ChannelVisualization constr.
+ChannelVisualization-->VisualizationFactory:returning from ChannelVisualization constr.
 deactivate ChannelVisualization
 
 deactivate VisualizationFactory
@@ -351,18 +390,18 @@ VisualizationFactory->VisualizationFactory: executeVisualizations(viz);
 activate VisualizationFactory
 VisualizationFactory->Visualization:viz.toFile()
 activate Visualization
-Visualization->VisualizationFactory:return new File(fileName)
+Visualization-->VisualizationFactory:return new File(fileName)
 deactivate Visualization
 
 
 VisualizationFactory->Visualization:viz.toDisplay();
 activate Visualization
-Visualization->VisualizationFactory:return window (this is the 'this is not implemented' window)
+Visualization-->VisualizationFactory:return window (this is the 'this is not implemented' window)
 deactivate Visualization
 
 deactivate VisualizationFactory
 deactivate VisualizationFactory
-VisualizationFactory->Warp:return viz
+VisualizationFactory-->Warp:return viz
 deactivate VisualizationFactory
 
 Warp->Warp:verifyPerformanceRequirements(warp);
@@ -373,5 +412,5 @@ Warp->Warp:verifyReliabilities(warp);
 Warp->Warp:verifyNoChannelConflicts(warp);
 
 deactivate Warp
-User<-Warp:All info displayed(?)
+User<--Warp:All info displayed(?)
 deactivate Warp
