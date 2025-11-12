@@ -152,6 +152,35 @@ describing inputs/outputs/general logic, etc).
 	- Documentation: Power point
 
 
+<br>
+
+<p>
+Sprint2-Nov 21: Made Sprint2 branch, where we will be primarily working ChannelVisualization. Our goal is to mimic
+most of what ProgramVisualization is doing, and use it as a skeleton to create the channel version of it to be 
+implemented when -ca parameter is utilized. This sprint will be accompanied with updates to our UML class diagrams
+and sequence diagrams. All code that will be written for channelVisualization will have extensive java doc
+comments to explain implementation and each method will be supplied with Junit tests that show possible use/edge cases.
+All of which will be kept in our Design folder.  
+
+
+
+Below is the break down of work each partner did (Sprint2):
+
+	Brandon Dilts
+	-Updated Readme
+	-Keep updating the sequence diagram
+	-Will update/double check UML class diagrams are correct
+	-Will do a good bulk of channelVisualization code
+	
+	
+	Connor Pospisil
+	- 
+	
+	Sean Mukunza 
+	- 
+	
+	Dallas Jackson
+	- 
 
 
 
