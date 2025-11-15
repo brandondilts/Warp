@@ -163,7 +163,7 @@ most of what ProgramVisualization is doing, and use it as a skeleton to create t
 implemented when -ca parameter is utilized. This sprint will be accompanied with updates to our UML class diagrams
 and sequence diagrams. All code that will be written for channelVisualization will have extensive java doc
 comments to explain implementation and each method will be supplied with Junit tests that show possible use/edge cases.
-All of which will be kept in our Design folder.  
+The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folder. 
 
 # Sprint2 Completion Status  
 	
@@ -191,14 +191,16 @@ All of which will be kept in our Design folder.
 	-Updated Readme
 	-Keep updating the sequence diagram
 	-Will update/double check UML class diagrams are correct
-	-Will do a good bulk of channelVisualization code
+	-updated source code of channelVisualization, to have what is required for Sprint2
+	-gave Junit test the beforeEach setup/timer/basic framework.
+	-Made test1&2 for createTitle
 	
 	
 	Connor Pospisil
 	- Wrote the Readme
 	
 	Sean Mukunza 
-	- 
+	- created Junit test file
 	
 	Dallas Jackson
 	- 

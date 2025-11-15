@@ -4,7 +4,7 @@
     <eAnnotations xmi:id="_ULEGALzVEfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
       <contents xmi:type="ecore:EAnnotation" xmi:id="_ULEtELzVEfC9ddHFmiJaJw" source="codegen">
         <details xmi:id="_ULEtEbzVEfC9ddHFmiJaJw" key="codegenDirectory" value="/cs2820-fall25/src"/>
-        <details xmi:id="_UeFvsLzVEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;678060769/1;"/>
+        <details xmi:id="_UeFvsLzVEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;3950553040/1;"/>
       </contents>
     </eAnnotations>
     <elementImport xmi:id="_UcJ2ALzVEfC9ddHFmiJaJw">
@@ -39,7 +39,7 @@
         <packagedElement xmi:type="uml:Package" xmi:id="_Ub9BsLzVEfC9ddHFmiJaJw" name="cs">
           <packagedElement xmi:type="uml:Package" xmi:id="_UcAsELzVEfC9ddHFmiJaJw" name="warp">
             <packagedElement xmi:type="uml:Class" xmi:id="_UcGysLzVEfC9ddHFmiJaJw" name="ChannelVisualization">
-              <ownedComment xmi:id="_UcsBgLzVEfC9ddHFmiJaJw">
+              <ownedComment xmi:id="_06b0UMG5EfC9ddHFmiJaJw">
                 <body>Creates the visualizations for the channel analysis of the WARP program.&#xD;
 &lt;p>&#xD;
 &#xD;
@@ -61,13 +61,101 @@ in Warp.&#xD;
               </ownedAttribute>
               <ownedAttribute xmi:id="_UcnwErzVEfC9ddHFmiJaJw" name="warp" visibility="private" type="_UcfNMLzVEfC9ddHFmiJaJw" association="_Uct2sLzVEfC9ddHFmiJaJw"/>
               <ownedAttribute xmi:id="_UcplQLzVEfC9ddHFmiJaJw" name="ca" visibility="private" type="_UchCYLzVEfC9ddHFmiJaJw" association="_Ucvr4bzVEfC9ddHFmiJaJw"/>
+              <ownedAttribute xmi:id="_MWcZsb9zEfC9ddHFmiJaJw" name="warpOptions" visibility="private" type="_MWakgL9zEfC9ddHFmiJaJw" association="_MWdn0L9zEfC9ddHFmiJaJw"/>
+              <ownedAttribute xmi:id="_MWcZs79zEfC9ddHFmiJaJw" name="program" visibility="private" type="_MWbLkb9zEfC9ddHFmiJaJw" association="_MWdn079zEfC9ddHFmiJaJw"/>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_UcracLzVEfC9ddHFmiJaJw" name="ChannelVisualization" specification="_UcjeoLzVEfC9ddHFmiJaJw">
                 <ownedParameter xmi:id="_UcracbzVEfC9ddHFmiJaJw" name="warp" type="_UcfNMLzVEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_UcracrzVEfC9ddHFmiJaJw" type="_UcGysLzVEfC9ddHFmiJaJw" direction="return"/>
+                <ownedParameter xmi:id="_UcracrzVEfC9ddHFmiJaJw" type="_UcGysLzVEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
                 <language>java</language>
                 <body>super(warp, SOURCE_SUFFIX);&#xD;
  this.warp = warp;&#xD;
  this.ca = warp.getChannelAnalysis();&#xD;
+ &#xD;
+ &#xD;
+ //added&#xD;
+ this.warpOptions = warp.getOptions();&#xD;
+ this.program=warp.getProgram();&#xD;
+ &#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_MWdAwL9zEfC9ddHFmiJaJw" name="displayVisualization" specification="_MWRakL9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWdAwb9zEfC9ddHFmiJaJw" type="_MWbyoL9zEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>return new GuiWindow(warpOptions, createTitle(), createColumnHeader(), createVisualizationData());&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_MWdAwr9zEfC9ddHFmiJaJw" name="createHeader" specification="_MWRak79zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWdAw79zEfC9ddHFmiJaJw" type="_MWbyo79zEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>Description header = new Description();&#xD;
+&#xD;
+ header.add(createTitle());&#xD;
+ header.add(String.format(&quot;Scheduler Name: %s\n&quot;, warpOptions.getSchedulerName()));&#xD;
+&#xD;
+ /* The following parameters are output based on a special schedule or the fault model */&#xD;
+ //if (warpOptions.getNumFaults() > 0) { // only specify when deterministic fault model is assumed&#xD;
+   //header.add(String.format(&quot;numFaults: %d\n&quot;, warpOptions.getNumFaults()));&#xD;
+ //}&#xD;
+ header.add(String.format(&quot;numFaults: %d\n&quot;, warpOptions.getNumFaults()));&#xD;
+ //header.add(String.format(&quot;M: %s\n&quot;, String.valueOf(warpOptions.getMinPacketReceptionRate())));&#xD;
+ //header.add(String.format(&quot;E2E: %s\n&quot;, String.valueOf(warpOptions.getE2E())));&#xD;
+ //header.add(String.format(&quot;nChannels: %d\n&quot;, warpOptions.getNumChannels()));&#xD;
+ return header;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_MWdAxr9zEfC9ddHFmiJaJw" name="createColumnHeader" specification="_MWSBor9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWdAx79zEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_MWdAyL9zEfC9ddHFmiJaJw" value="*"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>int timeslots = program.toWorkLoad().getHyperPeriod();&#xD;
+ String[] columnNames = new String[timeslots + 1];&#xD;
+ columnNames[0] = &quot;Channel/Time Slot&quot;; // add the Time Slot column header first&#xD;
+ /* loop through the node names, adding each to the header */&#xD;
+ for (int i = 0; i &lt; timeslots; i++) {&#xD;
+   columnNames[i + 1] = String.valueOf(i);&#xD;
+ }&#xD;
+ return columnNames;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_MWdAyb9zEfC9ddHFmiJaJw" name="createVisualizationData" specification="_MWSBqL9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWdAyr9zEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_MWdAy79zEfC9ddHFmiJaJw" value="*"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>if (visualizationData == null) {&#xD;
+   //int numRows = program.getSchedule().getNumRows();&#xD;
+   int numRows = warp.getNumChannels();&#xD;
+   int numColumns = program.toWorkLoad().getHyperPeriod();&#xD;
+   visualizationData = new String[numRows][numColumns + 1];&#xD;
+&#xD;
+   for (int row = 0; row &lt; numRows; row++) {&#xD;
+     visualizationData[row][0] = String.format(&quot;%s&quot;, row);&#xD;
+     for (int column = 0; column &lt; numColumns; column++) {&#xD;
+       visualizationData[row][column + 1] = &quot;-&quot;;&#xD;
+     }&#xD;
+   }&#xD;
+ }&#xD;
+ return visualizationData;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_MWdAzL9zEfC9ddHFmiJaJw" name="createTitle" specification="_MWSosr9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWdAzb9zEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>return String.format(&quot;Channel Analysis for graph %s\n&quot;, program.getName());&#xD;
   </body>
               </ownedBehavior>
               <ownedOperation xmi:id="_UcjeoLzVEfC9ddHFmiJaJw" name="ChannelVisualization" visibility="package" method="_UcracLzVEfC9ddHFmiJaJw">
@@ -76,6 +164,33 @@ in Warp.&#xD;
                 </eAnnotations>
                 <ownedParameter xmi:id="_UckFsLzVEfC9ddHFmiJaJw" name="warp" type="_UcfNMLzVEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_UckswrzVEfC9ddHFmiJaJw" type="_UcGysLzVEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_MWRakL9zEfC9ddHFmiJaJw" name="displayVisualization" visibility="public" method="_MWdAwL9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWbyor9zEfC9ddHFmiJaJw" type="_MWbyoL9zEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_MWRak79zEfC9ddHFmiJaJw" name="createHeader" visibility="public" method="_MWdAwr9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWbypb9zEfC9ddHFmiJaJw" type="_MWbyo79zEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_MWSBor9zEfC9ddHFmiJaJw" name="createColumnHeader" visibility="public" method="_MWdAxr9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWSBo79zEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_MWSBpL9zEfC9ddHFmiJaJw" value="*"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_MWSBqL9zEfC9ddHFmiJaJw" name="createVisualizationData" visibility="public" method="_MWdAyb9zEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_MWSBqb9zEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_MWSBqr9zEfC9ddHFmiJaJw" value="*"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_MWSosr9zEfC9ddHFmiJaJw" name="createTitle" visibility="public" method="_MWdAzL9zEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_06b0UcG5EfC9ddHFmiJaJw">
+                  <body>Creates a title to be used in the Header of the Visualization&#xD;
+   * @return States the name of the program the visualization is for</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_MWSouL9zEfC9ddHFmiJaJw" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
               </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_UccJ4LzVEfC9ddHFmiJaJw" name="Visualization"/>
@@ -86,6 +201,16 @@ in Warp.&#xD;
             </packagedElement>
             <packagedElement xmi:type="uml:Association" xmi:id="_Ucvr4bzVEfC9ddHFmiJaJw" name="" memberEnd="_Ucvr4rzVEfC9ddHFmiJaJw _UcplQLzVEfC9ddHFmiJaJw">
               <ownedEnd xmi:id="_Ucvr4rzVEfC9ddHFmiJaJw" name="" type="_UcGysLzVEfC9ddHFmiJaJw" association="_Ucvr4bzVEfC9ddHFmiJaJw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_MWakgL9zEfC9ddHFmiJaJw" name="Options"/>
+            <packagedElement xmi:type="uml:Class" xmi:id="_MWbLkb9zEfC9ddHFmiJaJw" name="Program"/>
+            <packagedElement xmi:type="uml:Class" xmi:id="_MWbyoL9zEfC9ddHFmiJaJw" name="GuiWindow"/>
+            <packagedElement xmi:type="uml:Class" xmi:id="_MWbyo79zEfC9ddHFmiJaJw" name="Description"/>
+            <packagedElement xmi:type="uml:Association" xmi:id="_MWdn0L9zEfC9ddHFmiJaJw" name="" memberEnd="_MWdn0b9zEfC9ddHFmiJaJw _MWcZsb9zEfC9ddHFmiJaJw">
+              <ownedEnd xmi:id="_MWdn0b9zEfC9ddHFmiJaJw" name="" type="_UcGysLzVEfC9ddHFmiJaJw" association="_MWdn0L9zEfC9ddHFmiJaJw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_MWdn079zEfC9ddHFmiJaJw" name="" memberEnd="_MWdn1L9zEfC9ddHFmiJaJw _MWcZs79zEfC9ddHFmiJaJw">
+              <ownedEnd xmi:id="_MWdn1L9zEfC9ddHFmiJaJw" name="" type="_UcGysLzVEfC9ddHFmiJaJw" association="_MWdn079zEfC9ddHFmiJaJw"/>
             </packagedElement>
           </packagedElement>
         </packagedElement>
@@ -108,4 +233,30 @@ in Warp.&#xD;
   <UMLLabProfile:LegacyStyledElement xmi:id="_UcqzYLzVEfC9ddHFmiJaJw" base_Element="_UcplQLzVEfC9ddHFmiJaJw"/>
   <UMLLabProfile:Reference xmi:id="_Ucvr4LzVEfC9ddHFmiJaJw" base_Element="_Uct2sLzVEfC9ddHFmiJaJw"/>
   <UMLLabProfile:Reference xmi:id="_Ucw6ALzVEfC9ddHFmiJaJw" base_Element="_Ucvr4bzVEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Annotations xmi:id="_MWRakb9zEfC9ddHFmiJaJw" base_Element="_MWRakL9zEfC9ddHFmiJaJw">
+    <annotations xmi:id="_MWRakr9zEfC9ddHFmiJaJw" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Annotations xmi:id="_MWRalL9zEfC9ddHFmiJaJw" base_Element="_MWRak79zEfC9ddHFmiJaJw">
+    <annotations xmi:id="_MWRalb9zEfC9ddHFmiJaJw" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Array xmi:id="_MWSBpb9zEfC9ddHFmiJaJw" dimensions="0" base_Element="_MWSBor9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Annotations xmi:id="_MWSBpr9zEfC9ddHFmiJaJw" base_Element="_MWSBor9zEfC9ddHFmiJaJw">
+    <annotations xmi:id="_MWSBp79zEfC9ddHFmiJaJw" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Array xmi:id="_MWSBq79zEfC9ddHFmiJaJw" dimensions="2" base_Element="_MWSBqL9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Annotations xmi:id="_MWSosL9zEfC9ddHFmiJaJw" base_Element="_MWSBqL9zEfC9ddHFmiJaJw">
+    <annotations xmi:id="_MWSosb9zEfC9ddHFmiJaJw" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWSos79zEfC9ddHFmiJaJw" base_Element="_MWRakL9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWSotL9zEfC9ddHFmiJaJw" base_Element="_MWRak79zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWSotr9zEfC9ddHFmiJaJw" base_Element="_MWSBor9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWSot79zEfC9ddHFmiJaJw" base_Element="_MWSBqL9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWbLkL9zEfC9ddHFmiJaJw" base_Element="_MWakgL9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWbLkr9zEfC9ddHFmiJaJw" base_Element="_MWbLkb9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWbyob9zEfC9ddHFmiJaJw" base_Element="_MWbyoL9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWbypL9zEfC9ddHFmiJaJw" base_Element="_MWbyo79zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWcZsr9zEfC9ddHFmiJaJw" base_Element="_MWcZsb9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_MWcZtL9zEfC9ddHFmiJaJw" base_Element="_MWcZs79zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWdn0r9zEfC9ddHFmiJaJw" base_Element="_MWdn0L9zEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_MWeO4L9zEfC9ddHFmiJaJw" base_Element="_MWdn079zEfC9ddHFmiJaJw"/>
 </xmi:XMI>

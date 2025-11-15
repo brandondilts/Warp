@@ -42,10 +42,11 @@ public class ChannelVisualization extends Visualization {
    * Displays the VIsualization of the WARP Program
    */
   @Override
-  protected GuiWindow displayVisualization() {
+  public GuiWindow displayVisualization() {
     return new GuiWindow(warpOptions, createTitle(), createColumnHeader(), createVisualizationData());
   }
 
+  
   /**
    * Creates a header for the visualization.
    * Includes the program name, scheduler name, 
@@ -53,7 +54,7 @@ public class ChannelVisualization extends Visualization {
    * end to end reliability, and number of channels
    */
   @Override
-  protected Description createHeader() {
+  public Description createHeader() {
     Description header = new Description();
 
     header.add(createTitle());
@@ -66,34 +67,20 @@ public class ChannelVisualization extends Visualization {
     header.add(String.format("numFaults: %d\n", warpOptions.getNumFaults()));
     //header.add(String.format("M: %s\n", String.valueOf(warpOptions.getMinPacketReceptionRate())));
     //header.add(String.format("E2E: %s\n", String.valueOf(warpOptions.getE2E())));
-    header.add(String.format("nChannels: %d\n", warpOptions.getNumChannels()));
+    //header.add(String.format("nChannels: %d\n", warpOptions.getNumChannels()));
     return header;
   }
 
-  /**
-   * Creates a footer for the Visualization.
-   * States whether or not all flows meet their deadlines
-   */
-  @Override
-  protected Description createFooter() {
-    Description footer = new Description();
-    String deadlineMsg = null;
-
-    if (warp.deadlinesMet()) {
-      deadlineMsg = "All flows meet their deadlines\n";
-    } else {
-      deadlineMsg = "WARNING: NOT all flows meet their deadlines. See deadline analysis report.\n";
-    }
-    footer.add(String.format("// %s", deadlineMsg));
-    return footer;
-  }
-
+  
+  
+  
+  
   /**
    * Creates Headers for each of the columns in the Visualization.
    * First column header is "Time Slot", and the rest are the node names
    */
   @Override
-  protected String[] createColumnHeader() {
+  public String[] createColumnHeader() {
     //var orderedNodes = program.toWorkLoad().getNodeNamesOrderedAlphabetically();
 	int timeslots = program.toWorkLoad().getHyperPeriod();
     String[] columnNames = new String[timeslots + 1];
@@ -109,7 +96,7 @@ public class ChannelVisualization extends Visualization {
    * Sets up the data to be displayed in each of the rows and columns in the Visualization
    */
   @Override
-  protected String[][] createVisualizationData() {
+  public String[][] createVisualizationData() {
     if (visualizationData == null) {
       //int numRows = program.getSchedule().getNumRows();
       int numRows = warp.getNumChannels();
@@ -130,7 +117,7 @@ public class ChannelVisualization extends Visualization {
    * Creates a title to be used in the Header of the Visualization
    * @return States the name of the program the visualization is for
    */
-  private String createTitle() {
+  public String createTitle() {
     return String.format("Channel Analysis for graph %s\n", program.getName());
   }
   
