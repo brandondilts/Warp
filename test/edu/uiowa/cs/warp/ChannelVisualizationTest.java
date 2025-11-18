@@ -64,22 +64,91 @@ class ChannelVisualizationTest {
 	
 	@Test
 	void test1_displayVisualization() {
-		fail("Not yet implemented");
+		GuiWindow window = myChannelVisualization.displayVisualization();
+
+        //should not return null and should not throw.
+        assertNotNull(window, "displayVisualization() should return a non-null GuiWindow");
 	}
 
 	@Test
 	void test1_createHeader() {
-		fail("Not yet implemented");
+		Description header = myChannelVisualization.createHeader();
+        assertNotNull(header, "createHeader() should not return null");
+
+        String headerText = header.toString();
+
+        // Title line should include program name "ExampleX"
+        assertTrue(
+            headerText.contains("Channel Analysis for graph ExampleX"),
+            "Header should contain the visualization title with program name"
+        );
+
+        // Scheduler name should match whatever Options is using
+        String expectedSchedulerName = myOptions.getSchedulerName();
+        assertTrue(
+            headerText.contains("Scheduler Name: " + expectedSchedulerName),
+            "Header should include the scheduler name from Options"
+        );
+
+        // numFaults line should reflect Options.getNumFaults()
+        int expectedFaults = myOptions.getNumFaults();
+        assertTrue(
+            headerText.contains("numFaults: " + expectedFaults),
+            "Header should include the numFaults from Options"
+        );;
 	}
 
 	@Test
 	void test1_createColumnHeader() {
-		fail("Not yet implemented");
+		String[] columnHeader = myChannelVisualization.createColumnHeader();
+
+        // Get hyperperiod from the real system so we don't hard-code any numbers
+        int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
+
+        // Length should be hyperPeriod + 1 (first col = label, rest = time slots)
+        assertEquals(hyperPeriod + 1, columnHeader.length,
+            "Column header length should be hyperPeriod + 1");
+
+        // First column label
+        assertEquals("Channel/Time Slot", columnHeader[0],
+            "First header should be 'Channel/Time Slot'");
+
+        // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
+        for (int i = 0; i < hyperPeriod; i++) {
+            assertEquals(String.valueOf(i), columnHeader[i + 1],
+                "Header at index " + (i + 1) + " should be time slot " + i);
+        };
 	}
 
 	@Test
 	void test1_createVisualizationData() {
-		fail("Not yet implemented");
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+        int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
+
+        // Rows: one per channel
+        assertEquals(numChannels, data.length,
+            "Number of rows should equal number of channels");
+
+        // Columns: hyperPeriod + 1 (first column is channel index)
+        assertTrue(data.length > 0, "There should be at least one row of data");
+        assertEquals(hyperPeriod + 1, data[0].length,
+            "Number of columns should be hyperPeriod + 1");
+
+        // First column in each row should be the channel index "0", "1", ...
+        for (int row = 0; row < numChannels; row++) {
+            assertEquals(String.valueOf(row), data[row][0],
+                "First column of row " + row + " should be the channel index");
+        }
+
+        // All time-slot cells should be initialized to "-"
+        for (int row = 0; row < numChannels; row++) {
+            for (int col = 1; col <= hyperPeriod; col++) {
+                assertEquals("-", data[row][col],
+                    "Cell [" + row + "," + col + "] should be initialized to '-'");
+            }
+        };
 	}
 	
 	
