@@ -61,17 +61,59 @@
     <modelElement href="cs2820-fall252.uml#_UclT0LzVEfC9ddHFmiJaJw"/>
     <visualProperties xmi:id="_YF0EVLzVEfC9ddHFmiJaJw" position="378.0,115.0"/>
   </edges>
-  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_oOQVQcG8EfC9ddHFmiJaJw" targetItem="_WEz16bzVEfC9ddHFmiJaJw" sourceItem="_oOQVQMG8EfC9ddHFmiJaJw"/>
-  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_oOSxjcG8EfC9ddHFmiJaJw" targetItem="_oOPuMMG8EfC9ddHFmiJaJw" sourceItem="_oOSxjMG8EfC9ddHFmiJaJw"/>
-  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_XDu8RLzVEfC9ddHFmiJaJw" name="ChannelAnalysis" associationsIn="_WEz14LzVEfC9ddHFmiJaJw">
-    <modelElement href="cs2820-fall252.uml#_UchCYLzVEfC9ddHFmiJaJw"/>
-    <visualProperties xmi:id="_XDvjULzVEfC9ddHFmiJaJw" position="15.0,216.0" size="150.0,160.0"/>
-    <stereotypes xmi:id="_XDvjUbzVEfC9ddHFmiJaJw" name="Reference">
-      <modelElement href="cs2820-fall252.uml#_Uci3kLzVEfC9ddHFmiJaJw"/>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_fIGKEMWCEfCq8KG3rXM__A" source="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_MWdn0L9zEfC9ddHFmiJaJw"/>
+    <stereotypes xmi:id="_fIGxI8WCEfCq8KG3rXM__A" name="Reference">
+      <modelElement href="cs2820-fall252.uml#_MWdn0r9zEfC9ddHFmiJaJw"/>
     </stereotypes>
-    <visibility xmi:id="_XDvjUrzVEfC9ddHFmiJaJw" label="+"/>
+    <nameVisual xmi:id="_fIGxIMWCEfCq8KG3rXM__A" text=""/>
+    <sourceRole xmi:id="_fIGxIcWCEfCq8KG3rXM__A" aggregationKind="NONE" name="">
+      <modelElement href="cs2820-fall252.uml#_MWdn0b9zEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_fIHYMcWCEfCq8KG3rXM__A" label="+"/>
+      <cardinality xmi:id="_fIHYMMWCEfCq8KG3rXM__A" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_fIGxIsWCEfCq8KG3rXM__A" aggregationKind="NONE" name="warpOptions" navigable="true">
+      <modelElement href="cs2820-fall252.uml#_MWcZsb9zEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_fIImUMWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <visibility xmi:id="_fIHYM8WCEfCq8KG3rXM__A" label="-"/>
+      <cardinality xmi:id="_fIHYMsWCEfCq8KG3rXM__A" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <edges xsi:type="com.yattasolutions.uml.diagrams.classifier:AssociationVisual" xmi:id="_fIGKEcWCEfCq8KG3rXM__A" source="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_MWdn079zEfC9ddHFmiJaJw"/>
+    <stereotypes xmi:id="_fIGxJ8WCEfCq8KG3rXM__A" name="Reference">
+      <modelElement href="cs2820-fall252.uml#_MWeO4L9zEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <nameVisual xmi:id="_fIGxJMWCEfCq8KG3rXM__A" text=""/>
+    <sourceRole xmi:id="_fIGxJcWCEfCq8KG3rXM__A" aggregationKind="NONE" name="">
+      <modelElement href="cs2820-fall252.uml#_MWdn1L9zEfC9ddHFmiJaJw"/>
+      <visibility xmi:id="_fIHYNsWCEfCq8KG3rXM__A" label="+"/>
+      <cardinality xmi:id="_fIHYNcWCEfCq8KG3rXM__A" label="1" max="1" min="1"/>
+    </sourceRole>
+    <targetRole xmi:id="_fIGxJsWCEfCq8KG3rXM__A" aggregationKind="NONE" name="program" navigable="true">
+      <modelElement href="cs2820-fall252.uml#_MWcZs79zEfC9ddHFmiJaJw"/>
+      <stereotypes xmi:id="_fIImUcWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <visibility xmi:id="_fIHYOMWCEfCq8KG3rXM__A" label="-"/>
+      <cardinality xmi:id="_fIHYN8WCEfCq8KG3rXM__A" label="1" max="1" min="1"/>
+    </targetRole>
+  </edges>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_hOYhIMWCEfCq8KG3rXM__A" targetItem="_WEz16bzVEfC9ddHFmiJaJw" sourceItem="_hOWr8MWCEfCq8KG3rXM__A"/>
+  <edges xsi:type="com.yattasolutions.diagrams:ConnectionVisual" xmi:id="_hO10IMWCEfCq8KG3rXM__A" targetItem="_oOPuMMG8EfC9ddHFmiJaJw" sourceItem="_hO1NEMWCEfCq8KG3rXM__A"/>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_YF0EULzVEfC9ddHFmiJaJw" name="Visualization" subclassedBy="_YFzdQLzVEfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_UccJ4LzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_YF0EUbzVEfC9ddHFmiJaJw" position="424.0,47.0" size="141.0,126.0"/>
+    <stereotypes xmi:id="_YF0EUrzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="cs2820-fall252.uml#_Ucd_ELzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_YF0EU7zVEfC9ddHFmiJaJw" label="+"/>
   </nodes>
-  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_WEz16bzVEfC9ddHFmiJaJw" comments="_oOQVQMG8EfC9ddHFmiJaJw" targetConnectionVisual="_WEuWULzVEfC9ddHFmiJaJw _oOQVQcG8EfC9ddHFmiJaJw" name="ChannelVisualization" associationsOut="_WEwykLzVEfC9ddHFmiJaJw _WEz14LzVEfC9ddHFmiJaJw" generalizations="_YFzdQLzVEfC9ddHFmiJaJw">
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_hOWr8MWCEfCq8KG3rXM__A" sourceConnectionVisual="_hOYhIMWCEfCq8KG3rXM__A" text="Creates the visualizations for the channel analysis of the WARP program.&#xD;&#xA;&lt;p>&#xD;&#xA;&#xD;&#xA;CS2820 Fall 2025 Project: Implement this class to create the file visualization that is requested&#xD;&#xA;in Warp.&#xD;&#xA;&#xD;&#xA;@author sgoddard&#xD;&#xA;@version 2.0 Fall 2025&#xD;&#xA; *" item="_WEz16bzVEfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_hN5Y8MWCEfCq8KG3rXM__A"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_hO1NEMWCEfCq8KG3rXM__A" sourceConnectionVisual="_hO10IMWCEfCq8KG3rXM__A" text="Creates a title to be used in the Header of the Visualization&#xD;&#xA;   * @return States the name of the program the visualization is for" item="_oOPuMMG8EfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_hN6AAMWCEfCq8KG3rXM__A"/>
+  </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_WEz16bzVEfC9ddHFmiJaJw" comments="_hOWr8MWCEfCq8KG3rXM__A" targetConnectionVisual="_WEuWULzVEfC9ddHFmiJaJw _hOYhIMWCEfCq8KG3rXM__A" name="ChannelVisualization" associationsOut="_WEwykLzVEfC9ddHFmiJaJw _WEz14LzVEfC9ddHFmiJaJw _fIGKEMWCEfCq8KG3rXM__A _fIGKEcWCEfCq8KG3rXM__A" generalizations="_YFzdQLzVEfC9ddHFmiJaJw">
     <modelElement href="cs2820-fall252.uml#_UcGysLzVEfC9ddHFmiJaJw"/>
     <visualProperties xmi:id="_WEz16rzVEfC9ddHFmiJaJw" position="302.0,241.0" size="-1.0,-1.0"/>
     <visibility xmi:id="_WEz167zVEfC9ddHFmiJaJw" label="+"/>
@@ -98,6 +140,9 @@
       <stereotypes xmi:id="_oOT_oMG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
       <stereotypes xmi:id="_oOUmsMG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
       <stereotypes xmi:id="_oOWb4MG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIHYOsWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIHYO8WCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIH_QcWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
       <visibility xmi:id="_WEz19rzVEfC9ddHFmiJaJw" label="-"/>
       <cardinality xmi:id="_WEz197zVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
       <type xmi:id="_WEz1-LzVEfC9ddHFmiJaJw" name="WarpInterface">
@@ -109,6 +154,9 @@
       <stereotypes xmi:id="_oOVNwMG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
       <stereotypes xmi:id="_oOVNwcG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
       <stereotypes xmi:id="_oOXC8MG8EfC9ddHFmiJaJw" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIHYPMWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIH_QMWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
+      <stereotypes xmi:id="_fIH_QsWCEfCq8KG3rXM__A" name="LegacyStyledElement"/>
       <visibility xmi:id="_WEz1-7zVEfC9ddHFmiJaJw" label="-"/>
       <cardinality xmi:id="_WEz1_LzVEfC9ddHFmiJaJw" label="1" max="1" min="1"/>
       <type xmi:id="_WEz1_bzVEfC9ddHFmiJaJw" name="ChannelAnalysis">
@@ -231,7 +279,7 @@
         </type>
       </outParameters>
     </operations>
-    <operations xmi:id="_oOPuMMG8EfC9ddHFmiJaJw" comments="_oOSxjMG8EfC9ddHFmiJaJw" targetConnectionVisual="_oOSxjcG8EfC9ddHFmiJaJw" name="createTitle">
+    <operations xmi:id="_oOPuMMG8EfC9ddHFmiJaJw" comments="_hO1NEMWCEfCq8KG3rXM__A" targetConnectionVisual="_hO10IMWCEfCq8KG3rXM__A" name="createTitle">
       <modelElement href="cs2820-fall252.uml#_MWSosr9zEfC9ddHFmiJaJw"/>
       <visibility xmi:id="_oOSxi8G8EfC9ddHFmiJaJw" label="+"/>
       <cardinality xmi:id="_oOSxisG8EfC9ddHFmiJaJw" label="1" max="1" min="1"/>
@@ -243,6 +291,14 @@
       </outParameters>
     </operations>
   </nodes>
+  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_XDu8RLzVEfC9ddHFmiJaJw" name="ChannelAnalysis" associationsIn="_WEz14LzVEfC9ddHFmiJaJw">
+    <modelElement href="cs2820-fall252.uml#_UchCYLzVEfC9ddHFmiJaJw"/>
+    <visualProperties xmi:id="_XDvjULzVEfC9ddHFmiJaJw" position="15.0,216.0" size="150.0,160.0"/>
+    <stereotypes xmi:id="_XDvjUbzVEfC9ddHFmiJaJw" name="Reference">
+      <modelElement href="cs2820-fall252.uml#_Uci3kLzVEfC9ddHFmiJaJw"/>
+    </stereotypes>
+    <visibility xmi:id="_XDvjUrzVEfC9ddHFmiJaJw" label="+"/>
+  </nodes>
   <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:InterfaceVisual" xmi:id="_XDu8QLzVEfC9ddHFmiJaJw" name="WarpInterface" associationsIn="_WEwykLzVEfC9ddHFmiJaJw">
     <modelElement href="cs2820-fall252.uml#_UcfNMLzVEfC9ddHFmiJaJw"/>
     <visualProperties xmi:id="_XDu8QbzVEfC9ddHFmiJaJw" position="899.0,112.0" size="251.0,233.0"/>
@@ -250,19 +306,5 @@
       <modelElement href="cs2820-fall252.uml#_UcgbULzVEfC9ddHFmiJaJw"/>
     </stereotypes>
     <visibility xmi:id="_XDu8Q7zVEfC9ddHFmiJaJw" label="+"/>
-  </nodes>
-  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_oOQVQMG8EfC9ddHFmiJaJw" sourceConnectionVisual="_oOQVQcG8EfC9ddHFmiJaJw" text="Creates the visualizations for the channel analysis of the WARP program.&#xD;&#xA;&lt;p>&#xD;&#xA;&#xD;&#xA;CS2820 Fall 2025 Project: Implement this class to create the file visualization that is requested&#xD;&#xA;in Warp.&#xD;&#xA;&#xD;&#xA;@author sgoddard&#xD;&#xA;@version 2.0 Fall 2025&#xD;&#xA; *" item="_WEz16bzVEfC9ddHFmiJaJw">
-    <modelElement href="cs2820-fall252.uml#_06b0UMG5EfC9ddHFmiJaJw"/>
-  </nodes>
-  <nodes xsi:type="com.yattasolutions.diagrams:CommentVisual" xmi:id="_oOSxjMG8EfC9ddHFmiJaJw" sourceConnectionVisual="_oOSxjcG8EfC9ddHFmiJaJw" text="Creates a title to be used in the Header of the Visualization&#xD;&#xA;   * @return States the name of the program the visualization is for" item="_oOPuMMG8EfC9ddHFmiJaJw">
-    <modelElement href="cs2820-fall252.uml#_06b0UcG5EfC9ddHFmiJaJw"/>
-  </nodes>
-  <nodes xsi:type="com.yattasolutions.uml.diagrams.classifier:ClassifierVisual" xmi:id="_YF0EULzVEfC9ddHFmiJaJw" name="Visualization" subclassedBy="_YFzdQLzVEfC9ddHFmiJaJw">
-    <modelElement href="cs2820-fall252.uml#_UccJ4LzVEfC9ddHFmiJaJw"/>
-    <visualProperties xmi:id="_YF0EUbzVEfC9ddHFmiJaJw" position="424.0,47.0" size="141.0,126.0"/>
-    <stereotypes xmi:id="_YF0EUrzVEfC9ddHFmiJaJw" name="Reference">
-      <modelElement href="cs2820-fall252.uml#_Ucd_ELzVEfC9ddHFmiJaJw"/>
-    </stereotypes>
-    <visibility xmi:id="_YF0EU7zVEfC9ddHFmiJaJw" label="+"/>
   </nodes>
 </com.yattasolutions.uml.diagrams.classifier:ClassDiagram>

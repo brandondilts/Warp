@@ -4,7 +4,7 @@
     <eAnnotations xmi:id="_oLg3YKR9EfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
       <contents xmi:type="ecore:EAnnotation" xmi:id="_oLhecKR9EfC9ddHFmiJaJw" source="codegen">
         <details xmi:id="_oLhecaR9EfC9ddHFmiJaJw" key="codegenDirectory" value="/cs2820-fall25/src"/>
-        <details xmi:id="_q16oIKR9EfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractMap.java;2633489473/1;/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractWarpAction.java;1565351679/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activation.java;3634548837/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activations.java;3305092594/1;/cs2820-fall25/src/edu/uiowa/cs/warp/BasicPoset.java;3238489715/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;1269003402/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;678060769/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Channels.java;1277540253/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CodeFragment.java;1941462046/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CombinedActivation.java;3978818808/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CommunicationGraphVisualization.java;1210635999/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ConnectivityPoset.java;3754377617/1;/cs2820-fall25/src/edu/uiowa/cs/warp/DeadlineComparator.java;492899634/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Description.java;2596849957/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Edge.java;1242144003/1;/cs2820-fall25/src/edu/uiowa/cs/warp/EdgeMap.java;3152562338/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionAnalysis.java;2067643482/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionVisualization.java;2891124592/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FileManager.java;2473593040/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Flow.java;889275975/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowMap.java;3735737588/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowNodeToActivationMap.java;4234899521/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizListener.java;3174600907/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizVisualization.java;3458530748/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Gui.java;1763302332/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GuiWindow.java;649977820/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileEditor.java;4014190197/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileMenu.java;3984019663/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InstructionTimeSlot.java;3408505142/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyAnalysis.java;1072197440/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyVisualization.java;2496837613/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatestReleaseTimeComparator.java;1106993157/1;/cs2820-fall25/src/edu/uiowa/cs/warp/MaxPhaseComparator.java;1745026972/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Node.java;1243472081/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NodeMap.java;2177811796/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NonPreemptiveSchedule.java;387408079/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NotImplentedVisualization.java;1296318903/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observable.java;3746948948/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observer.java;1829406991/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsEditor.java;1325216884/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsMenu.java;3468935839/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PeriodComparator.java;3057078727/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Poset.java;4263200805/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PreemptiveSchedule.java;3080876127/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PrintAction.java;1651292742/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PriorityComparator.java;349151360/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadVisualization.java;2999610205/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramSchedule.java;3056425190/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramVisualization.java;2722620637/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeComparator.java;2065273961/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeQueue.java;1776494724/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityAnalysis.java;2150678013/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityParameters.java;378857794/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityRow.java;3195166460/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityTable.java;2918095589/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityVisualization.java;3572538415/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReportVisualization.java;2640366257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Row.java;3413533457/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadListener.java;1478656677/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObjectQueue.java;3263525257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Schedule.java;849861630/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTable.java;970860350/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTime.java;2579980776/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SensorNetworkVisualization.java;2905023494/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ShowOptionsAction.java;2613110072/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SimulatorInput.java;3699590899/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SortedPeriodQueue.java;3537725478/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SystemAttributes.java;3485295146/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Table.java;2577872269/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ViewMenu.java;1105137832/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualizable.java;815189421/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualization.java;2325806100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/VisualizationFactory.java;2932992945/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Warp.java;3531956100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpPoset.java;4000167019/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpDSL.java;4028865099/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpGraph.java;3888457775/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpInterface.java;1209177618/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpController.java;1946840755/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpSystem.java;3250418422/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoad.java;1504524397/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObject.java;2451757979/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Program.java;2041933566/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ZoomAction.java;2854173997/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Options.java;3584614944/1;/cs2820-fall25/test/edu/uiowa/cs/warp/ChannelsTest.java;2471127833/1;/cs2820-fall25/test/edu/uiowa/cs/warp/WorkLoadTest.java;1457122061/1;"/>
+        <details xmi:id="_q16oIKR9EfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractMap.java;2633489473/1;/cs2820-fall25/src/edu/uiowa/cs/warp/AbstractWarpAction.java;1565351679/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activation.java;3634548837/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Activations.java;3305092594/1;/cs2820-fall25/src/edu/uiowa/cs/warp/BasicPoset.java;3238489715/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;1269003402/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelVisualization.java;3950553040/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Channels.java;1277540253/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CodeFragment.java;1941462046/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CombinedActivation.java;3978818808/1;/cs2820-fall25/src/edu/uiowa/cs/warp/CommunicationGraphVisualization.java;1210635999/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ConnectivityPoset.java;3754377617/1;/cs2820-fall25/src/edu/uiowa/cs/warp/DeadlineComparator.java;492899634/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Description.java;2596849957/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Edge.java;1242144003/1;/cs2820-fall25/src/edu/uiowa/cs/warp/EdgeMap.java;3152562338/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionAnalysis.java;2067643482/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ExecutionVisualization.java;2891124592/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FileManager.java;2473593040/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Flow.java;889275975/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowMap.java;3735737588/1;/cs2820-fall25/src/edu/uiowa/cs/warp/FlowNodeToActivationMap.java;4234899521/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizListener.java;3174600907/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GraphVizVisualization.java;3458530748/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Gui.java;1763302332/1;/cs2820-fall25/src/edu/uiowa/cs/warp/GuiWindow.java;649977820/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileEditor.java;4014190197/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InputFileMenu.java;3984019663/1;/cs2820-fall25/src/edu/uiowa/cs/warp/InstructionTimeSlot.java;3408505142/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyAnalysis.java;1072197440/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatencyVisualization.java;2496837613/1;/cs2820-fall25/src/edu/uiowa/cs/warp/LatestReleaseTimeComparator.java;1106993157/1;/cs2820-fall25/src/edu/uiowa/cs/warp/MaxPhaseComparator.java;1745026972/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Node.java;1243472081/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NodeMap.java;2177811796/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NonPreemptiveSchedule.java;387408079/1;/cs2820-fall25/src/edu/uiowa/cs/warp/NotImplentedVisualization.java;1296318903/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observable.java;3746948948/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Observer.java;1829406991/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsEditor.java;1325216884/1;/cs2820-fall25/src/edu/uiowa/cs/warp/OptionsMenu.java;3468935839/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PeriodComparator.java;3057078727/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Poset.java;4263200805/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PreemptiveSchedule.java;3080876127/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PrintAction.java;1651292742/1;/cs2820-fall25/src/edu/uiowa/cs/warp/PriorityComparator.java;349151360/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadVisualization.java;2999610205/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramSchedule.java;3056425190/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ProgramVisualization.java;2722620637/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeComparator.java;2065273961/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReleaseTimeQueue.java;1776494724/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityAnalysis.java;2150678013/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityParameters.java;378857794/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityRow.java;3195166460/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityTable.java;2918095589/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReliabilityVisualization.java;3572538415/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ReportVisualization.java;2640366257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Row.java;3413533457/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoadListener.java;1478656677/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObjectQueue.java;3263525257/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Schedule.java;849861630/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTable.java;970860350/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ScheduleTime.java;2579980776/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SensorNetworkVisualization.java;2905023494/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ShowOptionsAction.java;2613110072/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SimulatorInput.java;3699590899/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SortedPeriodQueue.java;3537725478/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SystemAttributes.java;3485295146/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Table.java;2577872269/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ViewMenu.java;1105137832/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualizable.java;815189421/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Visualization.java;2325806100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/VisualizationFactory.java;2932992945/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Warp.java;3531956100/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpPoset.java;4000167019/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpDSL.java;4028865099/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpGraph.java;3888457775/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpInterface.java;1209177618/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpController.java;1946840755/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WarpSystem.java;3250418422/1;/cs2820-fall25/src/edu/uiowa/cs/warp/WorkLoad.java;1504524397/1;/cs2820-fall25/src/edu/uiowa/cs/warp/SchedulableObject.java;2451757979/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Program.java;2041933566/1;/cs2820-fall25/src/edu/uiowa/cs/warp/ZoomAction.java;2854173997/1;/cs2820-fall25/src/edu/uiowa/cs/warp/Options.java;3584614944/1;/cs2820-fall25/test/edu/uiowa/cs/warp/ChannelsTest.java;2471127833/1;/cs2820-fall25/test/edu/uiowa/cs/warp/WorkLoadTest.java;1457122061/1;"/>
       </contents>
     </eAnnotations>
     <elementImport xmi:id="_o1FY0KR9EfC9ddHFmiJaJw">
@@ -898,7 +898,7 @@ shows the nodes and flows using each channel in each time slot.&#xD;
               </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_o6ut0KR9EfC9ddHFmiJaJw" name="ChannelVisualization">
-              <ownedComment xmi:id="_pQErwaR9EfC9ddHFmiJaJw">
+              <ownedComment xmi:id="_50dw9cWAEfCq8KG3rXM__A">
                 <body>Creates the visualizations for the channel analysis of the WARP program.&#xD;
 &lt;p>&#xD;
 &#xD;
@@ -920,13 +920,94 @@ in Warp.&#xD;
               </ownedAttribute>
               <ownedAttribute xmi:id="_pOPft6R9EfC9ddHFmiJaJw" name="warp" visibility="private" type="_o9OoMKR9EfC9ddHFmiJaJw" association="_pQwoMaR9EfC9ddHFmiJaJw"/>
               <ownedAttribute xmi:id="_pOPfuaR9EfC9ddHFmiJaJw" name="ca" visibility="private" type="_o6tfsKR9EfC9ddHFmiJaJw" association="_pQwoNKR9EfC9ddHFmiJaJw"/>
+              <ownedAttribute xmi:id="_50bUsMWAEfCq8KG3rXM__A" name="warpOptions" visibility="private" type="_o-E8wKR9EfC9ddHFmiJaJw" association="_50fmIMWAEfCq8KG3rXM__A"/>
+              <ownedAttribute xmi:id="_50b7wMWAEfCq8KG3rXM__A" name="program" visibility="private" type="_o98Z4KR9EfC9ddHFmiJaJw" association="_50g0QcWAEfCq8KG3rXM__A"/>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_pPYINaR9EfC9ddHFmiJaJw" name="ChannelVisualization" specification="_pLYY8KR9EfC9ddHFmiJaJw">
                 <ownedParameter xmi:id="_pPYINqR9EfC9ddHFmiJaJw" name="warp" type="_o9OoMKR9EfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_pPYIN6R9EfC9ddHFmiJaJw" type="_o6ut0KR9EfC9ddHFmiJaJw" direction="return"/>
+                <ownedParameter xmi:id="_pPYIN6R9EfC9ddHFmiJaJw" type="_o6ut0KR9EfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
                 <language>java</language>
                 <body>super(warp, SOURCE_SUFFIX);&#xD;
  this.warp = warp;&#xD;
  this.ca = warp.getChannelAnalysis();&#xD;
+ &#xD;
+ &#xD;
+ //added&#xD;
+ this.warpOptions = warp.getOptions();&#xD;
+ this.program=warp.getProgram();&#xD;
+ &#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_50ci0MWAEfCq8KG3rXM__A" name="displayVisualization" specification="_50SKwMWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50ci0cWAEfCq8KG3rXM__A" type="_o7eUsKR9EfC9ddHFmiJaJw" direction="return"/>
+                <language>java</language>
+                <body>return new GuiWindow(warpOptions, createTitle(), createColumnHeader(), createVisualizationData());&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_50ci0sWAEfCq8KG3rXM__A" name="createHeader" specification="_50UnAcWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50ci08WAEfCq8KG3rXM__A" type="_o6-lcKR9EfC9ddHFmiJaJw" direction="return"/>
+                <language>java</language>
+                <body>Description header = new Description();&#xD;
+&#xD;
+ header.add(createTitle());&#xD;
+ header.add(String.format(&quot;Scheduler Name: %s\n&quot;, warpOptions.getSchedulerName()));&#xD;
+&#xD;
+ /* The following parameters are output based on a special schedule or the fault model */&#xD;
+ //if (warpOptions.getNumFaults() > 0) { // only specify when deterministic fault model is assumed&#xD;
+   //header.add(String.format(&quot;numFaults: %d\n&quot;, warpOptions.getNumFaults()));&#xD;
+ //}&#xD;
+ header.add(String.format(&quot;numFaults: %d\n&quot;, warpOptions.getNumFaults()));&#xD;
+ //header.add(String.format(&quot;M: %s\n&quot;, String.valueOf(warpOptions.getMinPacketReceptionRate())));&#xD;
+ //header.add(String.format(&quot;E2E: %s\n&quot;, String.valueOf(warpOptions.getE2E())));&#xD;
+ //header.add(String.format(&quot;nChannels: %d\n&quot;, warpOptions.getNumChannels()));&#xD;
+ return header;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_50dJ4MWAEfCq8KG3rXM__A" name="createColumnHeader" specification="_50VOEcWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50dJ4cWAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_50dJ4sWAEfCq8KG3rXM__A" value="*"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>int timeslots = program.toWorkLoad().getHyperPeriod();&#xD;
+ String[] columnNames = new String[timeslots + 1];&#xD;
+ columnNames[0] = &quot;Channel/Time Slot&quot;; // add the Time Slot column header first&#xD;
+ /* loop through the node names, adding each to the header */&#xD;
+ for (int i = 0; i &lt; timeslots; i++) {&#xD;
+   columnNames[i + 1] = String.valueOf(i);&#xD;
+ }&#xD;
+ return columnNames;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_50dw8MWAEfCq8KG3rXM__A" name="createVisualizationData" specification="_50V1IsWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50dw8cWAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_50dw8sWAEfCq8KG3rXM__A" value="*"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>if (visualizationData == null) {&#xD;
+   //int numRows = program.getSchedule().getNumRows();&#xD;
+   int numRows = warp.getNumChannels();&#xD;
+   int numColumns = program.toWorkLoad().getHyperPeriod();&#xD;
+   visualizationData = new String[numRows][numColumns + 1];&#xD;
+&#xD;
+   for (int row = 0; row &lt; numRows; row++) {&#xD;
+     visualizationData[row][0] = String.format(&quot;%s&quot;, row);&#xD;
+     for (int column = 0; column &lt; numColumns; column++) {&#xD;
+       visualizationData[row][column + 1] = &quot;-&quot;;&#xD;
+     }&#xD;
+   }&#xD;
+ }&#xD;
+ return visualizationData;&#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_50dw88WAEfCq8KG3rXM__A" name="createTitle" specification="_50WcMsWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50dw9MWAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>return String.format(&quot;Channel Analysis for graph %s\n&quot;, program.getName());&#xD;
   </body>
               </ownedBehavior>
               <ownedOperation xmi:id="_pLYY8KR9EfC9ddHFmiJaJw" name="ChannelVisualization" visibility="package" method="_pPYINaR9EfC9ddHFmiJaJw">
@@ -935,6 +1016,33 @@ in Warp.&#xD;
                 </eAnnotations>
                 <ownedParameter xmi:id="_pLYY8aR9EfC9ddHFmiJaJw" name="warp" type="_o9OoMKR9EfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_pLYY9KR9EfC9ddHFmiJaJw" type="_o6ut0KR9EfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_50SKwMWAEfCq8KG3rXM__A" name="displayVisualization" method="_50ci0MWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50TY4MWAEfCq8KG3rXM__A" type="_o7eUsKR9EfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_50UnAcWAEfCq8KG3rXM__A" name="createHeader" method="_50ci0sWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50UnAsWAEfCq8KG3rXM__A" type="_o6-lcKR9EfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_50VOEcWAEfCq8KG3rXM__A" name="createColumnHeader" method="_50dJ4MWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50VOEsWAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_50VOE8WAEfCq8KG3rXM__A" value="*"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_50V1IsWAEfCq8KG3rXM__A" name="createVisualizationData" method="_50dw8MWAEfCq8KG3rXM__A">
+                <ownedParameter xmi:id="_50V1I8WAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                  <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_50V1JMWAEfCq8KG3rXM__A" value="*"/>
+                </ownedParameter>
+              </ownedOperation>
+              <ownedOperation xmi:id="_50WcMsWAEfCq8KG3rXM__A" name="createTitle" method="_50dw88WAEfCq8KG3rXM__A">
+                <ownedComment xmi:id="_50dw9sWAEfCq8KG3rXM__A">
+                  <body>Creates a title to be used in the Header of the Visualization&#xD;
+   * @return States the name of the program the visualization is for</body>
+                </ownedComment>
+                <ownedParameter xmi:id="_50ZfgMWAEfCq8KG3rXM__A" direction="return">
+                  <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                </ownedParameter>
               </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_o6vU4KR9EfC9ddHFmiJaJw" name="Channels">
@@ -18501,6 +18609,12 @@ they can be overridden by command-line options or the graphical user interface.&
             <packagedElement xmi:type="uml:Association" xmi:id="_pRZhYKR9EfC9ddHFmiJaJw" name="" memberEnd="_pRZhYaR9EfC9ddHFmiJaJw _pPQzYaR9EfC9ddHFmiJaJw">
               <ownedEnd xmi:id="_pRZhYaR9EfC9ddHFmiJaJw" name="" type="_o-WpkKR9EfC9ddHFmiJaJw" association="_pRZhYKR9EfC9ddHFmiJaJw"/>
             </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_50fmIMWAEfCq8KG3rXM__A" name="" memberEnd="_50fmIcWAEfCq8KG3rXM__A _50bUsMWAEfCq8KG3rXM__A">
+              <ownedEnd xmi:id="_50fmIcWAEfCq8KG3rXM__A" name="" type="_o6ut0KR9EfC9ddHFmiJaJw" association="_50fmIMWAEfCq8KG3rXM__A"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_50g0QcWAEfCq8KG3rXM__A" name="" memberEnd="_50g0QsWAEfCq8KG3rXM__A _50b7wMWAEfCq8KG3rXM__A">
+              <ownedEnd xmi:id="_50g0QsWAEfCq8KG3rXM__A" name="" type="_o6ut0KR9EfC9ddHFmiJaJw" association="_50g0QcWAEfCq8KG3rXM__A"/>
+            </packagedElement>
           </packagedElement>
           <packagedElement xmi:type="uml:Package" xmi:id="_o1Exw6R9EfC9ddHFmiJaJw" name="warpdsls">
             <packagedElement xmi:type="uml:Class" xmi:id="_pLmbYqR9EfC9ddHFmiJaJw" name="WARPBaseListener"/>
@@ -20078,4 +20192,26 @@ they can be overridden by command-line options or the graphical user interface.&
   <UMLLabProfile:Patch xmi:id="_q15aAKR9EfC9ddHFmiJaJw" base_Element="_o8PwwKR9EfC9ddHFmiJaJw" patchText="@@ -195,18 +195,16 @@&#xA; ultModel&#xA;-()&#xA;  %7B%0D%0A    &#xA;" conflicting="false"/>
   <UMLLabProfile:Patch xmi:id="_q15aAaR9EfC9ddHFmiJaJw" base_Element="_o8qAcaR9EfC9ddHFmiJaJw" patchText="@@ -787,24 +787,65 @@&#xA; TIVE_DM%09%0D%0A%0D%0A&#xA;+    private final String description;%0D%0A%0D%0A&#xA;     Schedule&#xA;" conflicting="false"/>
   <UMLLabProfile:Patch xmi:id="_q16BEKR9EfC9ddHFmiJaJw" base_Element="_o81moKR9EfC9ddHFmiJaJw" patchText="@@ -298,34 +298,32 @@&#xA; emVisualizations&#xA;-()&#xA;  %7B%0D%0A    SOURCE, &#xA;@@ -548,18 +548,16 @@&#xA; izations&#xA;-()&#xA;  %7B%0D%0A    &#xA;" conflicting="false"/>
+  <UMLLabProfile:Annotations xmi:id="_50T_8MWAEfCq8KG3rXM__A" base_Element="_50SKwMWAEfCq8KG3rXM__A">
+    <annotations xmi:id="_50UnAMWAEfCq8KG3rXM__A" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Annotations xmi:id="_50UnA8WAEfCq8KG3rXM__A" base_Element="_50UnAcWAEfCq8KG3rXM__A">
+    <annotations xmi:id="_50VOEMWAEfCq8KG3rXM__A" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Array xmi:id="_50VOFMWAEfCq8KG3rXM__A" base_Element="_50VOEcWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:Annotations xmi:id="_50V1IMWAEfCq8KG3rXM__A" base_Element="_50VOEcWAEfCq8KG3rXM__A">
+    <annotations xmi:id="_50V1IcWAEfCq8KG3rXM__A" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:Array xmi:id="_50V1JcWAEfCq8KG3rXM__A" dimensions="2" base_Element="_50V1IsWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:Annotations xmi:id="_50WcMMWAEfCq8KG3rXM__A" base_Element="_50V1IsWAEfCq8KG3rXM__A">
+    <annotations xmi:id="_50WcMcWAEfCq8KG3rXM__A" name="Override"/>
+  </UMLLabProfile:Annotations>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50XqUMWAEfCq8KG3rXM__A" base_Element="_50SKwMWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50XqUcWAEfCq8KG3rXM__A" base_Element="_50UnAcWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50XqUsWAEfCq8KG3rXM__A" base_Element="_50VOEcWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50YRYMWAEfCq8KG3rXM__A" base_Element="_50V1IsWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50bUscWAEfCq8KG3rXM__A" base_Element="_50bUsMWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_50b7wcWAEfCq8KG3rXM__A" base_Element="_50b7wMWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:Reference xmi:id="_50g0QMWAEfCq8KG3rXM__A" base_Element="_50fmIMWAEfCq8KG3rXM__A"/>
+  <UMLLabProfile:Reference xmi:id="_50iCYMWAEfCq8KG3rXM__A" base_Element="_50g0QcWAEfCq8KG3rXM__A"/>
 </xmi:XMI>
