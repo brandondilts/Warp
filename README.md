@@ -174,7 +174,7 @@ The JUnit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 	
 	- Javadoc comments (ChannelVisualization): Complete
 	
-	- JUnit tests: Complete (At least one test for each method)
+	- JUnit tests: Complete 
 	
 	- Plan for Sprint3: Complete
 	
@@ -185,15 +185,20 @@ The JUnit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	Sequence Diagram
-		-
+		Now reflects the program flow
 	
 	ChannelVisualization Class Diagram 
-		- Reflects added methods
+		Now Reflects added methods:
+		 - displayVisualization()
+		 - createHeader()
+		 - createColumnHeader()
+		 - createVisualizationData()
+		 - createTitle()
 
 # Important Document: Powerpoint (Design Folder)
 	
 	Overview document of the completed sections of this assignment,
-	and an explanation for each
+	and has explanation for each of what had been added or planned. 
 
 # Below is the break down of work each partner did (Sprint2):
 
@@ -202,12 +207,13 @@ The JUnit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 	- Will update/double check UML class diagrams are correct
 	- Updated source code of channelVisualization, to have what is required for Sprint2
 	- Gave Junit test the beforeEach setup/timer/basic framework.
-	- Made test1&2 for createTitle
+	- Made test1&2 for createTitle()
 	
 	
 	Connor Pospisil
 	- Wrote the Readme
 	- Overall Documentation, updated powerpoint
+	- Updated Class Diagrams and uploaded images
 	
 	Sean Mukunza 
 	- created Junit test file
