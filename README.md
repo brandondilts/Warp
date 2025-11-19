@@ -167,15 +167,19 @@ The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 
 # Sprint2 Completion Status  
 	
-	- channelVisualization code: 
+	- channelVisualization code: Complete
 	
-	- UML Sequnce and Class Diagram Updates:
+	- UML Sequnce and Class Diagram Updates: Complete
 	
-	- Javadoc comments: 
+	- Javadoc comments (ChannelVisualization): Complete
 	
-	- JUnit tests:
+	- JUnit tests: Complete (At least one test for each method)
 	
-	- Plan for Sprint3
+	- Plan for Sprint3: Complete
+	
+	- Readme: Complete
+	
+	- Documentation Powerpoint: Complete 
 
 # Important Documents: Sequence Diagram and Class Diagrams
 	
@@ -188,7 +192,6 @@ The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 # Below is the break down of work each partner did (Sprint2):
 
 	Brandon Dilts
-	-Updated Readme
 	-Keep updating the sequence diagram
 	-Will update/double check UML class diagrams are correct
 	-updated source code of channelVisualization, to have what is required for Sprint2
@@ -198,9 +201,11 @@ The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 	
 	Connor Pospisil
 	- Wrote the Readme
+	- Overall Documentation, updated powerpoint
 	
 	Sean Mukunza 
 	- created Junit test file
+	- Wrote tests 
 	
 	Dallas Jackson
 	- 
