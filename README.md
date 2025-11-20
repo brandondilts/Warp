@@ -1,160 +1,3 @@
-# CS2820 Fall 2025 WARP Project Code
-This version 2.0 code base will be used for the University of Iowa 
-CS 2820 Introduction to Software Development course. The code was 
-developed by Steve Goddard for the WARP sensor network research project. 
-It was first written in Swift and rewritten in Java. It was then 
-rewritten again in an object-oriented programming style. It was a quick
-hack, and it needs a lot of cleanup and refactoring. A perfect code base to teach
-the value of software developement fundamentals!
-<p>
-This latest version (2.0) contains a full Graphical User Interface (GUI) and 
-updated windows for displaying reports, tables, and GraphStream graphs. This 
-version has also undergone signficant refactoring of GUI-related code, Warp.java, 
-and the factory classes.
-<br>
-
-<p>
-HW0-Sep 2: Set up our repositories on gitlab and installed eclipse+git to our machines.
-Practiced using different run configurations, formatted the generated excel file, and updated
-this read me to reflect these changes.
-<br>
-
-<p>
-HW1-Sep 16: Made HW1 branch, and added a main to WorkLoad.java. Added additional functionality
-to create an Options object and use it with an input file to create a Workload to do various requirements.
-Added comments to make it easier to understand. Pushed changes on HW1, and merged to main and pushed as well. 
-<br>
-
-<p>
-HW2-Sep 23: Worked with partner to add Java documentation to warp codes various files.
-Files with added JavaDocs
--Warp.java
--Channels.java
--ChannelAnalysis.java
--ProgramVisualization.java
--VisualizationFactory.java
--WorkLoad.java
--Program.java
-
-Below is the break down of work each partner did.
-
-Brandon Dilts:
--part 2) Warp.java
--part 6) VisualizationFactory.java 
--part 7) WorkLoad.java
--part 8) Program.java
-
-
-Carter Veen:
--part 3) Channels.java 
--part 4) ChannelAnalysis.java
--part 5) ProgramVisualization.java
-
-<br>
-
-<p>
-HW3-Oct 7: Created HW3 branch and worked with partner to create Junit tests for
-WorkLoad.java and Channel.java in the test files WorkLoadTest.java and ChannelsTest.java
-respectively.
-
-Below is the break down of work each partner did.
-
-Brandon Dilts
--setup (make test files/folder)
--all of WorkLoadTest.java
-
-
-Carter Veen
--all of ChannelsTest.java
-
-<br>
-
-<p>
-HW4-Oct 7: Made HW4 branch and made a new top level folder "UML_LAB" where we created 
-UML documents for the warp code (as well as their screenshots). These files include:
-Visualization.uml, WorkLoad.uml, and Channel.uml
-
-
-
-<br>
-
-<p>
-HW5-Oct 28: Made HW5 branch and refactored code for findNextAvailableChannel() in program.java. We also made 
-new javaDoc comments as well as remade WorkLoad.uml/.umlcd to reflect these changes. 
-
-Below is the break down of work each partner did.
-
-Brandon Dilts
--Initialized javaDoc comments for entire base file program.java
--Added removeChannels(), and started its javaDoc.
--Checked uml, saved screenshot
-
-
-
-Connor Pospisil
--Added updateChannel(), and started its javaDoc.
--Added findNewChannel(), and started its javaDoc.
-
-
-
-<br>
-
-# Sprint1-Nov 11: 
-# Important Document: Sequence Diagram 
-	Explanantion:
-	- Generally speaking, low interest/relevant attribute sets/gets are not detailed.​
-
-	- Also, ".getOptions()" calls are denoted only for the first few instances, then is forgone for
-	  every other to reduce clutter​
-
-	- Sequence diagram and its source code can be found in the top level folder named "Design
-	  Folder"
-
-# Important Document: Power Point
-	Explanation: 
-	General capturing of what we are planning to do. For example, it discusses the tasks to be done, a simple timeline to show order,
-	a list of Who will do what, our testing plan, how we intend to document, and a simple explanation of important documents of a 
-	sprint. 
-	- Can be found in the "Design Folder"
-
-# Readme's specific high-level overview
-
-Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
-warp's process for 'ca' option. Also initialized UML class diagrams for ChannelAnalysis/Visualization. A
-powerpoint explaining what our general workflow (i.e. explaining how each public method and it's potential 
-public helpers will have at least one JUnit test to test functionality, java Doc will be utilized extensibly 
-describing inputs/outputs/general logic, etc).
-
-# Visualization Methods
-	ChannelVisualization will need these methods:
-		- displayVisualization()
-		- createHeader()
-		- createFooter()
-		- createColumnHeader()
-		- createVizualizationData()
-		- createTitle()
-
-
-# Below is the break down of work each partner did (Sprint1) 
-
-	Brandon Dilts
-	- Created the Sequence Diagram 
-	- created uml diagrams for later sprints.
-
-	Connor Pospisil
-	- Documentation: Power point and Readme
-	- Created UML Class diagram (potential future use)
-	
-	Sean Mukunza 
-	- Documentation: Power point and Readme
-	
-	Dallas Jackson
-	- Documentation: Power point
-
-
-<br>
-
-<p>
 
 # Sprint2-Nov 21
 # Readme High Level Overview 
@@ -188,10 +31,10 @@ the "Test" folder.
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	Sequence Diagram
-		Now features a much more detailed program flow of ChannelVisualization,
+		Now has been built and features a much more detailed program flow of ChannelVisualization,
 		better showing its interactions. Particularly the various calls made to it, 
 		where it is getting some of its parameters, where it sends its response, as 
-		well as illustrating the calls the our newly written methods.
+		well as illustrating the calls of our newly written methods.
 	
 	ChannelVisualization Class Diagram 
 		Now Reflects added methods:
@@ -203,13 +46,26 @@ the "Test" folder.
 
 # Important Document: Powerpoint (Design Folder)
 	
-	Overview document of the completed sections of this assignment,
-	and has explanations for each of what had been added or planned. 
+	Simple overview powerpoint from Sprint1, now with the additions of Sprint2. It provides a overhead
+	documentation often more detailed compared to the higher level README. Goes over the major completed
+	sections of this assignment, and has explanations for each of what had been added or planned.
+	Right now it has slides on:
+		- The New Methods (ChannelVisualization)
+		- Updates to the Sequence Diagram
+		- Updates to Class Diagrams
+		- Our current JUnits tests (ChannelVisualization)
+		- Our current Sprint3 plans, derived from the deliverables
 
 # Important Document: ChannelVisualization JUnit file (Test folder)
 
 	Contains all tests currently written for the new methods of 
-	ChannelVisualization. 
+	ChannelVisualization.
+	Has tests for:
+		- displayVisualization()
+		- createHeader()
+		- createColumnHeader()
+		- createVisualizationData()
+		- createTitle()
 
 # Below is the break down of work each partner did (Sprint2):
 
