@@ -263,7 +263,7 @@ WarpSystem->Program: program = new Program(workLoad);
 activate Program
 
 
-Program->Program:initializeClassAttributes();
+Program->Program:initializeClassAttributes();\n  (this is where availableChannels are set)
 
 Program->Program:buildProgram();
 activate Program
@@ -300,12 +300,12 @@ deactivate VisualizationFactory
 
 VisualizationFactory->VisualizationFactory:executeVisualizations(viz);
 activate VisualizationFactory
-VisualizationFactory->Visualization:viz.toFile();  
+VisualizationFactory->Visualization:viz.toFile();  this can be expanded on but is mostly similar to previous executeViz.
 activate Visualization
 Visualization-->VisualizationFactory:return new File(fileName);
 deactivate Visualization
 
-VisualizationFactory->Visualization:viz.toDisplay();
+VisualizationFactory->Visualization:viz.toDisplay(); this can be expanded on
 activate Visualization
 Visualization-->VisualizationFactory:return window (this is the graph with nodes by time)
 deactivate Visualization
