@@ -149,7 +149,7 @@ class ChannelVisualizationTest {
                 assertEquals("-", data[row][col],
                     "Cell [" + row + "," + col + "] should be initialized to '-'");
             }
-        };
+        }
 	}
 	
 	
