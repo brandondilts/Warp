@@ -158,12 +158,13 @@ describing inputs/outputs/general logic, etc).
 
 # Sprint2-Nov 21
 # Readme High Level Overview 
-Nov 21Made Sprint2 branch, where we will be primarily working ChannelVisualization. Our goal is to mimic
-most of what ProgramVisualization is doing, and use it as a skeleton to create the channel version of it to be 
+Made Sprint2 branch, where we will be primarily working ChannelVisualization. Our goal is to mimic
+most of what ProgramVisualization is doing, and use it as a skeleton to create ChannelVisualization and for it to be 
 implemented when -ca parameter is utilized. This sprint will be accompanied with updates to our UML class diagrams
 and sequence diagrams. All code that will be written for channelVisualization will have extensive java doc
 comments to explain implementation and each method will be supplied with Junit tests that show possible use/edge cases.
-The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folder. 
+A Documentation powerpoint will be created to discuss things in more detail, located in the "Design" folder.
+The JUnit file named "ChannelVisualizationTest.java" will be in the "Test" folder. 
 
 # Sprint2 Completion Status  
 	
@@ -173,7 +174,7 @@ The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 	
 	- Javadoc comments (ChannelVisualization): Complete
 	
-	- JUnit tests: Complete (At least one test for each method)
+	- JUnit tests: Complete 
 	
 	- Plan for Sprint3: Complete
 	
@@ -181,37 +182,64 @@ The Junit file named "ChannelVisualizationTest.java" will be in the "Test" folde
 	
 	- Documentation Powerpoint: Complete 
 
-# Important Documents: Sequence Diagram and Class Diagrams
+# Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	Sequence Diagram
-		-
+		Now reflects the program flow
 	
-	____ Class Diagram 
-		-
+	ChannelVisualization Class Diagram 
+		Now Reflects added methods:
+		 - displayVisualization()
+		 - createHeader()
+		 - createColumnHeader()
+		 - createVisualizationData()
+		 - createTitle()
+
+# Important Document: Powerpoint (Design Folder)
+	
+	Overview document of the completed sections of this assignment,
+	and has explanation for each of what had been added or planned. 
 
 # Below is the break down of work each partner did (Sprint2):
 
 	Brandon Dilts
-	-Keep updating the sequence diagram
-	-Will update/double check UML class diagrams are correct
-	-updated source code of channelVisualization, to have what is required for Sprint2
-	-gave Junit test the beforeEach setup/timer/basic framework.
-	-Made test1&2 for createTitle
+	- Keep updating the sequence diagram
+	- Will update/double check UML class diagrams are correct
+	- Updated source code of channelVisualization, to have what is required for Sprint2
+	- Gave Junit test the beforeEach setup/timer/basic framework.
+	- Made test1&2 for createTitle()
 	
 	
 	Connor Pospisil
 	- Wrote the Readme
 	- Overall Documentation, updated powerpoint
+	- Updated Class Diagrams and uploaded images
 	
 	Sean Mukunza 
 	- created Junit test file
-	- Wrote tests 
+	- Wrote tests for displayVisualization(), createHeader(),
+	  createColumnHeader(), createVisualizationData()
 	
 	Dallas Jackson
 	- 
 
 # Our current plans for Sprint3
 
+Finalize Documentation (README & Presentation) - Connor​
+
+Write and Finalize all JavaDoc comments  - Collaborative​
+
+Update and Finalize UML (Sequence/Class) Diagrams - Brandon​
+
+Write and Finalize code for ChannelAnalysis - Collaborative​
+
+Add/Finalize JUnit Tests (ChannelVisualization) - Collaborative​
+
+Add/Finalize JUnit Tests (ChannelAnalysis) - Collaborative​
+
+Regression Testing – Brandon/Connor​
+
+Ensure Code Correctness and Following of All Requirements - Sean
 
 
 <br>

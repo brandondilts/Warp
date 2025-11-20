@@ -39,7 +39,7 @@
         <packagedElement xmi:type="uml:Package" xmi:id="_Ub9BsLzVEfC9ddHFmiJaJw" name="cs">
           <packagedElement xmi:type="uml:Package" xmi:id="_UcAsELzVEfC9ddHFmiJaJw" name="warp">
             <packagedElement xmi:type="uml:Class" xmi:id="_UcGysLzVEfC9ddHFmiJaJw" name="ChannelVisualization">
-              <ownedComment xmi:id="_06b0UMG5EfC9ddHFmiJaJw">
+              <ownedComment xmi:id="_hN5Y8MWCEfCq8KG3rXM__A">
                 <body>Creates the visualizations for the channel analysis of the WARP program.&#xD;
 &lt;p>&#xD;
 &#xD;
@@ -184,7 +184,7 @@ in Warp.&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_MWSosr9zEfC9ddHFmiJaJw" name="createTitle" visibility="public" method="_MWdAzL9zEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_06b0UcG5EfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_hN6AAMWCEfCq8KG3rXM__A">
                   <body>Creates a title to be used in the Header of the Visualization&#xD;
    * @return States the name of the program the visualization is for</body>
                 </ownedComment>
