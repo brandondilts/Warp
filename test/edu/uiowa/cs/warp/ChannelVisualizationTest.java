@@ -66,7 +66,7 @@ class ChannelVisualizationTest {
      * returns a non-null {@link GuiWindow} and does not throw an exception. 
 	 */
 	@Test
-	void test1_displayVisualization() {
+	void test1_displayVisualization_nonNullGuiWindow() {
 		GuiWindow window = myChannelVisualization.displayVisualization();
 
         //should not return null and should not throw.
@@ -78,7 +78,7 @@ class ChannelVisualizationTest {
      * return {@code null}.
 	 */
 	@Test
-	void test1_createHeader() {
+	void test1_createHeader_notNull() {
 		//Description header = myChannelVisualization.createHeader();
         assertNotNull(createHeaderHelper(), "createHeader() should not return null");
     
@@ -89,7 +89,7 @@ class ChannelVisualizationTest {
      * contains the expected title line for the program {@code ExampleX}.
 	 */
 	@Test
-	void test_titleLine() {
+	void test2_createHeader_titleLineFromExampleX() {
         String headerText = createHeaderHelper().toString();
 
         // Title line should include program name "ExampleX"
@@ -103,7 +103,7 @@ class ChannelVisualizationTest {
 	 * Verifies that the header includes the scheduler name from {@link Options}.
 	 */
 	@Test
-	void test_scheduleName() {
+	void test3_createHeader_scheduleNameFromOptions() {
         // Scheduler name should match whatever Options is using
 		String headerText = createHeaderHelper().toString();
         String expectedSchedulerName = myOptions.getSchedulerName();
@@ -117,7 +117,7 @@ class ChannelVisualizationTest {
 	 * Verifies that the header includes the number of faults reported by {@link Options}.
 	 */
 	@Test
-	void test_numFaults() {
+	void test4_createHeader_fromOptions() {
         // numFaults line should reflect Options.getNumFaults()
 		String headerText = createHeaderHelper().toString();
         int expectedFaults = myOptions.getNumFaults();
@@ -132,9 +132,8 @@ class ChannelVisualizationTest {
      * plus one (for the leading {@code "Channel/Time Slot"} column).
 	 */
 	@Test
-	void test1_createColumnHeader() {
+	void test1_createColumnHeader_lengthHyperPeriodPlusOne() {
         // Get hyper period from the real system so we don't hard-code any numbers
-       
         // Length should be hyperPeriod + 1 (first col = label, rest = time slots)
         assertEquals(hyperPeriodHelper() + 1, columnHeaderHelper().length,
             "Column header length should be hyperPeriod + 1");
@@ -144,7 +143,7 @@ class ChannelVisualizationTest {
 	 * Verifies that the first column header label is {@code "Channel/Time Slot"}.
 	 */
 	@Test
-	void test_firstColumn() {
+	void test2_createColumnHeader_channelTimeSlotColumn() {
         // First column label
         assertEquals("Channel/Time Slot", columnHeaderHelper()[0],
             "First header should be 'Channel/Time Slot'");
@@ -155,7 +154,7 @@ class ChannelVisualizationTest {
      * {@code "0"}, {@code "1"}, ..., {@code "hyperPeriod - 1"}.
 	 */
 	@Test
-	void test_allColumns() {
+	void test3_createColumnHeader_columnZeroToHyperPeriodMinusOne() {
         // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
         for (int i = 0; i < hyperPeriodHelper(); i++) {
             assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
@@ -248,7 +247,7 @@ class ChannelVisualizationTest {
      *
      * @return the {@link Description} header created by {@link ChannelVisualization}
 	 */
-	private Description createHeaderHelper() {
+	public Description createHeaderHelper() {
 		Description header = myChannelVisualization.createHeader();
 		return header;
 	}
@@ -259,7 +258,7 @@ class ChannelVisualizationTest {
      *
      * @return the array of column header labels for the visualization
 	 */
-	private String[] columnHeaderHelper() {
+	public String[] columnHeaderHelper() {
 		String[] columnHeader = myChannelVisualization.createColumnHeader();
 		return columnHeader;
 	}
