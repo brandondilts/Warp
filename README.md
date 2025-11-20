@@ -188,7 +188,7 @@ the "Test" folder.
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	Sequence Diagram
-		Now has features a much more detailed program flow with ChannelVisualization,
+		Now features a much more detailed program flow of ChannelVisualization,
 		better showing its interactions. Particularly the various calls made to it, 
 		where it is getting some of its parameters, where it sends its response, as 
 		well as illustrating the calls the our newly written methods.
