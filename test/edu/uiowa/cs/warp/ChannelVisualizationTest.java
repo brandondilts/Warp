@@ -72,31 +72,40 @@ class ChannelVisualizationTest {
 
 	@Test
 	void test1_createHeader() {
-		Description header = myChannelVisualization.createHeader();
-        assertNotNull(header, "createHeader() should not return null");
+		//Description header = myChannelVisualization.createHeader();
+        assertNotNull(createHeaderHelper(), "createHeader() should not return null");
     
-
-        String headerText = header.toString();
+	}
+	
+	@Test
+	void test_titleLine() {
+        String headerText = createHeaderHelper().toString();
 
         // Title line should include program name "ExampleX"
         assertTrue(
             headerText.contains("Channel Analysis for graph ExampleX"),
             "Header should contain the visualization title with program name"
         );
-
+	}
+	@Test
+	void test_scheduleName() {
         // Scheduler name should match whatever Options is using
+		String headerText = createHeaderHelper().toString();
         String expectedSchedulerName = myOptions.getSchedulerName();
         assertTrue(
             headerText.contains("Scheduler Name: " + expectedSchedulerName),
             "Header should include the scheduler name from Options"
         );
-
+	}
+	@Test
+	void test_numFaults() {
         // numFaults line should reflect Options.getNumFaults()
+		String headerText = createHeaderHelper().toString();
         int expectedFaults = myOptions.getNumFaults();
         assertTrue(
             headerText.contains("numFaults: " + expectedFaults),
             "Header should include the numFaults from Options"
-        );;
+        );
 	}
 
 	@Test
@@ -181,6 +190,11 @@ class ChannelVisualizationTest {
 		
 	}
 
+	//Helper Methods
+	private Description createHeaderHelper() {
+		Description header = myChannelVisualization.createHeader();
+		return header;
+	}
 	
 	/*We dont need to do these. just our basic 5. We didn't need createFooter after all,
 	 * and the rest are functions from other classes or are just vague in general -Brandon 
