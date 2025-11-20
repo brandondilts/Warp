@@ -31,10 +31,16 @@ the "Test" folder.
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	Sequence Diagram
-		Now has been built and features a much more detailed program flow of ChannelVisualization,
-		better showing its interactions. Particularly the various calls made to it, 
-		where it is getting some of its parameters, where it sends its response, as 
-		well as illustrating the calls of our newly written methods.
+	
+		In general, the sequence diagram will represent the lifespan/instantiation time
+		of any object/class. It gives a visual representation of what is happening when
+		in this code.​​
+		
+		The Sequence diagram has been updated to better reflect what is happening in
+		executeVisualization, specifically toFile() and toDisplay. These parts of
+		createVisualization(warp, "..".CHANNEL) that are being invoked,
+		heavily interact with our new overloaded methods in channelVisualization, and
+		the sequence diagram reflects this.​
 	
 	ChannelVisualization Class Diagram 
 		Now Reflects added methods:
