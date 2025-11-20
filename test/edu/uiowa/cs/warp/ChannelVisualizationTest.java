@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 //Universal timeout for all tests (5 seconds)
 //REMEMBER TO CHANGE VALUE=BACK TO 5000, 
-@Timeout(value= 100000, unit = TimeUnit.MILLISECONDS)
+@Timeout(value= 5000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
 	Options myOptions;
@@ -61,7 +61,10 @@ class ChannelVisualizationTest {
 	
 //Actual tests
 
-	
+	/**
+	 * Verifies that {@link ChannelVisualization#displayVisualization()}
+     * returns a non-null {@link GuiWindow} and does not throw an exception. 
+	 */
 	@Test
 	void test1_displayVisualization() {
 		GuiWindow window = myChannelVisualization.displayVisualization();
@@ -70,6 +73,10 @@ class ChannelVisualizationTest {
         assertNotNull(window, "displayVisualization() should return a non-null GuiWindow");
 	}
 
+	/**
+	 * Verifies that {@link ChannelVisualization#createHeader()} does not
+     * return {@code null}.
+	 */
 	@Test
 	void test1_createHeader() {
 		//Description header = myChannelVisualization.createHeader();
@@ -77,6 +84,10 @@ class ChannelVisualizationTest {
     
 	}
 	
+	/**
+	 * Verifies that the header produced by {@link ChannelVisualization#createHeader()}
+     * contains the expected title line for the program {@code ExampleX}.
+	 */
 	@Test
 	void test_titleLine() {
         String headerText = createHeaderHelper().toString();
@@ -87,6 +98,10 @@ class ChannelVisualizationTest {
             "Header should contain the visualization title with program name"
         );
 	}
+	
+	/**
+	 * Verifies that the header includes the scheduler name from {@link Options}.
+	 */
 	@Test
 	void test_scheduleName() {
         // Scheduler name should match whatever Options is using
@@ -97,6 +112,10 @@ class ChannelVisualizationTest {
             "Header should include the scheduler name from Options"
         );
 	}
+	
+	/**
+	 * Verifies that the header includes the number of faults reported by {@link Options}.
+	 */
 	@Test
 	void test_numFaults() {
         // numFaults line should reflect Options.getNumFaults()
@@ -108,28 +127,51 @@ class ChannelVisualizationTest {
         );
 	}
 
+	/**
+	 * Verifies that the column header has length equal to the hyper period
+     * plus one (for the leading {@code "Channel/Time Slot"} column).
+	 */
 	@Test
 	void test1_createColumnHeader() {
-		String[] columnHeader = myChannelVisualization.createColumnHeader();
-
-        // Get hyperperiod from the real system so we don't hard-code any numbers
-        int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
-
+        // Get hyper period from the real system so we don't hard-code any numbers
+       
         // Length should be hyperPeriod + 1 (first col = label, rest = time slots)
-        assertEquals(hyperPeriod + 1, columnHeader.length,
+        assertEquals(hyperPeriodHelper() + 1, columnHeaderHelper().length,
             "Column header length should be hyperPeriod + 1");
-
+	}
+	
+	/**
+	 * Verifies that the first column header label is {@code "Channel/Time Slot"}.
+	 */
+	@Test
+	void test_firstColumn() {
         // First column label
-        assertEquals("Channel/Time Slot", columnHeader[0],
+        assertEquals("Channel/Time Slot", columnHeaderHelper()[0],
             "First header should be 'Channel/Time Slot'");
-
+	}
+	
+	/**
+	 * Verifies that the remaining column headers are the time-slot indices:
+     * {@code "0"}, {@code "1"}, ..., {@code "hyperPeriod - 1"}.
+	 */
+	@Test
+	void test_allColumns() {
         // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
-        for (int i = 0; i < hyperPeriod; i++) {
-            assertEquals(String.valueOf(i), columnHeader[i + 1],
+        for (int i = 0; i < hyperPeriodHelper(); i++) {
+            assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
                 "Header at index " + (i + 1) + " should be time slot " + i);
-        };
+        }
 	}
 
+	/**
+	 * Verifies that {@link ChannelVisualization#createVisualizationData()}:
+     * <ul>
+     *   <li>Creates one row per channel.</li>
+     *   <li>Creates {@code hyperPeriod + 1} columns (first column is channel index).</li>
+     *   <li>Labels the first column with channel indices.</li>
+     *   <li>Initializes all time-slot cells to {@code "-"}.</li>
+     * </ul>
+	 */
 	@Test
 	void test1_createVisualizationData() {
 		String[][] data = myChannelVisualization.createVisualizationData();
@@ -163,6 +205,11 @@ class ChannelVisualizationTest {
 	
 	
 //Tests for createTitle
+	
+	/**
+	 * Verifies that {@link ChannelVisualization#createTitle()} uses the
+     * program name derived from {@code ExampleX.txt}.
+	 */
 	@Test
 	void test1_createTitle_basicFunctionalityWithExampleX() {
 		
@@ -173,6 +220,10 @@ class ChannelVisualizationTest {
 		
 	}
 	
+	/**
+	 * Verifies that {@link ChannelVisualization#createTitle()} uses the default
+     * program name when no input file is explicitly set in {@link Options}.
+	 */
 	@Test
 	void test2_createTitle_whenNoInputFileSet() {
 		
@@ -182,7 +233,7 @@ class ChannelVisualizationTest {
 		
 		String actualTitle= myChannelVisualization.createTitle();
 		
-		//Goddard's code is set to "Example.txt" by default in Options
+		//Original source code is set to "Example.txt" by default in Options
 		//" private static final String DEFAULT_INPUT_FILE = "Example.txt"; "
 		String expectedTitle= "Channel Analysis for graph Example\n";
 
@@ -191,11 +242,38 @@ class ChannelVisualizationTest {
 	}
 
 	//Helper Methods
+	/**
+	 * Helper that calls {@link ChannelVisualization#createHeader()}
+     * on the current {@link #myChannelVisualization} instance.
+     *
+     * @return the {@link Description} header created by {@link ChannelVisualization}
+	 */
 	private Description createHeaderHelper() {
 		Description header = myChannelVisualization.createHeader();
 		return header;
 	}
 	
+	/**
+	 * Helper that calls {@link ChannelVisualization#createColumnHeader()}
+     * on the current {@link #myChannelVisualization} instance.
+     *
+     * @return the array of column header labels for the visualization
+	 */
+	private String[] columnHeaderHelper() {
+		String[] columnHeader = myChannelVisualization.createColumnHeader();
+		return columnHeader;
+	}
+	
+	/**
+	 * Helper that returns the hyper period of the current WARP program.
+     * This is obtained from {@code myWarpSystem.getProgram().toWorkLoad().getHyperPeriod()}.
+     *
+     * @return the hyper period of the current program
+	 */
+	private int hyperPeriodHelper() {
+		int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
+		return hyperPeriod;
+	}
 	/*We dont need to do these. just our basic 5. We didn't need createFooter after all,
 	 * and the rest are functions from other classes or are just vague in general -Brandon 
 	 
