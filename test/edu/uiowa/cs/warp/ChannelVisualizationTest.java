@@ -74,6 +74,7 @@ class ChannelVisualizationTest {
 	void test1_createHeader() {
 		Description header = myChannelVisualization.createHeader();
         assertNotNull(header, "createHeader() should not return null");
+    
 
         String headerText = header.toString();
 
