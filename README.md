@@ -191,7 +191,7 @@ the "Test" folder.
 		Now has features a much more detailed program flow with ChannelVisualization,
 		better showing its interactions. Particularly the various calls made to it, 
 		where it is getting some of its parameters, where it sends its response, as 
-		well as illustrating the calls the our newly written methods
+		well as illustrating the calls the our newly written methods.
 	
 	ChannelVisualization Class Diagram 
 		Now Reflects added methods:
