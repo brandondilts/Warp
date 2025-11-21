@@ -76,7 +76,7 @@ the "Test" folder.
 # Below is the break down of work each partner did (Sprint2):
 
 	Brandon Dilts
-	- Updated the sequence diagram
+	- Updataed the sequence diagram
 	- Updated/double checked UML class diagrams are correct
 	- Updated source code of channelVisualization, to have what is required for Sprint2
 	- Gave Junit test the beforeEach setup/timer/basic framework.
