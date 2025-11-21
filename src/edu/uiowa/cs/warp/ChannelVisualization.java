@@ -77,7 +77,18 @@ public class ChannelVisualization extends Visualization {
     /**Add the title, schedular name, and numFaults. Might update numFaults so its if numFaults greater than 0 later.*/
     header.add(createTitle());
     header.add(String.format("Scheduler Name: %s\n", warpOptions.getSchedulerName()));
-    header.add(String.format("numFaults: %d\n", warpOptions.getNumFaults()));
+    
+    
+    if(warpOptions.getNumFaults()>0) {
+    	header.add(String.format("numFaults: %d\n", warpOptions.getNumFaults()));
+    }	else {
+    	//added stuff
+    	header.add(String.format("M: %s\n", String.valueOf(program.getMinPacketReceptionRate())));
+    	header.add(String.format("E2E: %s\n", String.valueOf(program.getE2E())));
+    	header.add(String.format("nChannels: %d\n", program.getNumChannels()));
+    	//end of added stuff
+    
+    }
     
     return header;
   }
