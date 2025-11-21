@@ -73,6 +73,15 @@ the "Test" folder.
 		- createVisualizationData()
 		- createTitle()
 
+# Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
+	Javadoc comments have been added the modified ChannelVisualization as well as the created JUnit 
+	ChannelVisualizationTest. New html files are of course created and found by the path above.
+	These JavaDoc comments make our code more,
+		- Readable
+		- Maintable
+		- Understable
+		- Cleaner
+
 # Below is the break down of work each partner did (Sprint2):
 
 	Brandon Dilts
