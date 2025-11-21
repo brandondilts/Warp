@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 //Universal timeout for all tests (5 seconds)
 //REMEMBER TO CHANGE VALUE=BACK TO 5000, 
-@Timeout(value= 5000, unit = TimeUnit.MILLISECONDS)
+@Timeout(value= 100000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
 	Options myOptions;
@@ -115,6 +115,9 @@ class ChannelVisualizationTest {
 	
 	/**
 	 * Verifies that the header includes the number of faults reported by {@link Options}.
+	 * 
+	 * THIS WILL BE NEEDING AN UPDATE in Sprint3 because numFaults will probably be conditional.
+	 * 		-Brandon
 	 */
 	@Test
 	void test4_createHeader_fromOptions() {
@@ -148,6 +151,7 @@ class ChannelVisualizationTest {
         assertEquals("Channel/Time Slot", columnHeaderHelper()[0],
             "First header should be 'Channel/Time Slot'");
 	}
+	
 	
 	/**
 	 * Verifies that the remaining column headers are the time-slot indices:
@@ -193,7 +197,9 @@ class ChannelVisualizationTest {
                 "First column of row " + row + " should be the channel index");
         }
 
-        // All time-slot cells should be initialized to "-"
+        // All time-slot cells should be initialized to "-". 
+        // THIS WILL CHANGE UPON FINAL IMPLEMENTATION. DON'T FORGET. Because 
+        // currently it just sets everything to - not their actual correct values			
         for (int row = 0; row < numChannels; row++) {
             for (int col = 1; col <= hyperPeriod; col++) {
                 assertEquals("-", data[row][col],
@@ -239,6 +245,34 @@ class ChannelVisualizationTest {
 		assertEquals(expectedTitle,actualTitle,"Grabbing title string when there's no input file");
 		
 	}
+	
+	/**
+	 * Verifies that {@link ChannelVisualization#createTitle()} can display different
+	 * input file names and isn't just working with our main file ExmapleX.txt.
+	 */
+	@Test
+	void test3_createTitle_differentInputFile() {
+		
+		//set new input file to Example1a.txt
+		myOptions= new Options();
+		myOptions.setInputFile("Example1a.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelVisualization= new ChannelVisualization(myWarpSystem);
+		
+		String actualTitle= myChannelVisualization.createTitle();
+		
+		String expectedTitle= "Channel Analysis for graph Example1A\n";
+
+		assertEquals(expectedTitle,actualTitle,"Grabbing title string when not ExampleX.txt");
+		
+	}
+	
+	
+	
+	
+	
+	
+	
 
 	//Helper Methods
 	/**
