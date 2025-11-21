@@ -62,7 +62,7 @@ the "Test" folder.
 		- Our current JUnits tests (ChannelVisualization)
 		- Our current Sprint3 plans, derived from the deliverables
 
-# Important Document: ChannelVisualization JUnit file (Test folder)
+# Important Document: ChannelVisualization JUnit file ("test" folder under cs2820-fall25)
 
 	Contains all tests currently written for the new methods of 
 	ChannelVisualization.
@@ -85,12 +85,13 @@ the "Test" folder.
 # Below is the break down of work each partner did (Sprint2):
 
 	Brandon Dilts
-	- Updataed the sequence diagram
-	- Updated/double checked UML class diagrams are correct
-	- Updated source code of channelVisualization, to have what is required for Sprint2
+	- Updated the sequence diagram
+	- Updated source code of channelVisualization, to have most of what is required for Sprint2
 	- Gave Junit test the beforeEach setup/timer/basic framework.
-	- Made test1&2 for createTitle()
-	
+	- Made test1/2/3 for createTitle(), channelVisualizationMaker helper function in test file, 
+		test4 for createColumnHeader, test3 for createHeader
+	- Updated UML class diagrams
+	- Added minor details on presentation
 	
 	Connor Pospisil
 	- Wrote the Readme
