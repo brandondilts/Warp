@@ -78,7 +78,7 @@ the "Test" folder.
 	ChannelVisualizationTest. New html files are of course created and found by the path above.
 	These JavaDoc comments make our code more,
 		- Readable
-		- Maintable
+		- Maintainable
 		- Understable
 		- Cleaner
 
