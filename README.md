@@ -53,9 +53,10 @@ the "Test" folder.
 # Important Document: Powerpoint (Design Folder)
 	
 	Simple overview powerpoint from Sprint1, now with the additions of Sprint2. It provides a overhead
-	documentation often more detailed compared to the higher level README. Goes over the major completed
-	sections of this assignment, and has explanations for each of what had been added or planned.
-	Right now it has slides on:
+	documentation often more detailed compared to the higher level README, goes over the major completed
+	sections of this assignment, and has explanations for both of what has been added or planned.
+	
+	A Sprint2 section has be added, and it now has slides covering:
 		- The New Methods (ChannelVisualization)
 		- Updates to the Sequence Diagram
 		- Updates to Class Diagrams
@@ -64,8 +65,9 @@ the "Test" folder.
 
 # Important Document: ChannelVisualization JUnit file (Test folder)
 
-	Contains all tests currently written for the new methods of 
-	ChannelVisualization.
+	Contains all tests currently written for the new methods of ChannelVisualization. The general purpose
+	is to certify the that our current implemetation of our methods in ChannelVisualization has no obvious
+	errors or flaws and correctly handles boundary condition as well as multiple different imputs. 
 	Has tests for:
 		- displayVisualization()
 		- createHeader()
@@ -76,7 +78,7 @@ the "Test" folder.
 # Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
 	Javadoc comments have been added the modified ChannelVisualization as well as the created JUnit 
 	ChannelVisualizationTest. New html files are of course created and found by the path above.
-	These JavaDoc comments make our code more,
+	These JavaDoc comments make our code more:
 		- Readable
 		- Maintainable
 		- Understable
@@ -124,5 +126,86 @@ Regression Testing – Brandon/Connor​
 
 Ensure Code Correctness and Following of All Requirements - Sean
 
+
+<br>
+
+
+# Sprint1-Nov 11: 
+
+# Readme's specific high-level overview
+Made high level plan to execute in future sprints. Made a UML sequence diagram showing 
+warp's process for 'ca' option. Also initialized UML class diagrams for ChannelAnalysis/Visualization. A
+powerpoint explaining what our general workflow (i.e. explaining how each public method and it's potential 
+public helpers will have at least one JUnit test to test functionality, java Doc will be utilized extensibly 
+describing inputs/outputs/general logic, etc).
+
+# Sprint1 Completion Status
+	
+	- Readme: Complete
+	
+	- UML Sequence Diagram: Complete
+	
+	- Documentation Powerpoint: Complete
+
+
+# Important Document: Sequence Diagram (Design Folder) 
+
+	In general, the sequence diagrams purpose will be to represent the lifespan/instantiation
+	time of any object/class. The content gives a visual representation of what is happening when
+	in this code, such as the calls and responses, documenting the complicated interactions of
+	various classes, interfaces, and so on. 
+	
+	Notes:
+	- Generally speaking, low interest/relevant attribute sets/gets are not detailed.​
+
+	- Also, ".getOptions()" calls are denoted only for the first few instances, then is forgone for
+	  every other to reduce clutter​
+
+
+
+# Important Document: Power Point (Design Folder)
+	Simple overview powerpoint, serving the purpose of a design/project plan document. It provides a overhead
+	documentation often more detailed compared to the higher level README, goes over the major completed
+	sections of this assignment, and has explanations for both of what has been added or planned. It will
+	be continuously added to as sprints progress. 
+	
+	Right now it has slides covering:
+		- Our current plans for the general task breakdown and assignment
+		- Project Timeline
+		- UML Sequence Diagram
+		- How documentation for the project will be done
+		- How testing for the project will be done
+		- Our current brainstormed methods to ChannelVisualization
+		- Other usful documents (UML Class Diagrams)
+	
+# Brainstormed Methods for CHannelVisualization
+	Below are all of the methods we currently believeChannelVisualization will
+	need in future implementation. These are largely inspired by the very similar
+	class ProgramVisualization.
+	
+	Methods:
+		- displayVisualization()
+		- createHeader()
+		- createFooter()
+		- createColumnHeader()
+		- createVizualizationData()
+		- createTitle()
+
+
+# Below is the break down of work each partner did (Sprint1) 
+
+	Brandon Dilts
+	- Created the Sequence Diagram 
+	- created uml diagrams for later sprints.
+
+	Connor Pospisil
+	- Documentation: Power point and Readme
+	- Created UML Class diagram (potential future use)
+	
+	Sean Mukunza 
+	- Documentation: Power point and Readme
+	
+	Dallas Jackson
+	- Documentation: Power point
 
 <br>
