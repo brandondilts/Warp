@@ -179,7 +179,7 @@ describing inputs/outputs/general logic, etc).
 		- Our current brainstormed methods to ChannelVisualization
 		- Other usful documents (UML Class Diagrams)
 	
-# Brainstormed Methods for CHannelVisualization
+# Brainstormed Methods for ChannelVisualization
 	Below are all of the methods we currently believeChannelVisualization will
 	need in future implementation. These are largely inspired by the very similar
 	class ProgramVisualization.
