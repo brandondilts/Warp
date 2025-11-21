@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 //Universal timeout for all tests (5 seconds)
 //REMEMBER TO CHANGE VALUE=BACK TO 5000, 
-@Timeout(value= 100000, unit = TimeUnit.MILLISECONDS)
+@Timeout(value= 5000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
 	Options myOptions;
@@ -59,6 +59,8 @@ class ChannelVisualizationTest {
 	}
 	
 	
+	
+	
 //Actual tests
 
 	/**
@@ -73,6 +75,8 @@ class ChannelVisualizationTest {
         assertNotNull(window, "displayVisualization() should return a non-null GuiWindow");
 	}
 
+	
+	
 	/**
 	 * Verifies that {@link ChannelVisualization#createHeader()} does not
      * return {@code null}.
@@ -100,10 +104,31 @@ class ChannelVisualizationTest {
 	}
 	
 	/**
+	 * Verifies that the header produced by {@link ChannelVisualization#createHeader()}
+     * contains the expected title line for the program {@code ExampleX}.
+	 */
+	@Test
+	void test3_createHeader_titleLineFromDifferentInputFile() {
+		
+		//Use helper to change input file. Reduces repitition.
+		myChannelVisualization= channelVisualizationMaker("StressTest.txt");
+		
+		//Create the header
+        String headerText = createHeaderHelper().toString();
+
+        // Title line should include program name "Example"
+        assertTrue(
+            headerText.contains("Channel Analysis for graph StressTest"),
+            "Header should contain the visualization title with program name"
+        );
+	}
+	
+	
+	/**
 	 * Verifies that the header includes the scheduler name from {@link Options}.
 	 */
 	@Test
-	void test3_createHeader_scheduleNameFromOptions() {
+	void test4_createHeader_scheduleNameFromOptions() {
         // Scheduler name should match whatever Options is using
 		String headerText = createHeaderHelper().toString();
         String expectedSchedulerName = myOptions.getSchedulerName();
@@ -113,14 +138,16 @@ class ChannelVisualizationTest {
         );
 	}
 	
+	
 	/**
 	 * Verifies that the header includes the number of faults reported by {@link Options}.
 	 * 
 	 * THIS WILL BE NEEDING AN UPDATE in Sprint3 because numFaults will probably be conditional.
+	 * And will need an addition when numFaults is >0 and =0.
 	 * 		-Brandon
 	 */
 	@Test
-	void test4_createHeader_fromOptions() {
+	void test5_createHeader_fromOptions() {
         // numFaults line should reflect Options.getNumFaults()
 		String headerText = createHeaderHelper().toString();
         int expectedFaults = myOptions.getNumFaults();
@@ -130,6 +157,10 @@ class ChannelVisualizationTest {
         );
 	}
 
+	
+	
+	
+	
 	/**
 	 * Verifies that the column header has length equal to the hyper period
      * plus one (for the leading {@code "Channel/Time Slot"} column).
@@ -165,7 +196,27 @@ class ChannelVisualizationTest {
                 "Header at index " + (i + 1) + " should be time slot " + i);
         }
 	}
+	
+	/**
+	 * This is the same as the previous test, checking if there is the correct column
+	 * headers but with a different input. Showing it works with another input file other than 
+	 * 
+	 */
+	@Test
+	void test4_createColumnHeader_checkingLastPreviousTestWithNewInput() {
+		//Set new Channel Visualization with StressTest4.txt instead of ExampleX.txt
+		myChannelVisualization= channelVisualizationMaker("StressTest4.txt");
+		
+        // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
+        for (int i = 0; i < hyperPeriodHelper(); i++) {
+            assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
+                "Header at index " + (i + 1) + " should be time slot " + i);
+        }
+	}
 
+	
+	
+	
 	/**
 	 * Verifies that {@link ChannelVisualization#createVisualizationData()}:
      * <ul>
@@ -207,6 +258,8 @@ class ChannelVisualizationTest {
             }
         }
 	}
+	
+	
 	
 	
 //Tests for createTitle
@@ -253,11 +306,8 @@ class ChannelVisualizationTest {
 	@Test
 	void test3_createTitle_differentInputFile() {
 		
-		//set new input file to Example1a.txt
-		myOptions= new Options();
-		myOptions.setInputFile("Example1a.txt");
-		myWarpSystem=new WarpSystem(myOptions);
-		myChannelVisualization= new ChannelVisualization(myWarpSystem);
+		//set new input file to Example1a.txt using helper method
+		myChannelVisualization= channelVisualizationMaker("Example1a.txt");
 		
 		String actualTitle= myChannelVisualization.createTitle();
 		
@@ -306,6 +356,22 @@ class ChannelVisualizationTest {
 	private int hyperPeriodHelper() {
 		int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
 		return hyperPeriod;
+	}
+	
+	/**Helper method to reduce repitition for setting new input files, for when we 
+	 * want to test to make sure each method works on different inputs. 
+	 * 
+	 * @param input, input file you want for the system
+	 * @return myChannelVisualization, new channelVis but has the new input 
+	 */
+	private ChannelVisualization channelVisualizationMaker(String input) {
+		//set new input file 
+		myOptions= new Options();
+		myOptions.setInputFile(input);
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelVisualization= new ChannelVisualization(myWarpSystem);
+		
+		return myChannelVisualization;
 	}
 	
 
