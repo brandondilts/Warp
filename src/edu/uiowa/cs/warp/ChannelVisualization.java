@@ -13,16 +13,24 @@ package edu.uiowa.cs.warp;
  */
 public class ChannelVisualization extends Visualization {
 
-  private static final String SOURCE_SUFFIX = ".ch";//need java doc
-  private static final String OBJECT_NAME = "Channel Analysis";//need java doc
-  private WarpInterface warp;//need java doc
-  private ChannelAnalysis ca;//need javadoc
+	/**Gets added to warpSystem when visualization constructor is called.*/
+  private static final String SOURCE_SUFFIX = ".ch";
+  /**This was added before we started and I dont think it's used. Just keeping for now. */
+  private static final String OBJECT_NAME = "Channel Analysis";
+  /**WarpInterface implements main functionality of warp.*/
+  private WarpInterface warp;
+  /**Table that will be referenced from ChannelAnalysis to fill channelVisualization data later. */
+  private ChannelAnalysis ca;
 
   
   
-  //added
-  private Options warpOptions;//need java doc
-  private Program program;//need java doc
+  //Added the following below
+  
+  /**Just initilizing because it saves some extra notation and makes it a bit easier to read */
+  private Options warpOptions;
+  /**Also initilizing this even though we can get it and options from Warp, but this reduces clutter*/
+  private Program program;
+  
   
   /**Constructor for channelVisualization
    * 
@@ -63,8 +71,10 @@ public class ChannelVisualization extends Visualization {
    */
   @Override
   public Description createHeader() {
+	/**Make the String array that will hold this info at the top of the file */  
     Description header = new Description();
-
+    
+    /**Add the title, schedular name, and numFaults. Might update numFaults so its if numFaults greater than 0 later.*/
     header.add(createTitle());
     header.add(String.format("Scheduler Name: %s\n", warpOptions.getSchedulerName()));
     header.add(String.format("numFaults: %d\n", warpOptions.getNumFaults()));
@@ -85,16 +95,23 @@ public class ChannelVisualization extends Visualization {
    */
   @Override
   public String[] createColumnHeader() {
-    //var orderedNodes = program.toWorkLoad().getNodeNamesOrderedAlphabetically();
+	  
+	/**Grab the amount of timeslots necessary and create a single row. */
 	int timeslots = program.toWorkLoad().getHyperPeriod();
     String[] columnNames = new String[timeslots + 1];
-    columnNames[0] = "Channel/Time Slot"; // add the Time Slot column header first
-    /* loop through the node names, adding each to the header */
+    
+    /**Make (0,0) entry equal to the string below to show what each column/row represent */
+    columnNames[0] = "Channel/Time Slot"; 
+    
+    /**Loop through initilized row, adding each respective timeslot to each column, which is just the numbers up to 
+     * the hyperperiod but in string format. 
+     */
     for (int i = 0; i < timeslots; i++) {
       columnNames[i + 1] = String.valueOf(i);
     }
     return columnNames;
   }
+  
 
   /**
    * This method createVisualizationData will actually fill the table that is displayed and saved. It will eventually
@@ -106,11 +123,13 @@ public class ChannelVisualization extends Visualization {
   @Override
   public String[][] createVisualizationData() {
     if (visualizationData == null) {
-      //int numRows = program.getSchedule().getNumRows();
+    	
+      /**Get the number of channels and timeslots necessary, and make a String table equal to these */
       int numRows = warp.getNumChannels();
       int numColumns = program.toWorkLoad().getHyperPeriod();
       visualizationData = new String[numRows][numColumns + 1];
 
+      /**Iterate through every entry and set them equal to correct entry from Channel Analysis table */
       for (int row = 0; row < numRows; row++) {
         visualizationData[row][0] = String.format("%s", row);
         for (int column = 0; column < numColumns; column++) {
