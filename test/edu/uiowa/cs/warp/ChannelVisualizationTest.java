@@ -274,8 +274,22 @@ class ChannelVisualizationTest {
                 "First column of row " + row + " should be the channel index");
         }
 
-        // All time-slot cells should be initialized to channel analysis table. 
-        //Plan on implementing this just proving to be a bit confusing.
+        /** THIS PART MIGHT CHANGE. Currently, we want it to go through and compare a single row
+        to make sure it has the correct cells/entries copied over from channel analysis table.
+        So for each table entry from get channel analysis in its first row of entries, check the
+        corresponding entry in channelVisualizationData. This shouldn't have to change but I'm not
+        confident.
+        */
+        
+        ProgramSchedule analysisTable= myWarpSystem.getChannelAnalysis().getChannelAnalysisTable();
+        int columnNum=analysisTable.getNumColumns();
+        
+        for (int column=1; column<columnNum;column++) {
+        	String analysisCell=analysisTable.get(1, column);
+        	String visualizationCell=data[1][column+1];
+        	assertEquals(analysisCell, visualizationCell, "Each cell/entry of the first row should be"
+        																		+ " same as Channel Analyis");
+        }
         
         /*
         for (int row = 0; row < numChannels; row++) {
