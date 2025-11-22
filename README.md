@@ -91,7 +91,7 @@ the "Test" folder.
 	- Updated source code of channelVisualization, to have most of what is required for Sprint2
 	- Gave Junit test the beforeEach setup/timer/basic framework.
 	- Made test1/2/3 for createTitle(), channelVisualizationMaker helper function in test file, 
-		test4 for createColumnHeader, test3 for createHeader
+		test4 for createColumnHeader, test3/4/5 for createHeader, and fixed last part of test1 createVisualizationData()
 	- Updated UML class diagrams
 	- Added minor details on presentation
 	

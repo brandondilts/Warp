@@ -144,7 +144,7 @@ public class ChannelVisualization extends Visualization {
       int numColumns = program.toWorkLoad().getHyperPeriod();
       visualizationData = new String[numRows][numColumns + 1];
 
-      //Add to look at channel Analysis table later
+      /**Add to look at channel Analysis table later*/
       ProgramSchedule analysisTable=ca.getChannelAnalysisTable();
       
       /**Iterate through every entry and set them equal to correct entry from Channel Analysis table */
@@ -152,18 +152,21 @@ public class ChannelVisualization extends Visualization {
         visualizationData[row][0] = String.format("%s", row);
         for (int column = 0; column < numColumns; column++) {
         	
-        	//This is the default entry, so if there isn't anything to copy forward from
-        	//Channel Analysis, it will be left as '-'
+        	/**This is the default entry, so if there isn't anything to copy forward from
+        	*Channel Analysis, it will be left as '-'
+        	*/
         	String entryValue= "-";
         	
-        	//Basically says only change the value of the entry if there is something to take
-        	//And compares the sizes because it needs to work with Sprint3 not implementing yet.
+        	/**Basically says only change the value of the entry if there is something to take
+        	*and compares the sizes because it needs to work with Sprint3 not implementing yet.
+        	*/
+        	
         	if ((analysisTable != null) && (row< analysisTable.getNumRows()) && (column<analysisTable.getNumColumns())) {
         		
-        		//If there's an entry to copy, bring it over
+        		/**If there's an entry to copy, bring it over*/
         		String channelAnalysisEntry=analysisTable.get(row, column);
         		
-        		//See if its null and if not, then override entryValue replacing "-"
+        		/**See if its null and if not, then override entryValue replacing "-"*/
         		if (channelAnalysisEntry != null) {
         			entryValue=channelAnalysisEntry;
         		}
