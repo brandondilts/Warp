@@ -111,7 +111,11 @@ public class ChannelVisualization extends Visualization {
   public String[] createColumnHeader() {
 	  
 	/**Grab the amount of timeslots necessary and create a single row. */
-	int timeslots = program.toWorkLoad().getHyperPeriod();
+	  
+	//int timeslots = program.toWorkLoad().getHyperPeriod();
+	int timeslots =program.getSchedule().getNumRows();
+	
+	
     String[] columnNames = new String[timeslots + 1];
     
     /**Make (0,0) entry equal to the string below to show what each column/row represent */
@@ -141,7 +145,13 @@ public class ChannelVisualization extends Visualization {
     	
       /**Get the number of channels and timeslots necessary, and make a String table equal to these */
       int numRows = warp.getNumChannels();
-      int numColumns = program.toWorkLoad().getHyperPeriod();
+      
+      
+      //int numColumns = program.toWorkLoad().getHyperPeriod();
+      int numColumns =program.getSchedule().getNumRows();
+      
+      
+      
       visualizationData = new String[numRows][numColumns + 1];
 
       /**Add to look at channel Analysis table later*/

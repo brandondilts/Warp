@@ -1,3 +1,9 @@
+# Sprint3-Dec 12
+I changed number of coulmns from hyper period to program.getSchedule().getNumRows(). So the tests
+in visualization that utilize hyerperiod will have to change to address this.-Brandon
+
+
+
 
 # Sprint2-Nov 21
 # Readme High Level Overview 
