@@ -119,7 +119,7 @@ public class ChannelVisualization extends Visualization {
 	 *will be leniant.
 	 */
 	  
-	//int timeslots = program.toWorkLoad().getHyperPeriod();
+	
 	int timeslots =program.getSchedule().getNumRows();
 	
 	
@@ -154,7 +154,7 @@ public class ChannelVisualization extends Visualization {
       int numRows = warp.getNumChannels();
       
       
-      //int numColumns = program.toWorkLoad().getHyperPeriod();
+      
       /**This was updated to be total rows from program schedule not hyperperiod. This was incorrect before */
       int numColumns =program.getSchedule().getNumRows();
       
