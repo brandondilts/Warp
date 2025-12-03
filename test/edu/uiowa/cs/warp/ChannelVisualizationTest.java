@@ -277,12 +277,11 @@ class ChannelVisualizationTest {
                 "First column of row " + row + " should be the channel index");
         }
 
-        /** THIS PART MIGHT CHANGE. Currently, we want it to go through and compare a single row
-        to make sure it has the correct cells/entries copied over from channel analysis table.
-        So for each table entry from get channel analysis in its first row of entries, check the
-        corresponding entry in channelVisualizationData. This shouldn't have to change but I'm not
-        confident.
-        */
+        /** Want it to go through and compare a single row to make sure it has the correct cells/entries 
+         * copied over from channel analysis table in the correct place, not so much what those values are.
+         * So for each table entry from get channel analysis in its first row of entries, check the
+         * corresponding entry in channelVisualizationData.
+         */
         
         ProgramSchedule analysisTable= myWarpSystem.getChannelAnalysis().getChannelAnalysisTable();
         int columnNum=analysisTable.getNumColumns();

@@ -112,14 +112,13 @@ public class ChannelVisualization extends Visualization {
 	  
 	/**Grab the amount of timeslots necessary and create a single row. 
 	 * 
-	 *This was previously made with hyperPeriod because was under the impression that the timeslots needed was the same 
+	 *This was previously made with hyperPeriod because I was under the impression that the timeslots needed was the same 
 	 *as the hyperperiod but when doing this, it losses a few slots. Now it's directly based on the program schedules rows. 
 	 *Our test file will reflect this change. This was an error in design, but was still originally planned to not be changed
 	 *to keep open closed principle in mind, but must be changed to be more accurate so we hope the open closed principle grading 
 	 *will be leniant.
 	 */
 	  
-	
 	int timeslots =program.getSchedule().getNumRows();
 	
 	

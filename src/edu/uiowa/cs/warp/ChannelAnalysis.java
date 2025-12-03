@@ -25,9 +25,9 @@ public class ChannelAnalysis {
    */
   private ProgramSchedule programTable;
   /**
-   * Determines if a conflict exists
+   * Determines if a conflict exists. Also made public for testing conflictExists getter.
    */
-  private Boolean conflictExists;
+  public Boolean conflictExists;
 
   
   //added stuff Sprint3
@@ -54,7 +54,8 @@ public class ChannelAnalysis {
   
   /**This method is what creates the table that has all the actual channel analysis done. Iterates through
    * warp's program schedule and creates the table that will be shown in channel visualization, (minus the row+column
-   * denoting what they stand for which is channel/timeslot in this case respectively).
+   * denoting what they stand for which is channel/timeslot in this case respectively). Should be private but is public for 
+   * sake of testing.
    * 
    * @param programTable, this is warp's base program schedule used to mkae the finalTable
    * @return finalTable, ProgramSchedule that has the data that will be utilzied in the main chunk of ChannekVisualization's
@@ -157,7 +158,7 @@ public class ChannelAnalysis {
   
   
   /**
-   * Checks to see if there is a channel conflict
+   * Checks to see if there is a channel conflict.
    * 
    * @return true if there is a conflict, false if there isn't
    */
@@ -166,7 +167,7 @@ public class ChannelAnalysis {
   }
   
   /**
-   * Schedule of WARP program
+   * Schedule of WARP program.
    * 
    * @return finalTable, a ProgramSchedule that contains our ChannelAnalysis entries.
    */
