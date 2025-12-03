@@ -1,7 +1,87 @@
 # Sprint3-Dec 12
+# Readme High Level Overview 
 I changed number of coulmns from hyper period to program.getSchedule().getNumRows(). So the tests
 in visualization that utilize hyerperiod will have to change to address this.-Brandon
 
+# Sprint3 Completion Status  
+	
+	- Correct Sprint2 code: Complete
+	
+	- channelAnalysis code: Complete
+	
+	- UML Sequnce and Class Diagram Updates:
+	
+	- Javadoc comments (ChannelAnalysis): 
+	
+	- Javadoc comments (ChannelAnalysis Tests): 
+	
+	- JUnit tests (ChannelAnalysis): 
+	
+	- Readme:
+	
+	- Documentation Powerpoint: 
+
+# Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
+	
+	- Sequence Diagram
+	
+		In general, the sequence diagram will represent the lifespan/instantiation time
+		of any object/class. It gives a visual representation of what is happening when
+		in this code.​​
+		
+		(ADD THE SPRINT3 ADDITIONS HERE)​
+	
+	- ChannelAnalysis Class Diagram 
+		Now Reflects added methods:
+		 
+
+# Important Document: Powerpoint (Design Folder)
+	
+	Simple overview powerpoint originating from Sprint1, now with the additions of Sprint2 and Sprint3. It provides a overhead
+	documentation often more detailed compared to the higher level README, goes over the major completed
+	sections of this assignment, and has explanations for both of what has been added or planned.
+	
+	A Sprint3 section has be added, and it now has slides covering:
+		- Updates from what Sprint2 had
+		- The New Methods (ChannelAnalysis)
+		- Updates to the Sequence Diagram
+		- Updates to Class Diagrams
+		- Our current JUnits tests (ChannelAnalysis)
+
+
+# Important Document: ChannelAnalysis JUnit file ("test" folder under cs2820-fall25)
+
+	Contains all tests currently written for the new methods of ChannelAnalysis. The general purpose
+	is to certify the that our current implemetation of our methods in ChannelAnalysis has no obvious
+	errors or flaws and correctly handles boundary condition as well as multiple different imputs. 
+	Has tests for:
+
+
+# Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
+	Javadoc comments have been added to the modified ChannelAnalysis as well as the created JUnit 
+	ChannelAnalysisTest. New html files are of course created and found by the path above.
+	These JavaDoc comments make our code more:
+		- Readable
+		- Maintainable
+		- Understable
+		- Cleaner
+
+# Below is the break down of work each partner did (Sprint2):
+
+	Brandon Dilts
+	-
+	
+	Connor Pospisil
+	- Wrote the Readme
+
+	
+	Sean Mukunza 
+	-
+
+	Dallas Jackson
+	- 
+
+<br>
 
 
 
