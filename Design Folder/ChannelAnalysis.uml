@@ -4,7 +4,7 @@
     <eAnnotations xmi:id="_EsZmULzaEfC9ddHFmiJaJw" source="http://ns.yatta.de/umllab">
       <contents xmi:type="ecore:EAnnotation" xmi:id="_EsZmUbzaEfC9ddHFmiJaJw" source="codegen">
         <details xmi:id="_EsZmUrzaEfC9ddHFmiJaJw" key="codegenDirectory" value="/cs2820-fall25/src"/>
-        <details xmi:id="_EzOAALzaEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;3871691049/1;"/>
+        <details xmi:id="_EzOAALzaEfC9ddHFmiJaJw" key="AssociatedSourceCode" value="/cs2820-fall25/src/edu/uiowa/cs/warp/ChannelAnalysis.java;3437217819/1;"/>
       </contents>
     </eAnnotations>
     <elementImport xmi:id="_EyfnQLzaEfC9ddHFmiJaJw">
@@ -38,8 +38,11 @@
       <packagedElement xmi:type="uml:Package" xmi:id="_EyauwbzaEfC9ddHFmiJaJw" name="uiowa">
         <packagedElement xmi:type="uml:Package" xmi:id="_EyauwrzaEfC9ddHFmiJaJw" name="cs">
           <packagedElement xmi:type="uml:Package" xmi:id="_Eycj8LzaEfC9ddHFmiJaJw" name="warp">
+            <packagedElement xmi:type="uml:Package" xmi:id="_6-W08s-3EfC9ddHFmiJaJw" name="WarpDSL">
+              <packagedElement xmi:type="uml:Class" xmi:id="_6-btcc-3EfC9ddHFmiJaJw" name="InstructionParameters"/>
+            </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_EyeZILzaEfC9ddHFmiJaJw" name="ChannelAnalysis">
-              <ownedComment xmi:id="_Eyr0h7zaEfC9ddHFmiJaJw">
+              <ownedComment xmi:id="_9wPzUM_vEfC9ddHFmiJaJw">
                 <body>Performs a channel analysis of the WARP program.&#xD;
 &lt;p>&#xD;
 &#xD;
@@ -56,17 +59,26 @@ shows the nodes and flows using each channel in each time slot.&#xD;
               <ownedAttribute xmi:id="_EyrNcrzaEfC9ddHFmiJaJw" name="conflictExists" visibility="private">
                 <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
               </ownedAttribute>
+              <ownedAttribute xmi:id="_E2veEM-yEfC9ddHFmiJaJw" name="finalTable" visibility="private" type="_EyoxMLzaEfC9ddHFmiJaJw" association="_E2wFJM-yEfC9ddHFmiJaJw"/>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0gLzaEfC9ddHFmiJaJw" name="ChannelAnalysis" specification="_EypYQ7zaEfC9ddHFmiJaJw">
                 <ownedParameter xmi:id="_Eyr0gbzaEfC9ddHFmiJaJw" name="warp" type="_EypYQbzaEfC9ddHFmiJaJw"/>
-                <ownedParameter xmi:id="_Eyr0grzaEfC9ddHFmiJaJw" type="_EyeZILzaEfC9ddHFmiJaJw" direction="return"/>
+                <ownedParameter xmi:id="_Eyr0grzaEfC9ddHFmiJaJw" type="_EyeZILzaEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
                 <language>java</language>
                 <body>this.program = warp.getProgram();&#xD;
  this.programTable = program.getSchedule();&#xD;
  conflictExists = false;&#xD;
+ &#xD;
+ &#xD;
+ //added stuff Sprint3&#xD;
+ finalTable= buildChannelAnalysisTable(programTable);&#xD;
+ &#xD;
   </body>
               </ownedBehavior>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0g7zaEfC9ddHFmiJaJw" name="isChannelConflict" specification="_Eyg1YLzaEfC9ddHFmiJaJw">
                 <ownedParameter xmi:id="_Eyr0hLzaEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
                   <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
                 </ownedParameter>
                 <language>java</language>
@@ -74,15 +86,109 @@ shows the nodes and flows using each channel in each time slot.&#xD;
   </body>
               </ownedBehavior>
               <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_Eyr0hbzaEfC9ddHFmiJaJw" name="getChannelAnalysisTable" specification="_EyhccbzaEfC9ddHFmiJaJw">
-                <ownedParameter xmi:id="_Eyr0hrzaEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return"/>
+                <ownedParameter xmi:id="_Eyr0hrzaEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
                 <language>java</language>
                 <body>// TODO implement this operation&#xD;
      //throw new UnsupportedOperationException(&quot;not implemented&quot;);&#xD;
-	  return programTable;&#xD;
+	  &#xD;
+	  //return programTable;&#xD;
+	  return finalTable;&#xD;
+	  &#xD;
+  </body>
+              </ownedBehavior>
+              <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_E2veEs-yEfC9ddHFmiJaJw" name="buildChannelAnalysisTable" specification="_E2uP8M-yEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_E2veE8-yEfC9ddHFmiJaJw" name="programTable" type="_EyoxMLzaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_E2veFM-yEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return">
+                  <name xsi:nil="true"/>
+                </ownedParameter>
+                <language>java</language>
+                <body>//grab timeslots which is rows for programTable&#xD;
+	  int numTimeSlots = programTable.getNumRows();  &#xD;
+	  //get num of channels&#xD;
+	  int numChannels  = program.getNumChannels();   &#xD;
+&#xD;
+	  //=get nodes/columns for programTable, which is 3 i.e. [A,B,C]&#xD;
+	  int numNodes=programTable.getNumColumns();&#xD;
+	  &#xD;
+	  //create the new object that will be copied to visualization&#xD;
+	  ProgramSchedule finalTable= new ProgramSchedule(numChannels,numTimeSlots);&#xD;
+	  &#xD;
+	  &#xD;
+	  //Make dsl to parse strings&#xD;
+	  WarpDSL dsl =new WarpDSL();&#xD;
+	  &#xD;
+	  for (int row=0;row &lt; numTimeSlots;row++) {&#xD;
+		  for (int column=0;column&lt;numNodes;column++) {&#xD;
+			  String cell = programTable.get(row, column);&#xD;
+			  &#xD;
+			  ArrayList&lt;InstructionParameters> instructionParameters = dsl.getInstructionParameters(cell);&#xD;
+			  &#xD;
+			  for (InstructionParameters parameter : instructionParameters) {&#xD;
+				  &#xD;
+				  String name=parameter.getName();&#xD;
+				  String src=parameter.getSrc();&#xD;
+				  String snk=parameter.getSnk();&#xD;
+				  String coordinator=parameter.getCoordinator();&#xD;
+				  //channel is one less than it should be, need to figure why this thing aint workin&#xD;
+				  String channel=parameter.getChannel();&#xD;
+				  String flow=parameter.getFlow();&#xD;
+				  String listener =parameter.getListener();&#xD;
+				  &#xD;
+				  &#xD;
+				  &#xD;
+				  if ((&quot;pull&quot;.equals(name)) || (&quot;push&quot;.equals(name))) {&#xD;
+					  String starterAnalysisCell= String.format(&quot;[%s]::%s:(%s:%s)&quot;, coordinator, flow, src, snk);&#xD;
+					  &#xD;
+					  //if finalTable entry is null, then put in instruction,&#xD;
+					  if (finalTable.get(Integer.valueOf(channel), row) ==null) {&#xD;
+						  &#xD;
+						  finalTable.set(Integer.valueOf(channel), row, starterAnalysisCell);&#xD;
+						  &#xD;
+						  &#xD;
+						//if theres something, there, then we need to append it&#xD;
+					  } else {&#xD;
+						  //grab whats there already&#xD;
+						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);&#xD;
+						  //make the next part&#xD;
+						  String appendedPart= String.format(&quot;%s:(%s:%s)&quot;, flow, src, snk);&#xD;
+						  &#xD;
+						  //add them together then set the table entry &#xD;
+						  String cellPostAppend=firstPartOfCell +&quot;, &quot; +appendedPart;&#xD;
+						  &#xD;
+						  finalTable.set(Integer.valueOf(channel), row, cellPostAppend);&#xD;
+						  &#xD;
+						  //set conflicts to true&#xD;
+						  conflictExists = true;&#xD;
+					  }&#xD;
+					  &#xD;
+					  &#xD;
+					  &#xD;
+				  } else {&#xD;
+					  continue;&#xD;
+				  }&#xD;
+				  //String starterAnalysisCell= String.format(&quot;[%s]::%s:(%s:%s)&quot;, coordinator, flow, src, snk);&#xD;
+				  &#xD;
+				  &#xD;
+				  &#xD;
+				  &#xD;
+			  }&#xD;
+			  &#xD;
+			  &#xD;
+	&#xD;
+&#xD;
+		  }&#xD;
+		  &#xD;
+	  }&#xD;
+	  &#xD;
+	  &#xD;
+	  &#xD;
+	  return finalTable;&#xD;
   </body>
               </ownedBehavior>
               <ownedOperation xmi:id="_Eyg1YLzaEfC9ddHFmiJaJw" name="isChannelConflict" method="_Eyr0g7zaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_EysbkbzaEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_9wPzUs_vEfC9ddHFmiJaJw">
                   <body>Checks to see if there is a channel conflict&#xD;
    * &#xD;
    * @return true if there is a conflict, false if there isn't</body>
@@ -92,7 +198,7 @@ shows the nodes and flows using each channel in each time slot.&#xD;
                 </ownedParameter>
               </ownedOperation>
               <ownedOperation xmi:id="_EyhccbzaEfC9ddHFmiJaJw" name="getChannelAnalysisTable" method="_Eyr0hbzaEfC9ddHFmiJaJw">
-                <ownedComment xmi:id="_EysbkrzaEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_9wPzU8_vEfC9ddHFmiJaJw">
                   <body>Schedule of WARP program</body>
                 </ownedComment>
                 <ownedParameter xmi:id="_Eyp_VLzaEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return"/>
@@ -101,13 +207,17 @@ shows the nodes and flows using each channel in each time slot.&#xD;
                 <eAnnotations xmi:id="_Eyp_UbzaEfC9ddHFmiJaJw" source="http://www.eclipse.org/uml2/2.0.0/UML">
                   <details xmi:id="_Eyp_UrzaEfC9ddHFmiJaJw" key="create"/>
                 </eAnnotations>
-                <ownedComment xmi:id="_EysbkLzaEfC9ddHFmiJaJw">
+                <ownedComment xmi:id="_9wPzUc_vEfC9ddHFmiJaJw">
                   <body>Allows for a Channel analysis of the WARP program&#xD;
    * &#xD;
    * @param warp The WARP program</body>
                 </ownedComment>
                 <ownedParameter xmi:id="_Eyp_ULzaEfC9ddHFmiJaJw" name="warp" type="_EypYQbzaEfC9ddHFmiJaJw"/>
                 <ownedParameter xmi:id="_Eyp_U7zaEfC9ddHFmiJaJw" type="_EyeZILzaEfC9ddHFmiJaJw" direction="return"/>
+              </ownedOperation>
+              <ownedOperation xmi:id="_E2uP8M-yEfC9ddHFmiJaJw" name="buildChannelAnalysisTable" method="_E2veEs-yEfC9ddHFmiJaJw">
+                <ownedParameter xmi:id="_E2uP8c-yEfC9ddHFmiJaJw" name="programTable" type="_EyoxMLzaEfC9ddHFmiJaJw"/>
+                <ownedParameter xmi:id="_E2uP8s-yEfC9ddHFmiJaJw" type="_EyoxMLzaEfC9ddHFmiJaJw" direction="return"/>
               </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_EyoKILzaEfC9ddHFmiJaJw" name="Program"/>
@@ -119,8 +229,16 @@ shows the nodes and flows using each channel in each time slot.&#xD;
             <packagedElement xmi:type="uml:Association" xmi:id="_EytpsbzaEfC9ddHFmiJaJw" name="" memberEnd="_EytpsrzaEfC9ddHFmiJaJw _EyrNcLzaEfC9ddHFmiJaJw">
               <ownedEnd xmi:id="_EytpsrzaEfC9ddHFmiJaJw" name="" type="_EyeZILzaEfC9ddHFmiJaJw" association="_EytpsbzaEfC9ddHFmiJaJw"/>
             </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_E2wFJM-yEfC9ddHFmiJaJw" name="" memberEnd="_E2wFJc-yEfC9ddHFmiJaJw _E2veEM-yEfC9ddHFmiJaJw">
+              <ownedEnd xmi:id="_E2wFJc-yEfC9ddHFmiJaJw" name="" type="_EyeZILzaEfC9ddHFmiJaJw" association="_E2wFJM-yEfC9ddHFmiJaJw"/>
+            </packagedElement>
           </packagedElement>
         </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_6-W08M-3EfC9ddHFmiJaJw" name="java">
+      <packagedElement xmi:type="uml:Package" xmi:id="_6-W08c-3EfC9ddHFmiJaJw" name="util">
+        <packagedElement xmi:type="uml:Class" xmi:id="_6-bGYM-3EfC9ddHFmiJaJw" name="ArrayList"/>
       </packagedElement>
     </packagedElement>
     <profileApplication xmi:id="_Esa0cLzaEfC9ddHFmiJaJw">
@@ -141,4 +259,8 @@ shows the nodes and flows using each channel in each time slot.&#xD;
   <UMLLabProfile:LegacyStyledElement xmi:id="_EyrNc7zaEfC9ddHFmiJaJw" base_Element="_EyrNcrzaEfC9ddHFmiJaJw"/>
   <UMLLabProfile:Reference xmi:id="_EytpsLzaEfC9ddHFmiJaJw" base_Element="_EytCoLzaEfC9ddHFmiJaJw"/>
   <UMLLabProfile:Reference xmi:id="_Eytps7zaEfC9ddHFmiJaJw" base_Element="_EytpsbzaEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:LegacyStyledElement xmi:id="_E2veEc-yEfC9ddHFmiJaJw" base_Element="_E2veEM-yEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_E2wFJs-yEfC9ddHFmiJaJw" base_Element="_E2wFJM-yEfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_6-btcM-3EfC9ddHFmiJaJw" base_Element="_6-bGYM-3EfC9ddHFmiJaJw"/>
+  <UMLLabProfile:Reference xmi:id="_6-btcs-3EfC9ddHFmiJaJw" base_Element="_6-btcc-3EfC9ddHFmiJaJw"/>
 </xmi:XMI>
