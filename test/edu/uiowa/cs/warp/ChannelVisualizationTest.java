@@ -192,11 +192,11 @@ class ChannelVisualizationTest {
      * plus one (for the leading {@code "Channel/Time Slot"} column).
 	 */
 	@Test
-	void test1_createColumnHeader_lengthHyperPeriodPlusOne() {
+	void test1_createColumnHeader_lengthTimeSlotsPlusOne() {
         // Get hyper period from the real system so we don't hard-code any numbers
-        // Length should be hyperPeriod + 1 (first col = label, rest = time slots)
-        assertEquals(hyperPeriodHelper() + 1, columnHeaderHelper().length,
-            "Column header length should be hyperPeriod + 1");
+        // Length should be timeSlots + 1 (first col = label, rest = time slots)
+        assertEquals(timeSlotHelper() + 1, columnHeaderHelper().length,
+            "Column header length should be timeSlots + 1");
 	}
 	
 	/**
@@ -212,12 +212,12 @@ class ChannelVisualizationTest {
 	
 	/**
 	 * Verifies that the remaining column headers are the time-slot indices:
-     * {@code "0"}, {@code "1"}, ..., {@code "hyperPeriod - 1"}.
+     * {@code "0"}, {@code "1"}, ..., {@code "timeSlots - 1"}.
 	 */
 	@Test
-	void test3_createColumnHeader_columnZeroToHyperPeriodMinusOne() {
-        // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
-        for (int i = 0; i < hyperPeriodHelper(); i++) {
+	void test3_createColumnHeader_columnZeroToTimeSlotsMinusOne() {
+        // Remaining column headers should be "0", "1", ..., timeSlots - 1
+        for (int i = 0; i < timeSlotHelper(); i++) {
             assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
                 "Header at index " + (i + 1) + " should be time slot " + i);
         }
@@ -233,8 +233,8 @@ class ChannelVisualizationTest {
 		//Set new Channel Visualization with StressTest4.txt instead of ExampleX.txt
 		myChannelVisualization= channelVisualizationMaker("StressTest4.txt");
 		
-        // Remaining column headers should be "0", "1", ..., hyperPeriod - 1
-        for (int i = 0; i < hyperPeriodHelper(); i++) {
+        // Remaining column headers should be "0", "1", ..., timeSlots - 1
+        for (int i = 0; i < timeSlotHelper(); i++) {
             assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
                 "Header at index " + (i + 1) + " should be time slot " + i);
         }
@@ -247,7 +247,7 @@ class ChannelVisualizationTest {
 	 * Verifies that {@link ChannelVisualization#createVisualizationData()}:
      * <ul>
      *   <li>Creates one row per channel.</li>
-     *   <li>Creates {@code hyperPeriod + 1} columns (first column is channel index).</li>
+     *   <li>Creates {@code timeSlots + 1} columns (first column is channel index).</li>
      *   <li>Labels the first column with channel indices.</li>
      *   <li>Initializes all time-slot cells to {@code "-"}.</li>
      * </ul>
@@ -257,16 +257,19 @@ class ChannelVisualizationTest {
 		String[][] data = myChannelVisualization.createVisualizationData();
 
         int numChannels = myWarpSystem.getNumChannels();
-        int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
+        /**Was hyperperiod, changed to correct total timeslots */
+        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
 
         // Rows: one per channel
         assertEquals(numChannels, data.length,
             "Number of rows should equal number of channels");
 
-        // Columns: hyperPeriod + 1 (first column is channel index)
+        // Columns: timeslots + 1 (first column is channel index)
         assertTrue(data.length > 0, "There should be at least one row of data");
-        assertEquals(hyperPeriod + 1, data[0].length,
-            "Number of columns should be hyperPeriod + 1");
+        
+        //hyperPeriod changed to timeSlots
+        assertEquals(timeSlots + 1, data[0].length,
+            "Number of columns should be timeslots + 1");
 
         // First column in each row should be the channel index "0", "1", ...
         for (int row = 0; row < numChannels; row++) {
@@ -287,18 +290,29 @@ class ChannelVisualizationTest {
         for (int column=1; column<columnNum;column++) {
         	String analysisCell=analysisTable.get(1, column);
         	String visualizationCell=data[1][column+1];
-        	assertEquals(analysisCell, visualizationCell, "Each cell/entry of the first row should be"
-        																		+ " same as Channel Analyis");
+        	
+        	
+        	/**This was changed. So i thought in Sprint2 we are copying exactly, but as it is now, I fill boxes
+        	 * in analysis table with nothing being null, and those same boxes in Visualization table with "-", so we
+        	 * can't just assertEquals across because those values that don't have a push or pull actually have different values
+        	 * indicating this, ie. null vs "-". So either change the code in Visualization/Analysis, or here in the test so 
+        	 * I chose here. Again, design oversight which can't really account for. Otherwise this was made for open close 
+        	 * principle, but updated to be correct.
+        	 * 
+        	 */
+        	if (analysisCell==null) {
+        		assertEquals("-", visualizationCell, "Each cell that is null in analysis of the first row should be - in the "
+        				+ "visualization entries");
+        		
+        	}else {
+        		assertEquals(analysisCell, visualizationCell, "Each cell/entry of the first row should be"
+						+ " same as Channel Analyis");
+        		
+        	}
+        	
+        	
         }
         
-        /*
-        for (int row = 0; row < numChannels; row++) {
-            for (int col = 1; col <= hyperPeriod; col++) {
-                assertEquals("-", data[row][col],
-                    "Cell [" + row + "," + col + "] should be same as");
-            }
-        }
-        */
 	}
 	
 	
@@ -390,14 +404,18 @@ class ChannelVisualizationTest {
 	}
 	
 	/**
-	 * Helper that returns the hyper period of the current WARP program.
-     * This is obtained from {@code myWarpSystem.getProgram().toWorkLoad().getHyperPeriod()}.
+	 * Helper that returns the timeSlot of the current WARP program.
+     * This is obtained from {@code myWarpSystem.getProgram().getSchedule().getNumRows()}.
      *
      * @return the hyper period of the current program
 	 */
-	private int hyperPeriodHelper() {
-		int hyperPeriod = myWarpSystem.getProgram().toWorkLoad().getHyperPeriod();
-		return hyperPeriod;
+	private int timeSlotHelper() {
+		/**This was updated from hyperPeriodHelper to timeSlotHelper to accomodate for design flaw in Sprint2 */
+		
+		int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
+		
+		
+		return timeSlots;
 	}
 	
 	/**Helper method to reduce repitition for setting new input files, for when we 

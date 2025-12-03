@@ -119,7 +119,7 @@ public class ChannelAnalysis {
 				  //String starterAnalysisCell= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
 				  
 				  
-				  Integer weiner =1+1;
+				  
 				  
 			  }
 			  

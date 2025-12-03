@@ -159,7 +159,6 @@ public class ChannelVisualization extends Visualization {
       int numColumns =program.getSchedule().getNumRows();
       
       
-      
       visualizationData = new String[numRows][numColumns + 1];
 
       /**Add to look at channel Analysis table later*/
