@@ -18,6 +18,7 @@ import edu.uiowa.cs.warp.WarpDSL.InstructionParameters;
  */
 public class ChannelAnalysis {
 
+  /**Program from warp that contains scheduling table utilized later. */
   private Program program;
   /**
    * Table for schedule of WARP program
@@ -46,7 +47,7 @@ public class ChannelAnalysis {
     
     
     //added stuff Sprint3
-    //build the table that will be copied over to visualization
+    /**Build the table that will be copied over to visualization.*/
     finalTable= buildChannelAnalysisTable(programTable);
     
   }
@@ -166,12 +167,14 @@ public class ChannelAnalysis {
   
   /**
    * Schedule of WARP program
+   * 
+   * @return finalTable, a ProgramSchedule that contains our ChannelAnalysis entries.
    */
   public ProgramSchedule getChannelAnalysisTable() {
-        // TODO implement this operation
-        //throw new UnsupportedOperationException("not implemented");
-	  
-	  //return programTable;
+        
+	  /**Used to be return programTable but I wanted to keep programTable
+	   * as is for reference so we made a new ProgramSchedule "finalTable"
+	   * and that has our channelAnalysis instead, so this method reflects this */
 	  return finalTable;
 	  
      }
