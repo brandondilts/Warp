@@ -63,8 +63,6 @@ public class ChannelAnalysis {
 	  //create the new object that will be copied to visualization
 	  ProgramSchedule finalTable= new ProgramSchedule(numChannels,numTimeSlots);
 	  
-	  //maybe make string[][] and copy it to finalTable at end?
-	  String[][] temporaryTable = new String[numChannels][numTimeSlots];
 	  
 	  //Make dsl to parse strings
 	  WarpDSL dsl =new WarpDSL();
@@ -87,25 +85,53 @@ public class ChannelAnalysis {
 				  String listener =parameter.getListener();
 				  
 				  
-				  Integer weiner =1+1;
 				  
+				  if (("pull".equals(name)) || ("push".equals(name))) {
+					  String starterAnalysisCell= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
+					  
+					  //if finalTable entry is null, then put in instruction,
+					  if (finalTable.get(Integer.valueOf(channel), row) ==null) {
+						  
+						  finalTable.set(Integer.valueOf(channel), row, starterAnalysisCell);
+						  
+						  
+						//if theres something, there, then we need to append it
+					  } else {
+						  //grab whats there already
+						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);
+						  //make the next part
+						  String appendedPart= String.format("%s:(%s:%s)", flow, src, snk);
+						  
+						  //add them together then set the table entry 
+						  String cellPostAppend=firstPartOfCell +", " +appendedPart;
+						  
+						  finalTable.set(Integer.valueOf(channel), row, cellPostAppend);
+						  
+						  //set conflicts to true
+						  conflictExists = true;
+					  }
+					  
+					  
+					  
+				  } else {
+					  continue;
+				  }
+				  //String starterAnalysisCell= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
+				  
+				  
+				  Integer weiner =1+1;
 				  
 			  }
 			  
 			  
-			  //use set on programSchedule to avoid iterating through our ca table
-			  //finalTable.set(null, null, cell);
-			  
+	
 
 		  }
 		  
 	  }
 	  
-	  //testing out dsl functionality
-	  //String firstCell=programTable.get(0, 0);
-	  //ArrayList<InstructionParameters> test = dsl.getInstructionParameters(firstCell);
 	  
-	  //not finished
+	  
 	  return finalTable;
   }
   
