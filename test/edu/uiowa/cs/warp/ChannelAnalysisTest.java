@@ -48,6 +48,7 @@ class ChannelAnalysisTest {
 		
 		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
 		
+		
 	}
 
 	/**
@@ -61,13 +62,50 @@ class ChannelAnalysisTest {
 	
 	
 //buildChannelAnalysisTable tests
+	
+	/**
+	 * See if the created ProgramSchedule has correct number of rows for ExampleX (with no faults set).
+	 */
 	@Test
-	void test1_buildChannelAnalysisTable_checkingCornerValues() {
+	void test1_buildChannelAnalysisTable_correctRowCount() {
+		//Accessing finalTable directly since we made it public
+		int numRows= myChannelAnalysis.finalTable.getNumRows();
 		
-		
-		fail("Not yet implemented");
+		assertEquals(16,numRows,"Table created in channelAnalysis doesn't have correct number of rows.");
 	}
-
+	
+	/**
+	 * See if the created ProgramSchedule has correct number of columns for ExampleX (with no faults set).
+	 */
+	@Test
+	void test2_buildChannelAnalysisTable_correctColumnCount() {
+		int numColumns= myChannelAnalysis.finalTable.getNumColumns();
+		
+		assertEquals(13,numColumns,"Table created in channelAnalysis doesn't have correct number of columns.");
+	}
+	
+	/**
+	 * Want to test "extreme" cell/entry on border edge for accuracy. Specifcally the instruction
+	 * "if has(F1) push(F1: B -> A, #10)" in timeslot 12, Node B in programTable for ExampleX, which
+	 * will occupy the last column of ChannelAnalysis table.
+	 */
+	@Test
+	void test3_buildChannelAnalysisTable_accurateBorderCellEntry() {
+		/**Grab respective cell from channelAnalysis where channel=10 and timeslot =12, which 
+		 * is the respective location for the instruction "if has(F1) push(F1: B -> A, #10)" 
+		 */
+		String cellEntry=myChannelAnalysis.finalTable.get(10, 12);
+		
+		/**
+		 * The instruction "if has(F1) push(F1: B -> A, #10)" should be "[B]::F1:(B:A)" in 
+		 * the channelAnalysis table, where [B] is the coordinator, F1 is the flow and (B,A) 
+		 * are the src,snk nodes respectively.
+		 */
+		assertEquals("[B]::F1:(B:A)", cellEntry,"Table entry for channel 10, timeslot 12 doesn't contain correct data");
+	}
+	
+	
+	
 	
 
 //isChannelConflict tests
@@ -95,6 +133,8 @@ class ChannelAnalysisTest {
 		assertEquals(false ,conflictResult, "Couldn't return correct answer when changed to false");
 	
 	}
+	
+	
 	
 	
 //getChannelAnalysisTable tests

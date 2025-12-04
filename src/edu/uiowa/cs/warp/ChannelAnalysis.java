@@ -31,8 +31,12 @@ public class ChannelAnalysis {
 
   
   //added stuff Sprint3
-  /**This is where we'll will build the cells of visualization, from programTable*/
-  private ProgramSchedule finalTable;
+  /**
+   * This is where we'll will build the cells of visualization, from programTable. Also made public to access
+   * it in test file. Realized this is better so we aren't testing buildChannelAnalysisTable and a getter method
+   * in a single test this way. Keeps tests isolated and testing only one thing.
+   */
+  public ProgramSchedule finalTable;
   
   
   /**
