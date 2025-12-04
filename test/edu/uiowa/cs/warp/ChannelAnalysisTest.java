@@ -21,6 +21,7 @@ class ChannelAnalysisTest {
 	WarpSystem myWarpSystem;
 	ChannelAnalysis myChannelAnalysis;
 	
+	
 	/**
 	 * @throws java.lang.Exception
 	 */
@@ -45,9 +46,7 @@ class ChannelAnalysisTest {
 		myOptions= new Options();
 		myOptions.setInputFile("ExampleX.txt");
 		myWarpSystem=new WarpSystem(myOptions);
-		
 		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
-		
 		
 	}
 
@@ -68,9 +67,13 @@ class ChannelAnalysisTest {
 	 */
 	@Test
 	void test1_buildChannelAnalysisTable_correctRowCount() {
-		//Accessing finalTable directly since we made it public
-		int numRows= myChannelAnalysis.finalTable.getNumRows();
+		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
+		
+		int numRows= finalTable.getNumRows();
+		
+		//For exampleX it should have 16 channels
 		assertEquals(16,numRows,"Table created in channelAnalysis doesn't have correct number of rows.");
 	}
 	
@@ -79,10 +82,15 @@ class ChannelAnalysisTest {
 	 */
 	@Test
 	void test2_buildChannelAnalysisTable_correctColumnCount() {
-		int numColumns= myChannelAnalysis.finalTable.getNumColumns();
+		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		int numColumns= finalTable.getNumColumns();
+		
 		
 		assertEquals(13,numColumns,"Table created in channelAnalysis doesn't have correct number of columns.");
 	}
+	
 	
 	/**
 	 * Want to test "extreme" cell/entry on border edge for accuracy. Specifcally the instruction
@@ -91,10 +99,15 @@ class ChannelAnalysisTest {
 	 */
 	@Test
 	void test3_buildChannelAnalysisTable_accurateBorderCellEntry() {
+		
+		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		
 		/**Grab respective cell from channelAnalysis where channel=10 and timeslot =12, which 
 		 * is the respective location for the instruction "if has(F1) push(F1: B -> A, #10)" 
 		 */
-		String cellEntry=myChannelAnalysis.finalTable.get(10, 12);
+		String cellEntry=finalTable.get(10, 12);
 		
 		/**
 		 * The instruction "if has(F1) push(F1: B -> A, #10)" should be "[B]::F1:(B:A)" in 
@@ -143,4 +156,24 @@ class ChannelAnalysisTest {
 		fail("Not yet implemented");
 	}
 
+	
+	
+	
+	
+	
+	
+//Helpers
+	
+	//For making the finalTable specifically for build
+	private ProgramSchedule tableMaker(WarpSystem myWarpSystem) {
+		//Grab programSchedule from warpSystem to make table with buildAnalysisTable.
+		ProgramSchedule programSchedule = myWarpSystem.getProgram().getSchedule();
+				
+		//Use buildChannelAnalysisTable and grab its rows
+		ProgramSchedule finalTable=myChannelAnalysis.buildChannelAnalysisTable(programSchedule);
+		
+		
+		return finalTable;
+	}
+	
 }
