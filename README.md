@@ -1,8 +1,13 @@
 # Sprint3-Dec 12
 # Readme High Level Overview 
-I changed number of coulmns from hyper period to program.getSchedule().getNumRows(). So the tests
-in visualization that utilize hyerperiod will have to change to address this.-Brandon
-
+Sprint 3 will finalize the ChannelAnalysis and ChannelVisualization components and complete the full system as specified. 
+With Sprint 1 and Sprint 2 already covering initial design, UML structure, partial implementation, and early testing, this
+final sprint will focus on finishing all required functionality and preparing the project for full delivery. The team will
+complete the remaining logic for both ChannelAnalysis and ChannelVisualization, ensuring that channel allocation, formatting,
+and conflict handling behave exactly as defined in the specification. JUnit testing will be expanded to fully cover both classes,
+including edge cases, channel conflict scenarios, ect. JavaDoc documentation will be completed and HTML output generated for the
+entire package. UML Class and Sequence diagrams will be updated one last time to reflect the final implementation. At the end of
+the sprint the codebase will be final. 
 # Sprint3 Completion Status  
 	
 	- Correct Sprint2 code: Complete
@@ -66,7 +71,7 @@ in visualization that utilize hyerperiod will have to change to address this.-Br
 		- Understable
 		- Cleaner
 
-# Below is the break down of work each partner did (Sprint2):
+# Below is the break down of work each partner did (Sprint3):
 
 	Brandon Dilts
 	-
