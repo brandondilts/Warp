@@ -117,7 +117,27 @@ class ChannelAnalysisTest {
 		assertEquals("[B]::F1:(B:A)", cellEntry,"Table entry for channel 10, timeslot 12 doesn't contain correct data");
 	}
 	
-	
+	/**
+	 * See if the created ProgramSchedule has correct number of rows for a different input than ExampleX.
+	 */
+	@Test
+	void test4_buildChannelAnalysisTable_correctRowCountForDifferentInput() {
+		
+		myOptions= new Options();
+		myOptions.setInputFile("StressTest4.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
+		
+		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		
+		int numColumns= finalTable.getNumColumns();
+		
+		//For exampleX it should have 300 timeslots, example file on ICON goes from 0-299
+		assertEquals(300,numColumns,"New table created in channelAnalysis with StressTest4.txt"
+													+ "doesn't have correct number of columns.");
+	}
 	
 	
 
