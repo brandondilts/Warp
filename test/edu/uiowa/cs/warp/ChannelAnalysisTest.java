@@ -118,10 +118,10 @@ class ChannelAnalysisTest {
 	}
 	
 	/**
-	 * See if the created ProgramSchedule has correct number of rows for a different input than ExampleX.
+	 * See if the created ProgramSchedule has correct number of columns for a different input than ExampleX.
 	 */
 	@Test
-	void test4_buildChannelAnalysisTable_correctRowCountForDifferentInput() {
+	void test4_buildChannelAnalysisTable_correctColumnCountForDifferentInput() {
 		
 		myOptions= new Options();
 		myOptions.setInputFile("StressTest4.txt");
