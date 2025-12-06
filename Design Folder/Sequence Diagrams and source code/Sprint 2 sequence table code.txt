@@ -347,27 +347,28 @@ Program-->ChannelAnalysis:return scheduleBuilt
 deactivate Program
 
 
+ChannelAnalysis->ChannelAnalysis:finalTable= buildChannelAnalysisTable(programTable);
+activate ChannelAnalysis
 
 
+ChannelAnalysis->Program:int numChannels  = program.getNumChannels();  
+activate Program
+Program-->ChannelAnalysis:return numChannels
+deactivate Program
 
+ChannelAnalysis->ProgramSchedule:ProgramSchedule finalTable= new ProgramSchedule(numChannels,numTimeSlots);
+activate ProgramSchedule
+ProgramSchedule-->ChannelAnalysis:return finalTable
+deactivate ProgramSchedule
 
+ChannelAnalysis->WarpDSL:WarpDSL dsl =new WarpDSL();
+activate WarpDSL
+WarpDSL-->ChannelAnalysis:return the dsl
+deactivate WarpDSL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ChannelAnalysis->WarpDSL:ChannelAnalysis->WarpDSL:WarpDSL dsl =new WarpDSL();
+activate WarpDSL
+activate WarpDSL
 
 
 

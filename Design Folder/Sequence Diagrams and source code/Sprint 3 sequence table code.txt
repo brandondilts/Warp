@@ -1,0 +1,543 @@
+title Channel Analysis Sequence Table
+
+participant User
+participant Warp
+participant Options
+participant WorkLoad
+participant WorkLoadListener
+participant WarpSystem
+participant VisualizationFactory
+participant WorkLoadVisualization
+participant Visualization
+participant ProgramVisualization
+participant FileManager
+participant Description 
+participant GuiWindow
+participant Program
+participant ProgramSchedule
+participant ChannelVisualization
+participant ChannelAnalysis
+
+
+
+User->Warp:Run -i ExampleX.txt -o OutputFiles -sch priority -d -ca
+activate Warp
+
+
+Warp->Options:warpOptions = new Options (args);
+activate Options
+Options->Options:setWarpOptions(args);
+
+activate Options
+
+Options->Options:setDefaultOptions ();
+
+activate Options
+
+Options->FileManager:fm = new FileManager();
+activate FileManager
+FileManager-->Options: return from constructor
+deactivate FileManager
+deactivate Options
+
+Options->FileManager:fm.verifyGraphFileName(inputFile);
+activate FileManager
+FileManager-->Options: return fileName
+deactivate FileManager
+
+
+Options->Options: ensureFileExists('fileName');
+activate Options
+Options->FileManager:fm.verifyGraphFileName(inputFile);
+activate FileManager
+FileManager-->Options: return fileName
+deactivate FileManager
+
+
+Options->Options:setInputFile(fileName);
+deactivate Options
+deactivate Options
+Options-->Warp: return from Options constr.
+deactivate Options
+
+Warp->WorkLoad: WorkLoad workLoad = new WorkLoad(warpOptions);
+activate WorkLoad
+
+
+WorkLoad->WorkLoad:setDefaultParameters();
+Options<-WorkLoad:warpOptions = new Options(options);
+activate Options
+
+Options-->WorkLoad: return from constr.
+deactivate Options
+
+
+WorkLoad->WorkLoadListener:WorkLoadListener.buildNodesAndFlows(this);
+activate WorkLoadListener
+
+
+
+WorkLoadListener->WorkLoadListener:new WorkLoadListener(workLoad); (this is in buildNodesAndFlows)
+
+WorkLoad<--WorkLoadListener:return 
+deactivate WorkLoadListener
+Warp<--WorkLoad:return from WorkLoad constr.
+deactivate WorkLoad
+
+Warp->WarpSystem: WarpInterface warp = new WarpSystem(workLoad);
+activate WarpSystem
+
+WarpSystem->Options:this.warpOptions = workLoad.getOptions();
+activate Options
+Options--> WarpSystem: return
+deactivate Options
+WarpSystem->WarpSystem:initializeSystem();
+
+WarpSystem-->Warp: return from constr.
+deactivate WarpSystem
+
+Warp->VisualizationFactory: VisualizationFactory.createWarpVisualizations(warp);
+activate VisualizationFactory
+
+VisualizationFactory->Options:Options warpOptions = warp.getOptions();
+activate Options
+Options-->VisualizationFactory:return options
+deactivate Options
+
+
+
+
+VisualizationFactory->VisualizationFactory:viz = createVisualization(warp.getWorkload(), WorkLoadVisualizations.INPUT_GRAPH);
+activate VisualizationFactory
+
+
+VisualizationFactory->VisualizationFactory:viz = createWorkLoadVisualization(workload, choice);
+activate VisualizationFactory
+
+
+VisualizationFactory->WorkLoadVisualization: viz = (new WorkLoadVisualization(workload.getOptions()));
+activate WorkLoadVisualization
+
+WorkLoadVisualization->Visualization:super(options, INPUT_FILE_SUFFIX); 
+activate Visualization
+Visualization->Options:fm = options.getFileManager();
+activate Options
+Options-->Visualization: return fm
+deactivate Options
+
+Visualization->Options:inputFileName = options.getInputFileName();
+activate Options
+Options-->Visualization: return inputFile
+deactivate Options
+
+Visualization->FileManager:fileNameTemplate = fm.createFileNameTemplate(inputFileName, options.getOutputSubDirectory());
+activate FileManager
+FileManager-->Visualization: return fileNameTemplate
+deactivate FileManager
+
+
+WorkLoadVisualization<--Visualization:return from Visualization constr.
+deactivate Visualization
+
+
+WorkLoadVisualization->WorkLoadVisualization:initialize(inputFileName);
+activate WorkLoadVisualization
+
+WorkLoadVisualization->Options:FileManager fm = options.getFileManager();
+activate Options
+Options-->WorkLoadVisualization: return fm
+deactivate Options
+
+
+WorkLoadVisualization->FileManager:inputGraphString = fm.readGraphFile(inputFile);
+activate FileManager
+
+
+
+
+FileManager->FileManager:verifyGraphFileName(inputFile);
+FileManager->FileManager:String inputFileName = getGraphFileName();
+FileManager->FileManager:graphFileContents = readGraphFileContents(inputFileName);
+
+FileManager-->WorkLoadVisualization:return graphFileContents
+deactivate FileManager
+
+WorkLoadVisualization->FileManager:this.inputFileName = fm.getGraphFileName();
+activate FileManager
+FileManager-->WorkLoadVisualization:return fileName
+deactivate FileManager
+
+WorkLoadVisualization->Description:description = new Description(inputGraphString);
+activate Description
+Description-->WorkLoadVisualization: return ArrayList "description" 
+deactivate Description
+deactivate WorkLoadVisualization
+
+WorkLoadVisualization-->VisualizationFactory: return new viz
+deactivate WorkLoadVisualization
+deactivate VisualizationFactory
+
+
+
+
+
+VisualizationFactory->VisualizationFactory:executeVisualizations(viz);
+activate VisualizationFactory
+VisualizationFactory->Visualization:viz.toFile(); 
+activate Visualization
+
+Visualization->Visualization:fileName = createFile(fileNameTemplate); 
+activate Visualization
+
+Visualization->FileManager:fm.createFile(fileNameTemplate, nameExtension, suffix);
+activate FileManager
+FileManager-->Visualization:return fileString
+deactivate FileManager
+deactivate Visualization
+
+Visualization->WorkLoadVisualization:Description fileContent = fileVisualization();
+activate WorkLoadVisualization
+WorkLoadVisualization-->Visualization:return description
+deactivate WorkLoadVisualization
+
+Visualization->FileManager:fm.writeFile(fileName, fileContent.toString());
+activate FileManager
+
+
+Visualization<--FileManager:return
+deactivate FileManager
+
+
+VisualizationFactory<--Visualization:return new File(fileName);
+deactivate Visualization
+
+VisualizationFactory->Options:options.displayRequested()
+activate Options
+Options->VisualizationFactory:return true
+deactivate Options
+
+VisualizationFactory->Visualization:viz.toDisplay();
+activate Visualization
+
+Visualization->WorkLoadVisualization:window = displayVisualization();
+activate WorkLoadVisualization
+
+WorkLoadVisualization->GuiWindow: new GuiWindow(options, inputFileName, visualization());
+activate GuiWindow
+
+GuiWindow-->WorkLoadVisualization:return new window object
+deactivate GuiWindow
+WorkLoadVisualization-->Visualization:back from making window
+
+deactivate WorkLoadVisualization
+
+Visualization->GuiWindow: window.setVisible();
+activate GuiWindow
+GuiWindow-->Visualization: makes .txt visible in GUI
+deactivate GuiWindow
+VisualizationFactory<--Visualization: return window
+deactivate Visualization
+deactivate VisualizationFactory
+deactivate VisualizationFactory
+
+
+VisualizationFactory->VisualizationFactory:viz = createVisualization(warp, SystemVisualizations.SOURCE);
+activate VisualizationFactory
+
+
+VisualizationFactory->VisualizationFactory:viz = createSystemVisualization(warp, choice);
+activate VisualizationFactory
+VisualizationFactory->ProgramVisualization:viz = new ProgramVisualization(warp);
+activate ProgramVisualization
+ProgramVisualization->Visualization:super(warp, SOURCE_SUFFIX);
+activate Visualization
+Visualization--> ProgramVisualization: back from constr.
+deactivate Visualization
+
+ProgramVisualization->WarpSystem:this.program = warp.getProgram();
+activate WarpSystem
+
+WarpSystem->WarpSystem:ensureProgramExists();
+activate WarpSystem
+WarpSystem->Program: program = new Program(workLoad);
+activate Program
+
+
+Program->Program:initializeClassAttributes();\n  (this is where availableChannels are set)
+
+Program->Program:buildProgram();
+activate Program
+
+
+Program->Program: buildOriginalProgram();
+deactivate Program
+Program-->WarpSystem:Back from making Program
+deactivate Program
+deactivate WarpSystem
+WarpSystem-->ProgramVisualization: return program
+deactivate WarpSystem
+
+ProgramVisualization->Program:this.sourceCode = program.getSchedule();
+activate Program
+Program-->ProgramVisualization:return scheduleBuilt;
+deactivate Program
+
+ProgramVisualization->WarpSystem:this.deadlinesMet = warp.deadlinesMet();
+activate WarpSystem
+WarpSystem-->ProgramVisualization:return result
+deactivate WarpSystem
+
+ProgramVisualization->WarpSystem:this.warpOptions = warp.getOptions();
+activate WarpSystem
+WarpSystem-->ProgramVisualization: return warpOptions
+deactivate WarpSystem
+
+ProgramVisualization-->VisualizationFactory: return from ProgramVisualization constr.
+deactivate ProgramVisualization
+deactivate VisualizationFactory
+
+
+
+VisualizationFactory->VisualizationFactory:executeVisualizations(viz);
+activate VisualizationFactory
+VisualizationFactory->Visualization:viz.toFile();  this can be expanded on but is mostly similar to previous executeViz.
+activate Visualization
+Visualization-->VisualizationFactory:return new File(fileName);
+deactivate Visualization
+
+VisualizationFactory->Visualization:viz.toDisplay(); this can be expanded on
+activate Visualization
+Visualization-->VisualizationFactory:return window (this is the graph with nodes by time)
+deactivate Visualization
+deactivate VisualizationFactory
+deactivate VisualizationFactory
+
+
+
+VisualizationFactory->VisualizationFactory:viz = createVisualization(warp, SystemVisualizations.CHANNEL);
+activate VisualizationFactory
+
+
+
+VisualizationFactory->VisualizationFactory:viz = createSystemVisualization(warp, choice);
+activate VisualizationFactory
+
+VisualizationFactory->ChannelVisualization:viz = (new ChannelVisualization(warp));
+activate ChannelVisualization
+ChannelVisualization->Visualization: super(warp, SOURCE_SUFFIX);
+activate Visualization
+Visualization-->ChannelVisualization:back from constr.
+deactivate Visualization
+
+ChannelVisualization->WarpSystem:this.ca = warp.getChannelAnalysis();
+activate WarpSystem
+WarpSystem->ChannelAnalysis:ca = new ChannelAnalysis(this);
+activate ChannelAnalysis
+
+ChannelAnalysis->WarpSystem:this.program = warp.getProgram();
+activate WarpSystem
+WarpSystem->WarpSystem:ensureProgramExists();
+
+WarpSystem-->ChannelAnalysis:return program;
+deactivate WarpSystem
+
+ChannelAnalysis->Program:this.programTable = program.getSchedule();
+activate Program
+Program-->ChannelAnalysis:return scheduleBuilt
+deactivate Program
+
+
+ChannelAnalysis->ChannelAnalysis:finalTable= buildChannelAnalysisTable(programTable);
+activate ChannelAnalysis
+
+
+ChannelAnalysis->Program:int numChannels  = program.getNumChannels();  
+activate Program
+Program-->ChannelAnalysis:return numChannels
+deactivate Program
+
+ChannelAnalysis->ProgramSchedule:ProgramSchedule finalTable= new ProgramSchedule(numChannels,numTimeSlots);
+activate ProgramSchedule
+ProgramSchedule-->ChannelAnalysis:return finalTable
+deactivate ProgramSchedule
+
+ChannelAnalysis->WarpDSL:WarpDSL dsl =new WarpDSL();
+activate WarpDSL
+WarpDSL-->ChannelAnalysis:return the dsl
+deactivate WarpDSL
+note right of ChannelAnalysis:The following section is the process of one iteration of the loop \nthat investigates programSchedule's entries, and sees if there is\nanything that needs to be made with the instruction's information\nand placed in channelAnalysis (if its push or pull)
+ChannelAnalysis->WarpDSL:ArrayList<InstructionParameters> instructionParameters = dsl.getInstructionParameters(cell);
+activate WarpDSL
+
+WarpDSL->WarpDSL:var dsl = new ListenerDsl();
+WarpDSL->WarpDSL:instructionParametersArrayList = dsl.getInstructionParameters();
+
+WarpDSL-->ChannelAnalysis:return instructionParameters
+deactivate WarpDSL
+
+
+ChannelAnalysis->WarpDSL:get all the instruction info of one instruction arrayList entry (this is 7 calls)
+activate WarpDSL
+WarpDSL-->ChannelAnalysis:return the 7 different bits of info to build strings with
+deactivate WarpDSL
+
+note right of ChannelAnalysis:This is where the cell entries of channelAnalysis are made. \nI've forgone showing calls of .get/.set for table.java. 
+
+deactivate ChannelAnalysis
+
+
+
+ChannelAnalysis-->WarpSystem:return from constr.
+deactivate ChannelAnalysis
+
+
+WarpSystem-->ChannelVisualization:return ca
+deactivate WarpSystem
+
+
+ChannelVisualization->WarpSystem:this.program=warp.getProgram();
+activate WarpSystem
+
+WarpSystem-->ChannelVisualization:return program;
+deactivate WarpSystem
+
+
+ChannelVisualization-->VisualizationFactory:returning from ChannelVisualization constr.
+deactivate ChannelVisualization
+
+deactivate VisualizationFactory
+
+
+
+VisualizationFactory->VisualizationFactory: executeVisualizations(viz);
+activate VisualizationFactory
+VisualizationFactory->Visualization:viz.toFile()
+activate Visualization
+
+
+Visualization->Visualization:fileName = createFile(fileNameTemplate);
+activate Visualization
+Visualization->FileManager:fm.createFile(fileNameTemplate, nameExtension, suffix);
+activate FileManager
+FileManager-->Visualization:return fileString
+deactivate FileManager
+deactivate Visualization
+
+
+Visualization->Visualization:Description fileContent = fileVisualization();
+activate Visualization
+
+Visualization->ChannelVisualization:Description fileContent = createHeader();
+activate ChannelVisualization
+ChannelVisualization->Description:Description header = new Description();
+activate Description
+Description-->ChannelVisualization:back from constr.
+deactivate Description
+ChannelVisualization-->Visualization:return header
+deactivate ChannelVisualization
+
+
+
+Visualization->Visualization:fileContent.addAll(visualization()); The visualization() part
+activate Visualization
+
+Visualization->Description:Description content = new Description();
+activate Description
+Description-->Visualization:back from constr.
+deactivate Description
+
+Visualization->ChannelVisualization:var data = createVisualizationData();
+activate ChannelVisualization
+
+ChannelVisualization->WarpSystem:int numRows = warp.getNumChannels();
+activate WarpSystem
+WarpSystem->Options:warpOptions.getNumChannels();
+activate Options
+Options-->WarpSystem:return numChannels
+deactivate Options
+WarpSystem-->ChannelVisualization:return numChannels
+deactivate WarpSystem 
+
+ChannelVisualization->WorkLoad:int numColumns = program.toWorkLoad().getHyperPeriod();
+activate WorkLoad
+WorkLoad-->ChannelVisualization: return hyperPeriod
+deactivate WorkLoad
+ChannelVisualization-->Visualization:return visualizationData;
+deactivate ChannelVisualization
+
+Visualization->ChannelVisualization:createColumnHeader()
+activate ChannelVisualization
+ChannelVisualization->WorkLoad:int timeslots = program.toWorkLoad().getHyperPeriod();
+activate WorkLoad
+WorkLoad-->ChannelVisualization: return hyperPeriod
+deactivate WorkLoad
+
+ChannelVisualization-->Visualization:return columnNames;
+deactivate ChannelVisualization
+deactivate Visualization
+Visualization->Visualization: fileContent.addAll(createFooter());
+
+deactivate Visualization
+
+Visualization->Description: fileContent.toString()
+activate Description
+Description-->Visualization:return sb.toString()
+deactivate Description
+
+Visualization->FileManager:fm.writeFile(fileName, fileContent.toString());
+activate FileManager
+FileManager-->Visualization:back from writing file
+deactivate FileManager
+
+Visualization-->VisualizationFactory:return new File(fileName)
+deactivate Visualization
+
+
+VisualizationFactory->Visualization:viz.toDisplay();
+activate Visualization
+Visualization->ChannelVisualization:window = displayVisualization();
+activate ChannelVisualization
+ChannelVisualization->ChannelVisualization:createTitle()
+ChannelVisualization->ChannelVisualization:createColumnHeader()
+ChannelVisualization->ChannelVisualization:createVisualizationData()
+
+ChannelVisualization->GuiWindow:new GuiWindow(warpOptions, createTitle(), createColumnHeader(), createVisualizationData());
+activate GuiWindow
+
+GuiWindow->GuiWindow:Makes new JTable (didn't show call to basic java class) and resizes window
+GuiWindow-->ChannelVisualization:return new GuiWindow
+deactivate GuiWindow
+
+ChannelVisualization--> Visualization:return window
+deactivate ChannelVisualization
+
+Visualization->GuiWindow:window.setVisible();
+activate GuiWindow
+GuiWindow-->Visualization:makes window visible
+deactivate GuiWindow
+
+
+
+Visualization-->VisualizationFactory:return window 
+deactivate Visualization
+
+
+
+
+
+
+deactivate VisualizationFactory
+deactivate VisualizationFactory
+VisualizationFactory-->Warp:return viz
+deactivate VisualizationFactory
+
+Warp->Warp:verifyPerformanceRequirements(warp);
+activate Warp
+
+Warp->Warp:verifyDeadlines(warp)
+Warp->Warp:verifyReliabilities(warp);
+Warp->Warp:verifyNoChannelConflicts(warp);
+
+deactivate Warp
+User<--Warp:All info displayed(?)
+deactivate Warp
