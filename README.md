@@ -37,13 +37,11 @@ the sprint the codebase will be final.
 		(ADD THE SPRINT3 ADDITIONS HERE)​
 	
 	- ChannelAnalysis Class Diagram 
-	
-		Now Reflects:
-		
-			- added method:
+		Diagram now Reflects:
+			1) added method:
 				buildChannalAnalysisTable
 				
-			- ChannelAnalysis's interactions with the ProgramSchedule and Program
+			2) ChannelAnalysis's interactions with the ProgramSchedule and Program
 		 
 
 # Important Document: Powerpoint (Design Folder)
@@ -84,10 +82,10 @@ the sprint the codebase will be final.
 # Below is the break down of work each partner did (Sprint3):
 
 	Brandon Dilts
-	- Updated the UML Sequence and Channel Diagrams
+	- Updated the UML Sequence and Class Diagrams
 	- Wrote code for ChannelAnalysis
 	- Wrote JUnit Tests for buildChannelAnalysisTable, isChannelConflict, and getChannelAnalysisTable
-	
+
 	
 	Connor Pospisil
 	- Wrote the Readme
