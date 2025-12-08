@@ -10,21 +10,21 @@ entire package. UML Class and Sequence diagrams will be updated one last time to
 the sprint the codebase will be final. 
 # Sprint3 Completion Status  
 	
-	- Correct Sprint2 code: Complete
+	- Correct Sprint2 code: Completed
 	
-	- channelAnalysis code: Complete
+	- channelAnalysis code: Completed
 	
-	- UML Sequnce and Class Diagram Updates:
+	- UML Sequnce and Class Diagram Updates: Completed
 	
-	- Javadoc comments (ChannelAnalysis): 
+	- Javadoc comments (ChannelAnalysis): Completed
 	
-	- Javadoc comments (ChannelAnalysis Tests): 
+	- Javadoc comments (ChannelAnalysis Tests): Completed
 	
-	- JUnit tests (ChannelAnalysis): 
+	- JUnit tests (ChannelAnalysis): Completed
 	
-	- Readme:
+	- Readme: Completed
 	
-	- Documentation Powerpoint: 
+	- Documentation Powerpoint: Completed
 
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
@@ -37,7 +37,13 @@ the sprint the codebase will be final.
 		(ADD THE SPRINT3 ADDITIONS HERE)​
 	
 	- ChannelAnalysis Class Diagram 
-		Now Reflects added methods:
+	
+		Now Reflects:
+		
+			- added method:
+				buildChannalAnalysisTable
+				
+			- ChannelAnalysis's interactions with the ProgramSchedule and Program
 		 
 
 # Important Document: Powerpoint (Design Folder)
@@ -56,10 +62,14 @@ the sprint the codebase will be final.
 
 # Important Document: ChannelAnalysis JUnit file ("test" folder under cs2820-fall25)
 
-	Contains all tests currently written for the new methods of ChannelAnalysis. The general purpose
+	Contains all tests currently written for all of the existing methods of ChannelAnalysis. The general purpose
 	is to certify the that our current implemetation of our methods in ChannelAnalysis has no obvious
-	errors or flaws and correctly handles boundary condition as well as multiple different imputs. 
+	errors or flaws and correctly handles boundary conditions as well as multiple different imputs. 
 	Has tests for:
+		- buildChannelAnalysisTable()
+		- isChannelConflict()
+		- getChannelAnalysisTable()
+		
 
 
 # Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
@@ -74,14 +84,19 @@ the sprint the codebase will be final.
 # Below is the break down of work each partner did (Sprint3):
 
 	Brandon Dilts
-	-
+	- Updated the UML Sequence and Channel Diagrams
+	- Wrote code for ChannelAnalysis
+	- Wrote JUnit Tests for buildChannelAnalysisTable, isChannelConflict, and getChannelAnalysisTable
+	
 	
 	Connor Pospisil
 	- Wrote the Readme
+	- Created new Powerpoint Documentation
+	- Leader of Project Documentation 
 
 	
 	Sean Mukunza 
-	-
+	- Wrote JUnit Tests for buildChannelAnalysisTable, isChannelConflict, and getChannelAnalysisTable
 
 	Dallas Jackson
 	- 
