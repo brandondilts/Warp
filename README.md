@@ -34,7 +34,9 @@ the sprint the codebase will be final.
 		of any object/class. It gives a visual representation of what is happening when
 		in this code.​​
 		
-		(ADD THE SPRINT3 ADDITIONS HERE)​
+		We added​ more details to the section of the sequence diagram that covers when 
+		getChannelAnalysis is called in VisualizationFactory. This includes when DSL is made,
+		etc. More details are covered in the presentation. 
 	
 	- ChannelAnalysis Class Diagram 
 		Diagram now Reflects:
@@ -84,8 +86,8 @@ the sprint the codebase will be final.
 	Brandon Dilts
 	- Updated the UML Sequence and Class Diagrams
 	- Wrote code for ChannelAnalysis
-	- Wrote JUnit Tests for buildChannelAnalysisTable, isChannelConflict, and getChannelAnalysisTable
-
+	- Wrote JUnit test 1-4 for buildChannelAnalysisTable, test 1&2 for isChannelConflict
+	- Made java doc for everything above. 
 	
 	Connor Pospisil
 	- Wrote the Readme
@@ -94,10 +96,10 @@ the sprint the codebase will be final.
 
 	
 	Sean Mukunza 
-	- Wrote JUnit Tests for buildChannelAnalysisTable, isChannelConflict, and getChannelAnalysisTable
+	- Wrote JUnit Tests for
 
 	Dallas Jackson
-	- 
+	- Helped double check work.
 
 <br>
 
