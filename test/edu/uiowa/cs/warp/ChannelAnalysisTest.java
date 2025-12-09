@@ -169,6 +169,49 @@ class ChannelAnalysisTest {
 														+ "integer node names, or non typical flows");
 	}
 	
+	/**
+	 * Seeing if buildChannelAnalysisTable is setting conflictExists to True
+	 * when there are conflicts.
+	 */
+	@Test
+	void test6_buildChannelAnalysisTable_settingConflictTrueCorrectly() {
+		
+		myOptions= new Options();
+		myOptions.setInputFile("Example2.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
+		
+		
+		Boolean conflictAnswer=myChannelAnalysis.conflictExists;
+		
+		/**Example2 has TONS of conlficts so after running buildChannelAnalysisTable 
+		 * (which is done implictily in ChannelAnalysis' constructor, and we aren't interacting
+		 * directly with the table so we can ignore it), conflictAnswer should be true*/
+		assertEquals(true,conflictAnswer,"buildChannelAnalysisTable didn't set conflictExists correctly to true");
+	}
+	
+	
+	/**
+	 * Seeing if buildChannelAnalysisTable is setting conflictExists to False
+	 * when there are no conflicts.
+	 */
+	@Test
+	void test7_buildChannelAnalysisTable_settingConflictFalseCorrectly() {
+		
+		myOptions= new Options();
+		myOptions.setInputFile("Example3.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
+		
+		
+		
+		Boolean conflictAnswer=myChannelAnalysis.conflictExists;
+		
+		/**Example3 doesn't have any conflicts so after running buildChannelAnalysisTable, 
+		 * conflcitExists should return false*/
+		assertEquals(false,conflictAnswer,"buildChannelAnalysisTable didn't set conflictExists correctly to false");
+	}
+	
 	
 
 //isChannelConflict tests
