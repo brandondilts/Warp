@@ -49,7 +49,6 @@ public class ChannelVisualization extends Visualization {
     //added
     this.warpOptions = warp.getOptions();
     this.program=warp.getProgram();
-    
   }
   
   
