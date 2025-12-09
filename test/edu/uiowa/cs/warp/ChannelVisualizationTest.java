@@ -18,26 +18,20 @@ import java.util.concurrent.TimeUnit;
 @Timeout(value= 6000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
+	/**Options that we'll pass our input to  */
 	Options myOptions;
+	/**Main object that allows for warp to operate, taking in an Options */
 	WarpSystem myWarpSystem;
+	/**Creates our channelVisualization for us to create tests on */
 	ChannelVisualization myChannelVisualization;
+	/**Need to create a ca so we can "get" channelAnalysis table to ensure
+	 * the entries in channelVisualization are being filled in the correct places
+	 */
 	ChannelAnalysis ca;
+
 	
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
 
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@AfterAll
-	static void tearDownAfterClass() throws Exception {
-	}
-
-	/**
+	/**Set up that runs before each test, using ExampleX.txt by default.
 	 * @throws java.lang.Exception
 	 */
 	@BeforeEach
@@ -50,13 +44,6 @@ class ChannelVisualizationTest {
 		myChannelVisualization= new ChannelVisualization(myWarpSystem);
 		
 		
-	}
-
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@AfterEach
-	void tearDown() throws Exception {
 	}
 	
 	
@@ -247,52 +234,50 @@ class ChannelVisualizationTest {
 	/**
 	 * Verifies that {@link ChannelVisualization#createVisualizationData()} maps correctly
 	 * to the table created in ChannelAnalysis. Doesn't necessarily check the "data", just that
-	 * it's in the correct place. Checks through one row.
+	 * it's in the correct place. Used to check one row, but we lost points for that so now it 
+	 * checks whole table.
 	 */
 	@Test
 	void test1_createVisualizationData() {
 		String[][] data = myChannelVisualization.createVisualizationData();
 
-        int numChannels = myWarpSystem.getNumChannels();
-        /**Was hyperperiod, changed to correct total timeslots */
-        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
-
-
-        /** Want it to go through and compare a single row to make sure it has the correct cells/entries 
+		
+		int numChannels = myWarpSystem.getNumChannels();
+		
+        /** Want it to go through and compare each entry to make sure it has the correct cells/entries 
          * copied over from channel analysis table in the correct place, not so much what those values are.
-         * So for each table entry from get channel analysis in its first row of entries, check the
-         * corresponding entry in channelVisualizationData.
+         * So for each table entry from get channel analysis, check the corresponding entry in 
+         * channelVisualizationData's table to make sure it's in the correct spot.
          */
         
         ProgramSchedule analysisTable= myWarpSystem.getChannelAnalysis().getChannelAnalysisTable();
         int columnNum=analysisTable.getNumColumns();
-        
-        for (int column=1; column<columnNum;column++) {
-        	String analysisCell=analysisTable.get(1, column);
-        	String visualizationCell=data[1][column+1];
+        for (int row=1;row<numChannels;row++) {
+        	
+        	for (int column=1; column<columnNum;column++) {
+        		String analysisCell=analysisTable.get(row, column);
+        		String visualizationCell=data[row][column+1];
         	
         	
-        	/**This was changed. So i thought in Sprint2 we are copying exactly, but as it is now, I fill boxes
-        	 * in analysis table with nothing being null, and those same boxes in Visualization table with "-", so we
-        	 * can't just assertEquals across because those values that don't have a push or pull actually have different values
-        	 * indicating this, ie. null vs "-". So either change the code in Visualization/Analysis, or here in the test so 
-        	 * I chose here. Again, design oversight which can't really account for. Otherwise this was made for open close 
-        	 * principle, but updated to be correct.
-        	 * 
-        	 */
-        	if (analysisCell==null) {
-        		assertEquals("-", visualizationCell, "Each cell that is null in analysis of the first row should be - in the "
-        				+ "visualization entries");
+        		/**This was changed. So i thought in Sprint2 we are copying exactly, but as it is now, I fill boxes
+        		 * in analysis table with nothing being null, and those same boxes in Visualization table with "-", so we
+        		 * can't just assertEquals across because those values that don't have a push or pull actually have different values
+        		 * indicating this, ie. null vs "-". So either change the code in Visualization/Analysis, or here in the test so 
+        		 * I chose here. Again, design oversight which can't really account for. Otherwise this was made for open close 
+        		 * principle, but updated to be correct.
+        		 * 
+        		 */
+        		if (analysisCell==null) {
+        			assertEquals("-", visualizationCell, "Each cell that is null in analysis of the first row should be - in the "
+        					+ "visualization entries");
         		
-        	}else {
-        		assertEquals(analysisCell, visualizationCell, "Each cell/entry of the first row should be"
-						+ " same as Channel Analyis");
+        		}else {
+        			assertEquals(analysisCell, visualizationCell, "Each cell/entry of the first row should be"
+        						+ " same as Channel Analyis");
         		
+        		}
         	}
-        	
-        	
         }
-        
 	}
 	
 	
@@ -337,7 +322,7 @@ class ChannelVisualizationTest {
 	@Test
 	void test3_createVisualizationData_atLeastOneColumn() {
 		String[][] data = myChannelVisualization.createVisualizationData();
-        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
+        
 
         /** Columns: timeslots + 1 (first column is channel index)*/
         assertTrue(data.length > 0, "There should be at least one row of data");	
@@ -351,7 +336,7 @@ class ChannelVisualizationTest {
 	void test4_createVisualizationData_correctNumberOfColumns() {
 		String[][] data = myChannelVisualization.createVisualizationData();
 
-        int numChannels = myWarpSystem.getNumChannels();
+       
         /**Was hyperperiod, changed to correct total timeslots */
         int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
         
@@ -373,7 +358,7 @@ class ChannelVisualizationTest {
 		
 		String[][] data = myChannelVisualization.createVisualizationData();
 
-        int numChannels = myWarpSystem.getNumChannels();
+        
         /**Was hyperperiod, changed to correct total timeslots */
         int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
         

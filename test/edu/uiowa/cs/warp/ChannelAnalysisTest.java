@@ -139,6 +139,36 @@ class ChannelAnalysisTest {
 													+ "doesn't have correct number of columns.");
 	}
 	
+	/**
+	 * Want to see if it can place an entry correctly whose input file doesn't typical flow and 
+	 * node names. Specifcally with non F0 like flows, and numbers for nodes names. Example below
+	 * 
+	 * TestingExample {
+	 *	ooga: 1-> 2 -> 3
+	 *	booga: 3 -> 2 -> 1
+	 * 	}
+	 */
+	@Test
+	void test5_buildChannelAnalysisTable_canItDisplayWeirdInputs() {
+		
+		myOptions= new Options();
+		myOptions.setInputFile("TestingExample.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
+		
+		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		//Grab the entry
+		String realEntry=finalTable.get(1, 0);
+		
+		/**This input is the same as Example.txt, so its result in this entry should be 
+		* the same with its values interchanged.
+		*/
+		assertEquals("[1]::ooga:(1:2)",realEntry,"Grabbing a single entry of a weird input, showing doesn't crash with"
+														+ "integer node names, or non typical flows");
+	}
+	
 	
 
 //isChannelConflict tests
