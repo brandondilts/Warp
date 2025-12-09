@@ -464,6 +464,17 @@ class ChannelVisualizationTest {
 		assertEquals(expectedAnswer,footer,"Couldn't generate correct footer information");
 	}
 	
+	/**Testing if footer accurately depicts if a input that meets its deadlines get represented correctly.
+	 * Example2 has conflicts but techically still meets deadline.
+	 */
+	@Test
+	void test2_createFooter_withFileThatMeetsDeadlines() {
+		myChannelVisualization= channelVisualizationMaker("Example2.txt");
+		Description footer =myChannelVisualization.createFooter();
+		Description expectedAnswer= new Description("// All flows meet their deadlines");
+		
+		assertEquals(expectedAnswer,footer,"Couldn't generate correct footer information");
+	}
 	
 	
 	//Helper Methods
