@@ -6,8 +6,8 @@ final sprint will focus on finishing all required functionality and preparing th
 complete the remaining logic for both ChannelAnalysis and ChannelVisualization, ensuring that channel allocation, formatting,
 and conflict handling behave exactly as defined in the specification. JUnit testing will be expanded to fully cover both classes,
 including edge cases, channel conflict scenarios, ect. JavaDoc documentation will be completed and HTML output generated for the
-entire package. UML Class and Sequence diagrams will be updated one last time to reflect the final implementation. At the end of
-the sprint the codebase will be final. 
+entire package. UML Class and Sequence diagrams will be updated one last time to reflect the final implementation. All feedback
+from Sprint 2 will be attended to and resulting updates/additions will be made. At the end of the sprint the codebase will be final. 
 # Sprint3 Completion Status  
 	
 	- Correct Sprint2 code: Completed
@@ -39,8 +39,9 @@ the sprint the codebase will be final.
 		etc. More details are covered in the presentation. 
 	
 	- ChannelAnalysis Class Diagram 
+	
 		Diagram now Reflects:
-			1) added method:
+			1) Added method:
 				buildChannalAnalysisTable
 				
 			2) ChannelAnalysis's interactions with the ProgramSchedule and Program
@@ -58,6 +59,7 @@ the sprint the codebase will be final.
 		- Updates to the Sequence Diagram
 		- Updates to Class Diagrams
 		- Our current JUnits tests (ChannelAnalysis)
+		- Our JavaDocs
 
 
 # Important Document: ChannelAnalysis JUnit file ("test" folder under cs2820-fall25)
@@ -92,6 +94,7 @@ the sprint the codebase will be final.
 	Connor Pospisil
 	- Wrote the Readme
 	- Created new Powerpoint Documentation
+	- Rechecked all Javadoc html files and comments
 	- Leader of Project Documentation 
 
 	
