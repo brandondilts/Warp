@@ -1,13 +1,36 @@
 # Sprint3-Dec 12
 # Readme High Level Overview 
-Sprint 3 will finalize the ChannelAnalysis and ChannelVisualization components and complete the full system as specified. 
-With Sprint 1 and Sprint 2 already covering initial design, UML structure, partial implementation, and early testing, this
-final sprint will focus on finishing all required functionality and preparing the project for full delivery. The team will
-complete the remaining logic for both ChannelAnalysis and ChannelVisualization, ensuring that channel allocation, formatting,
-and conflict handling behave exactly as defined in the specification. JUnit testing will be expanded to fully cover both classes,
-including edge cases, channel conflict scenarios, ect. JavaDoc documentation will be completed and HTML output generated for the
-entire package. UML Class and Sequence diagrams will be updated one last time to reflect the final implementation. All feedback
-from Sprint 2 will be attended to and resulting updates/additions will be made. At the end of the sprint the codebase will be final. 
+Sprint 3 finalized the ChannelAnalysis and ChannelVisualization components, completing the system as specified. With Sprint 1
+and Sprint 2 having already established the design, UML structure, core functionality, and early testing foundation, this sprint
+focused on finishing all required features and preparing the project for final delivery. The remaining logic for both ChannelAnalysis
+and ChannelVisualization was completed, ensuring that channel allocation, formatting, and conflict handling behaved exactly as defined
+in the specification. JUnit testing was expanded to fully cover both classes, including edge cases and channel conflict scenarios.
+JavaDoc documentation was finished, and HTML output was generated for the entire package. UML Class and Sequence diagrams were updated
+one final time to reflect the completed implementation. All feedback from Sprint 2 was addressed, and necessary updates were implemented.
+At the end of this sprint, the codebase reached its final state—fully functional, tested, and documented.
+
+# Sprint 3 – High-Level Plans
+
+- Finalize ChannelAnalysis and ChannelVisualization functionality
+
+- Complete logic for channel allocation, formatting, and conflict detection
+
+- Finish implementation of all helper/internal methods introduced in prior sprints
+
+- Expand JUnit testing to fully cover both classes (including edge and conflict cases)
+
+- Validate output format against expected .ch visualization requirements
+
+- Complete JavaDoc comments for all classes and generate final HTML documentation
+
+- Update UML Class and Sequence diagrams to reflect final implementation and runtime flow
+
+- Address remaining feedback from Sprint 2 and resolve outstanding issues
+
+- Ensure final code is clean, consistent with the style guide, and fully operational
+
+- Prepare repository for final submission, fully tested and documented
+
 # Sprint3 Completion Status  
 	
 	- Correct Sprint2 code: Completed
@@ -110,15 +133,17 @@ from Sprint 2 will be attended to and resulting updates/additions will be made. 
 
 # Sprint2-Nov 21
 # Readme High Level Overview 
-Made Sprint2 branch, where we will be primarily working ChannelVisualization. Our goal is to mimic
-most of what ProgramVisualization is doing, and use it as a skeleton to create ChannelVisualization and for it to be 
-implemented when -ca parameter is utilized. This sprint will be accompanied with updates to our UML class diagrams
-and sequence diagrams. All code that will be written for channelVisualization will have extensive java doc
-comments to explain implementation and each method will be supplied with Junit tests that show possible use/edge cases.
-A Documentation powerpoint will be created to discuss things in more detail, located in the "Design" folder.
-The JUnit file in which we will be conducting all JUnit tests is named "ChannelVisualizationTest.java" will be in 
-the "Test" folder. 
-
+Sprint 2 was focused on advancing the visualization component and establishing the foundation
+required for full channel analysis in Sprint 3. During this sprint, the ChannelVisualization
+class was implemented to a functional state, allowing output to be generated and displayed using
+both the -d and -gui runtime options. Core method structures were developed, and helper methods were
+introduced and documented. Both UML Class and Sequence Diagrams were updated to reflect the new methods
+and the evolving program flow. JUnit tests were written to validate visualization behavior and ensure early
+correctness during development. JavaDoc comments were expanded and HTML pages regenerated to keep documentation
+accurate and accessible. In addition, a progress update and overview as well as a future task breakdown were added 
+to the README and documentation powerpoint, outlining responsibilities and work remaining for the final sprint.
+By the end of Sprint 2, ChannelVisualization pipeline was operational, documented, and ready for integration with
+what will be completed ChannelAnalysis logic in Sprint 3.
 # Sprint2 Completion Status  
 	
 	- channelVisualization code: Complete
