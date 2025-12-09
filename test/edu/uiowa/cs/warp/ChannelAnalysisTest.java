@@ -145,7 +145,8 @@ class ChannelAnalysisTest {
 	
 	/**Directly setting conflictExists to a value and seeing if the method
 	 * can get it correctly. To show isChannelConflict doesn't return hard coded
-	 * answer.
+	 * answer. Also decided to do it this way to avoid reusing other methods from
+	 * the same class effectively testing multiple things at the same time.
 	 */
 	@Test
 	void test1_isChannelConflict_withTrue() {

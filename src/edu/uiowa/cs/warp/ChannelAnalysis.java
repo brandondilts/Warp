@@ -99,7 +99,7 @@ public class ChannelAnalysis {
 				  String coordinator=parameter.getCoordinator();
 				  String channel=parameter.getChannel();
 				  String flow=parameter.getFlow();
-				  String listener =parameter.getListener();
+				 
 				  
 				  
 				  /**If the name (basically the command) is pull/push, then make the string that contains
@@ -108,17 +108,24 @@ public class ChannelAnalysis {
 				  if (("pull".equals(name)) || ("push".equals(name))) {
 					  String starterAnalysisCell= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
 					  
+					  /**Grab what is already in ca table, if depending on whats there, set the value in 
+					   * different ways: 1) if null, 2) if same coordinator, 3) or coordinator not shown yet
+					   * ie a conflict*/
+					  String finalTableCell=finalTable.get(Integer.valueOf(channel), row);
+					  
+					  //Possibilty 1:
 					  /**If finalTable entry is null i.e. nothing has been placed yet, then 
 					   * put the newly made string there.*/
-					  if (finalTable.get(Integer.valueOf(channel), row) ==null) {
+					  if (finalTableCell ==null) {
 						  
 						  finalTable.set(Integer.valueOf(channel), row, starterAnalysisCell);
 						  
+					  //Possibilty 2:
+					  /**If not null, AND the coordinator is the same for this instruction, then 
+					   * append it on following a comma ", ".
+					   */
+					  } else if (finalTableCell.contains("[" + coordinator + "]")){
 						  
-						/**If not null, then there's an instruction already placed there i.e. a conflict.
-						 * So instead append it and set conflict flag to true.
-						 */
-					  } else {
 						  /**Grab whats there already.*/
 						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);
 						  
@@ -132,24 +139,38 @@ public class ChannelAnalysis {
 						  
 						  finalTable.set(Integer.valueOf(channel), row, cellPostAppend);
 						  
+					  //Possibilty 3:
+					  /**Finally if we get here then the entry in the final table is NOT null and does NOT 
+					   * contain "[coordinator]", there for is an instruction from a coordinator while there 
+					   * is already an instruction from a  differing coordinator i.e. a conflict. So add it on 
+					   * following a semi colon "; "
+					   * 
+					   */
+					  } else if ((finalTableCell.contains("[" + coordinator + "]")) == false){
+						  /**Grab whats there already.*/
+						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);
+						  
+						  /**Make the appended part, which will be the whole thing again, including its
+						   * coordinator.
+						   */
+						  String appendedPart= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
+						  
+						  /**Add them together, with correct formatting then set the table entry*/ 
+						  String cellPostAppend=firstPartOfCell +"; " +appendedPart;
+						  
+						  finalTable.set(Integer.valueOf(channel), row, cellPostAppend);
+						  
 						  /**Remember to set conflict to true*/
 						  conflictExists = true;
+						  
 					  }
-					  
-					  
 					/**If the instruction in tht cell is "sleep" or "wait", then skip it. */  
 				  } else {
 					  continue;
 				  }
-				  
-				  
 			  }
-
 		  }
-		  
 	  }
-	  
-	  
 	  /**Return the final answer back to the constructor. */
 	  return finalTable;
   }
@@ -181,4 +202,5 @@ public class ChannelAnalysis {
 	  return finalTable;
 	  
      }
+  
 }
