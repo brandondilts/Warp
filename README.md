@@ -111,7 +111,9 @@ At the end of this sprint, the codebase reached its final state—fully function
 	Brandon Dilts
 	- Updated the UML Sequence and Class Diagrams
 	- Wrote code for ChannelAnalysis
-	- Wrote JUnit test 1-4 for buildChannelAnalysisTable, test 1&2 for isChannelConflict
+	- Wrote all JUnit tests in ChannelAnalysisTest except for getChannelAnalysisTable
+	- Updated channelVisualization to have createFooter() method and made tests for it
+	- Broke up ChannelVisualizationTest's createVisualizationData() to multiple smaller tests.
 	- Made java doc for everything above. 
 	
 	Connor Pospisil
