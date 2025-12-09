@@ -477,6 +477,16 @@ deactivate ChannelVisualization
 deactivate Visualization
 Visualization->Visualization: fileContent.addAll(createFooter());
 
+activate Visualization
+Visualization->ChannelVisualization:createFooter()
+activate ChannelVisualization
+ChannelVisualization-->Visualization:return footer
+deactivate ChannelVisualization
+
+deactivate Visualization
+
+
+
 deactivate Visualization
 
 Visualization->Description: fileContent.toString()

@@ -22,6 +22,10 @@ public class ChannelVisualization extends Visualization {
   /**Table that will be referenced from ChannelAnalysis to fill channelVisualization data later. */
   private ChannelAnalysis ca;
 
+  /**
+   * Determines if the deadlines for all flows are met
+   */
+  private Boolean deadlinesMet;
   
   
   //Added the following below
@@ -40,7 +44,7 @@ public class ChannelVisualization extends Visualization {
     super(warp, SOURCE_SUFFIX);
     this.warp = warp;
     this.ca = warp.getChannelAnalysis();
-    
+    this.deadlinesMet = warp.deadlinesMet();
     
     //added
     this.warpOptions = warp.getOptions();
@@ -214,6 +218,26 @@ public class ChannelVisualization extends Visualization {
   }
   
   
+  /**
+   * Creates a footer for the Visualization.
+   * States whether or not all flows meet their deadlines. Taken directly
+   * from ProgramVisualization and didn't feel it needed to be changed.
+   * 
+   * @return footer, description that states if flows met their deadlines.
+   */
+  @Override
+  protected Description createFooter() {
+    Description footer = new Description();
+    String deadlineMsg = null;
+
+    if (deadlinesMet) {
+      deadlineMsg = "All flows meet their deadlines\n";
+    } else {
+      deadlineMsg = "WARNING: NOT all flows meet their deadlines. See deadline analysis report.\n";
+    }
+    footer.add(String.format("// %s", deadlineMsg));
+    return footer;
+  }
   
   
   

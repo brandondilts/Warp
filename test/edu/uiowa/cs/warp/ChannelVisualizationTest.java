@@ -193,11 +193,12 @@ class ChannelVisualizationTest {
 	 */
 	@Test
 	void test1_createColumnHeader_lengthTimeSlotsPlusOne() {
-        // Get hyper period from the real system so we don't hard-code any numbers
+        // Get timeslots from the real system so we don't hard-code any numbers
         // Length should be timeSlots + 1 (first col = label, rest = time slots)
         assertEquals(timeSlotHelper() + 1, columnHeaderHelper().length,
             "Column header length should be timeSlots + 1");
 	}
+	
 	
 	/**
 	 * Verifies that the first column header label is {@code "Channel/Time Slot"}.
@@ -230,10 +231,10 @@ class ChannelVisualizationTest {
 	 */
 	@Test
 	void test4_createColumnHeader_checkingLastPreviousTestWithNewInput() {
-		//Set new Channel Visualization with StressTest4.txt instead of ExampleX.txt
+		/**Set new Channel Visualization with StressTest4.txt instead of ExampleX.txt*/
 		myChannelVisualization= channelVisualizationMaker("StressTest4.txt");
 		
-        // Remaining column headers should be "0", "1", ..., timeSlots - 1
+        /** Remaining column headers should be "0", "1", ..., timeSlots - 1*/
         for (int i = 0; i < timeSlotHelper(); i++) {
             assertEquals(String.valueOf(i), columnHeaderHelper()[i + 1],
                 "Header at index " + (i + 1) + " should be time slot " + i);
@@ -244,13 +245,9 @@ class ChannelVisualizationTest {
 	
 	
 	/**
-	 * Verifies that {@link ChannelVisualization#createVisualizationData()}:
-     * <ul>
-     *   <li>Creates one row per channel.</li>
-     *   <li>Creates {@code timeSlots + 1} columns (first column is channel index).</li>
-     *   <li>Labels the first column with channel indices.</li>
-     *   <li>Initializes all time-slot cells to {@code "-"}.</li>
-     * </ul>
+	 * Verifies that {@link ChannelVisualization#createVisualizationData()} maps correctly
+	 * to the table created in ChannelAnalysis. Doesn't necessarily check the "data", just that
+	 * it's in the correct place. Checks through one row.
 	 */
 	@Test
 	void test1_createVisualizationData() {
@@ -260,22 +257,6 @@ class ChannelVisualizationTest {
         /**Was hyperperiod, changed to correct total timeslots */
         int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
 
-        // Rows: one per channel
-        assertEquals(numChannels, data.length,
-            "Number of rows should equal number of channels");
-
-        // Columns: timeslots + 1 (first column is channel index)
-        assertTrue(data.length > 0, "There should be at least one row of data");
-        
-        //hyperPeriod changed to timeSlots
-        assertEquals(timeSlots + 1, data[0].length,
-            "Number of columns should be timeslots + 1");
-
-        // First column in each row should be the channel index "0", "1", ...
-        for (int row = 0; row < numChannels; row++) {
-            assertEquals(String.valueOf(row), data[row][0],
-                "First column of row " + row + " should be the channel index");
-        }
 
         /** Want it to go through and compare a single row to make sure it has the correct cells/entries 
          * copied over from channel analysis table in the correct place, not so much what those values are.
@@ -317,6 +298,117 @@ class ChannelVisualizationTest {
 	
 	
 	
+	
+	
+	/**Checks to see if the correct amount of rows are present, which corresponds to channels.
+	 * 
+	 */
+	@Test
+	void test2a_createVisualizationData_correctNumberOfRows() {
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+        /** Rows: one per channel*/
+        assertEquals(numChannels, data.length, "Number of rows should equal number of channels");
+	
+	}
+	
+	/**Checks to see if the correct amount of rows are present, which corresponds to channels.
+	 * 
+	 */
+	@Test
+	void test2b_createVisualizationData_correctNumRowsWithDifferentInput() {
+		/**Set new input file to Example1a.txt using helper method*/
+		myChannelVisualization= channelVisualizationMaker("Example1a.txt");
+		
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+        /** Rows: one per channel*/
+        assertEquals(numChannels, data.length, "Checking numRows with Example1a.txt");
+	
+	}
+	
+	
+	/**Checks to see if there is at least a single column, because even if theres 0 timeslots, there
+	 * should be a column for channel numbers.
+	 * 
+	 */
+	@Test
+	void test3_createVisualizationData_atLeastOneColumn() {
+		String[][] data = myChannelVisualization.createVisualizationData();
+        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
+
+        /** Columns: timeslots + 1 (first column is channel index)*/
+        assertTrue(data.length > 0, "There should be at least one row of data");	
+	
+	}
+	
+	/**See if there is the correct number of columns in general.
+	 * 
+	 */
+	@Test
+	void test4_createVisualizationData_correctNumberOfColumns() {
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+        /**Was hyperperiod, changed to correct total timeslots */
+        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
+        
+        /**Correct number of columns*/
+        assertEquals(timeSlots + 1, data[0].length,
+            "Number of columns should be timeslots + 1");
+
+	}
+	
+	
+	/**See if there is the correct number of columns with a new input to show its not hard coded
+	 * to ExampleX.
+	 * 
+	 */
+	@Test
+	void test4a_createVisualizationData_correctNumColumnsWithDifferentInput() {
+		/**Set new input file to Example1a.txt using helper method*/
+		myChannelVisualization= channelVisualizationMaker("Example1a.txt");
+		
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+        /**Was hyperperiod, changed to correct total timeslots */
+        int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
+        
+        /**Correct number of columns*/
+        assertEquals(timeSlots + 1, data[0].length,
+            "Showing number of columns when input set to Example1a");
+
+	}
+	
+	
+	
+	
+	/**See if the start of each column is represented by it's correct timeslot that it's
+	 * representing.
+	 */
+	@Test
+	void test5_createVisualizationData_startOfEachColumnShouldBeTimeslot() {
+		String[][] data = myChannelVisualization.createVisualizationData();
+
+        int numChannels = myWarpSystem.getNumChannels();
+
+        /** First column in each row should be the channel index "0", "1", ... */
+        for (int row = 0; row < numChannels; row++) {
+            assertEquals(String.valueOf(row), data[row][0],
+                "First column of row " + row + " should be the channel index");
+        }
+	
+	}
+	
+	
+	
+	
+	
+	
+	
 //Tests for createTitle
 	
 	/**
@@ -346,8 +438,8 @@ class ChannelVisualizationTest {
 		
 		String actualTitle= myChannelVisualization.createTitle();
 		
-		//Original source code is set to "Example.txt" by default in Options
-		//" private static final String DEFAULT_INPUT_FILE = "Example.txt"; "
+		/**Original source code is set to "Example.txt" by default in Options
+		" private static final String DEFAULT_INPUT_FILE = "Example.txt"; "*/
 		String expectedTitle= "Channel Analysis for graph Example\n";
 
 		assertEquals(expectedTitle,actualTitle,"Grabbing title string when there's no input file");
@@ -361,7 +453,7 @@ class ChannelVisualizationTest {
 	@Test
 	void test3_createTitle_differentInputFile() {
 		
-		//set new input file to Example1a.txt using helper method
+		/**Set new input file to Example1a.txt using helper method*/
 		myChannelVisualization= channelVisualizationMaker("Example1a.txt");
 		
 		String actualTitle= myChannelVisualization.createTitle();
@@ -372,13 +464,23 @@ class ChannelVisualizationTest {
 		
 	}
 	
+//Footer test
+	
+	/**Test if given an input, will the method createFooter generate the correct output.
+	 * This is also with the knowledge that we have not fixed the option bug in our code.
+	 * 
+	 */
+	@Test
+	void test1_createFooter_withFileThatHasDeadLinesNotMet() {
+		Description footer =myChannelVisualization.createFooter();
+		Description expectedAnswer= new Description("// WARNING: NOT all flows meet their deadlines. "
+																+ "See deadline analysis report.\n");
+		
+		assertEquals(expectedAnswer,footer,"Couldn't generate correct footer information");
+	}
 	
 	
 	
-	
-	
-	
-
 	//Helper Methods
 	/**
 	 * Helper that calls {@link ChannelVisualization#createHeader()}
