@@ -9,6 +9,8 @@ JavaDoc documentation was finished, and HTML output was generated for the entire
 one final time to reflect the completed implementation. All feedback from Sprint 2 was addressed, and necessary updates were implemented.
 At the end of this sprint, the codebase reached its final state—fully functional, tested, and documented.
 
+gjkl;jh 
+
 # Sprint 3 – High-Level Plans
 
 - Finalize ChannelAnalysis and ChannelVisualization functionality
