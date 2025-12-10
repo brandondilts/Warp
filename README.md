@@ -246,59 +246,59 @@ what will be completed ChannelAnalysis logic in Sprint 3.
 
 # Our current plans for Sprint3
 
-Finalize Documentation (README & Presentation) - (Connor)
+### Finalize Documentation (README & Presentation) - (Connor)
 	A Sprint 3 README will be added to the project and our powerpoint will be updated with new Sprint 3 information.
 	​
 
-Write and Finalize all JavaDoc comments  - (Connor/Sean/Brandon)
+### Write and Finalize all JavaDoc comments  - (Connor/Sean/Brandon)
 
-	​	Javadoc comments and files will be written and made for the following in Sprint 3:
-			- All code in new ChannelAnalysis:
-				Code primarily in the form of a method buildChannelAnalysis() and other existing methods
-				  isChannelConflict() and getChannelAnalysisTable().
-				  
-			- All code in the new test file for ChannelAnalysis
-				- Refering to all of the tests for buildChannelAnalysis(), isChannelConflict(), and getChannelAnalysisTable()
+	​Javadoc comments and files will be written and made for the following in Sprint 3:
+		- All code in new ChannelAnalysis:
+			Code primarily in the form of a method buildChannelAnalysis() and other existing methods
+			  isChannelConflict() and getChannelAnalysisTable().
+			  
+		- All code in the new test file for ChannelAnalysis				
+			- Refering to all of the tests for buildChannelAnalysis(), isChannelConflict(), and getChannelAnalysisTable()
 	
-			- All updates made to ChannelVisualization
+		- All updates made to ChannelVisualization
 			
-			- All updates made to ChannelVisualizationTest
+		- All updates made to ChannelVisualizationTest
 		
 
-Update and Finalize UML (Sequence/Class) Diagrams - (Brandon)
+### Update and Finalize UML (Sequence/Class) Diagrams - (Brandon)
 
     Relevent Class Diagrams (ChannelAnalysis) will be created and uploaded:
 		-New changes to ChannelAnalysis will be reflected with updates to the class Diagram
 ​
 	This will be done largely by Brandon
 
-Write and Finalize code for ChannelAnalysis - (Brandon/Sean/Connor)
+### Write and Finalize code for ChannelAnalysis - (Brandon/Sean/Connor)
 
 	Code will be written to get ChannelAnalysis functionality. This will consist of a new primary method buildChannelAnalysisTable,
     and may also feature some changes to the methods isChannelConflict and getChannelAnalysisTable if we consider it needed. 
     
     This will be collaborative 
 
-Add/Finalize JUnit Tests (ChannelVisualization) - (Brandon) 
+### Add/Finalize JUnit Tests (ChannelVisualization) - (Brandon) 
 
 	- New tests for ChannelVisualization will continue to be added to in our test file or existing ones will simply be updated
 	  as needed to responed to new ideas and or feedback.
 	  
 	  This will largely be done by Brandon. ​
 
-Write/Finalize JUnit Tests (ChannelAnalysis) - (Brandon/Sean)
+### Write/Finalize JUnit Tests (ChannelAnalysis) - (Brandon/Sean)
 
 	JUnit test file will be created for ChannelAnalysis, containing all tests for the methods buildChannelAnalysis(),
 	isChannelConflict(), and getChannelAnalysisTable(). ​
 
-Regression Testing – (Brandon/Connor)
+### Regression Testing – (Brandon/Connor)
 
 	Once the code is all finalized, regression tests will be run with multiple example files such as exampleX, 
 	StessTest4, ect to ensure entire codebase still works as intened.
 	
 	This will be done by both Brandon and Connor​
 
-Ensure Code Correctness and Following of All Requirements - (Dallas)
+### Ensure Code Correctness and Following of All Requirements - (Dallas)
 	Requirements will be double checked and verification will be attempted
 	
 	This will be done mostly by Dallas
