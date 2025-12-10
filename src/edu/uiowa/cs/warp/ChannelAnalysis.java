@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import edu.uiowa.cs.warp.WarpDSL.InstructionParameters;
 
 /**
- * Performs a channel analysis of the WARP program.  (Delete)
+ * Performs a channel analysis of the WARP program. 
  * <p>
  * 
  * CS2820 Fall 2025 Project: Implement this class to analyze the use of
@@ -27,7 +27,7 @@ public class ChannelAnalysis {
   /**
    * Determines if a conflict exists. Also made public for testing conflictExists getter.
    */
-  public Boolean conflictExists;
+  public Boolean conflictExists;  //(Delete)
 
   
   //added stuff Sprint3
