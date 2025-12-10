@@ -32,7 +32,9 @@ At the end of this sprint, the codebase reached its final state—fully function
 
 # Sprint3 Completion Status  
 	
-	- Correct Sprint2 code: Completed
+	- Correction of Sprint2 ChannelVisualization: Completed
+	
+	- Correction of Sprint2 ChannelVisualizationTest: Completed
 	
 	- channelAnalysis code: Completed
 	
@@ -94,7 +96,15 @@ At the end of this sprint, the codebase reached its final state—fully function
 		- isChannelConflict()
 		- getChannelAnalysisTable()
 		
-
+	General Testing Criteria: 
+		- Verify correct row count for input files
+		- Verify correct column count for input files
+		- Check accurate cell formatting in edge positions
+		- Ensure table supports unusual flow and node names
+		- Detect conflicts when present
+		- Confirm no conflicts when input has none
+		- Validate isChannelConflict returns true/false correctly
+		- Confirm table retrieval method works
 
 # Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
 	Javadoc comments have been added to the modified ChannelAnalysis as well as the created JUnit 
@@ -264,6 +274,7 @@ what will be completed ChannelAnalysis logic in Sprint 3.
 			
 		- All updates made to ChannelVisualizationTest
 		
+	This will be done collaboratively 
 
 ### Update and Finalize UML (Sequence/Class) Diagrams - (Brandon)
 
@@ -275,7 +286,8 @@ what will be completed ChannelAnalysis logic in Sprint 3.
 ### Write and Finalize code for ChannelAnalysis - (Brandon/Sean/Connor)
 
 	Code will be written to get ChannelAnalysis functionality. This will consist of a new primary method buildChannelAnalysisTable,
-    and may also feature some changes to the methods isChannelConflict and getChannelAnalysisTable if we consider it needed. 
+    and may also feature some changes to the methods isChannelConflict and getChannelAnalysisTable if we consider it needed.
+    	- Brandon will take charge in buildChannelAnalysisTable, Sean and Connor will overlook and debug if needed.  
     
     This will be collaborative 
 
@@ -289,7 +301,15 @@ what will be completed ChannelAnalysis logic in Sprint 3.
 ### Write/Finalize JUnit Tests (ChannelAnalysis) - (Brandon/Sean)
 
 	JUnit test file will be created for ChannelAnalysis, containing all tests for the methods buildChannelAnalysis(),
-	isChannelConflict(), and getChannelAnalysisTable(). ​
+	isChannelConflict(), and getChannelAnalysisTable(). 
+	
+	Testing Criteria:
+		- Table must match ChannelAnalysis output
+		- Conflicts must be detected and handled
+		- GUI must render without errors
+		- Table must be built correctly (Same format)
+
+	Testing will be done by Brandon and Sean, reviewed by Connor​
 
 ### Regression Testing – (Brandon/Connor)
 
