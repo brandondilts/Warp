@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import edu.uiowa.cs.warp.WarpDSL.InstructionParameters;
 
 /**
- * Performs a channel analysis of the WARP program.
+ * Performs a channel analysis of the WARP program.  (Delete)
  * <p>
  * 
  * CS2820 Fall 2025 Project: Implement this class to analyze the use of
