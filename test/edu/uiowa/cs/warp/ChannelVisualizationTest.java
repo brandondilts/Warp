@@ -12,8 +12,14 @@ import org.junit.jupiter.api.Timeout;
 import java.util.concurrent.TimeUnit;
 
 
-
-//Universal timeout for all tests (6 seconds)
+/**
+ * Tests for the ChannelVisualization class, which is responsible for
+ * assembling and displaying the channel analysis table in a GUI.
+ * This class verifies the correctness of the visualization's header, column headers,
+ * data array structure, footer, and the display method itself.
+ * 
+ * Universal timeout for all tests (6 seconds)
+ */
 @Timeout(value= 6000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
@@ -30,8 +36,10 @@ class ChannelVisualizationTest {
 
 	
 
-	/**Set up that runs before each test, using ExampleX.txt by default.
-	 * @throws java.lang.Exception
+	/**
+	 * Set up that runs before each test execution, using "ExampleX.txt" by default.
+	 * @throws java.lang.Exception if any initialization step, such as reading the input file,
+	 * encounters an error.
 	 */
 	@BeforeEach
 	void setUp() throws Exception {
@@ -171,6 +179,19 @@ class ChannelVisualizationTest {
         			"Header should include the numFaults from Options");
 	}
 	
+	/**
+     * Verifies that multiple calls to ChannelVisualization's createHeader() returns
+     * exactly the same content, ensuring the internal state used to generate the header is stable.
+     */
+    @Test
+    void test7_CreateHeaderImmutability() {
+        Description header1 = myChannelVisualization.createHeader();
+        Description header2 = myChannelVisualization.createHeader();
+
+        assertEquals(header1.toString(), header2.toString(),
+                "Multiple calls to createHeader() should return consistent content.");
+    }
+	
 	
 	
 	/**
@@ -226,8 +247,34 @@ class ChannelVisualizationTest {
                 "Header at index " + (i + 1) + " should be time slot " + i);
         }
 	}
-
 	
+	/**
+     * Verifies the immutability of the array returned by ChannelVisualization's createColumnHeader().
+     * Modifying the returned array should not change the result of subsequent calls.
+     */
+    @Test
+    void test5_ColumnHeaderImmutability() {
+        String[] header1 = myChannelVisualization.createColumnHeader();
+        
+        // Ensure the array is long enough to modify.
+        if (header1.length > 0) {
+            String original = header1[0];
+            
+            // Attempt to modify the returned array.
+            header1[0] = "MODIFIED_TEST_VALUE"; 
+
+            // Get the header again. It should be the original, unmodified value.
+            String[] header2 = myChannelVisualization.createColumnHeader(); 
+            
+            assertEquals(original, header2[0],
+                "Modifying the returned column header array should not affect the internal state or subsequent returns.");
+            
+            // Also ensure the lengths remain consistent.
+            assertEquals(header1.length, header2.length, 
+                "Repeated calls should return arrays of the same length.");
+        }
+    }
+
 	
 	
 	/**
@@ -388,7 +435,35 @@ class ChannelVisualizationTest {
 	}
 	
 	
+	//I'm not sure what to do with this, it seems to find an error
 	
+	
+	/**
+     * Verifies the immutability of the 2D array returned by ChannelVisualization's createVisualizationData().
+     * Modifying a cell in the returned array must not affect the result of subsequent calls.
+     */
+    @Test
+    void test6_VisualizationDataImmutability() {
+        String[][] DATA_1 = myChannelVisualization.createVisualizationData();
+        String[][] DATA_2 = myChannelVisualization.createVisualizationData();
+        
+        assertEquals(DATA_1.length, DATA_2.length,
+        		"The height should be the same for these two calls");
+        
+        // Ensure the matrix is large enough to modify a cell.
+        if (DATA_1.length > 0 && DATA_1[0].length > 0) {
+            String originalValue = DATA_1[0][0];
+            
+            // Attempt to modify a cell in the returned matrix.
+            DATA_1[0][0] = "TEST_MODIFIED"; 
+
+            // Get the data again. The cell should hold the original value.
+            String[][] DATA_3 = myChannelVisualization.createVisualizationData();
+            
+            assertEquals(originalValue, DATA_3[0][0],
+                "Modifying the returned visualization data matrix should not expose internal state or have an affect.");
+        }
+    }
 	
 	
 	
@@ -474,6 +549,19 @@ class ChannelVisualizationTest {
 		
 		assertEquals(expectedAnswer,footer,"Couldn't generate correct footer information");
 	}
+	
+	/**
+     * Verifies that multiple calls to ChannelVisualization's createFooter() returns
+     * exactly the same content, ensuring the internal state used to generate the footer is stable.
+     */
+    @Test
+    void test3_CreateFooterImmutability() {
+        Description footer1 = myChannelVisualization.createFooter();
+        Description footer2 = myChannelVisualization.createFooter();
+
+        assertEquals(footer1.toString(), footer2.toString(),
+                "Multiple calls to createFooter() should return consistent content.");
+    }
 	
 	
 	//Helper Methods

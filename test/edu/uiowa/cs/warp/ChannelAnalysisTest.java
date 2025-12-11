@@ -12,8 +12,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 
-//Universal timeout for all tests (6 seconds) (Delete)
-
+/**
+ * Tests for the ChannelAnalysis class, focusing on its ability to correctly
+ * build the channel analysis table, detect channel conflicts, and retrieve the
+ * resulting table.
+ * 
+ * A universal timeout is applied to all tests to ensure they complete within a reasonable time limit.
+ */
 @Timeout(value= 6000, unit = TimeUnit.MILLISECONDS)
 class ChannelAnalysisTest {
 	/**Options that we'll pass our input to  */
@@ -29,7 +34,8 @@ class ChannelAnalysisTest {
 	/**Set up before each test. Essentially creating a Channel Analysis 
 	 * with input of ExampleX. 
 	 * 
-	 * @throws java.lang.Exception
+	 * @throws java.lang.Exception if any initialization step, such as reading the input file,
+	 * encounters an error
 	 */
 	@BeforeEach
 	void setUp() throws Exception {
@@ -298,7 +304,14 @@ class ChannelAnalysisTest {
 	
 //Helpers
 	
-	//For making the finalTable specifically for build
+	/**
+	 * A helper method to create and return the ProgramSchedule that results 
+	 * from calling ChannelAnalysis's buildChannelAnalysisTable() method with the
+	 * program schedule as its parameter.
+	 * 
+	 * @param myWarpSystem initialized containing the base program schedule.
+	 * @return A ProgramSchedule object representing the constructed channel analysis table.
+	 */
 	private ProgramSchedule tableMaker(WarpSystem myWarpSystem) {
 		/**Grab programSchedule from warpSystem to make table with buildAnalysisTable.*/
 		ProgramSchedule programSchedule = myWarpSystem.getProgram().getSchedule();
