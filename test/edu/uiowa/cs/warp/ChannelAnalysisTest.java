@@ -184,8 +184,8 @@ class ChannelAnalysisTest {
 		
 		Boolean conflictAnswer=myChannelAnalysis.conflictExists;
 		
-		/**Example2 has TONS of conlficts so after running buildChannelAnalysisTable 
-		 * (which is done implictily in ChannelAnalysis' constructor, and we aren't interacting
+		/**Example2 has TONS of conflicts so after running buildChannelAnalysisTable 
+		 * (which is done implicitly in ChannelAnalysis' constructor, and we aren't interacting
 		 * directly with the table so we can ignore it), conflictAnswer should be true*/
 		assertEquals(true,conflictAnswer,"buildChannelAnalysisTable didn't set conflictExists correctly to true");
 	}
@@ -245,9 +245,39 @@ class ChannelAnalysisTest {
 	
 	
 //getChannelAnalysisTable tests
+	
+	/**
+	 * Following tests show that getChannelAnalysisTable() isn't hard coded. The ProgramSchedule
+	 * "finalTable" is made public in ChannelAnalysis.java so we can set it directly then test the
+	 * given method. This is similar to isChannelConflict's test, done so we don't test 
+	 * buildChannelAnalysisTable() at the same time.
+	 * 
+	 * 
+	 * Test1 checks basic functionality. 
+	 */
 	@Test
-	void test1_getChannelAnalysisTable() {
-		fail("Not yet implemented");
+	void test1_getChannelAnalysisTable_basicGetTable() {
+		/**Create arbitrary table with a random cell to see if it returns same value.*/
+		ProgramSchedule expectedTable=new ProgramSchedule(2,2);
+		expectedTable.set(0, 0, "Must be this answer");
+		myChannelAnalysis.finalTable= expectedTable;
+		
+		/**Get the table and its value at entry (0,0) */
+		ProgramSchedule returnTable=myChannelAnalysis.getChannelAnalysisTable();
+		String answer=returnTable.get(0, 0);
+		assertEquals("Must be this answer",answer, "Couldn't return correct table after being set");
+	}
+	
+	@Test
+	void test2_getChannelAnalysisTable_ableToGetNull() {
+		/**Create a table that is null and see if getChannelAnalysisTable() can return it
+		 * without issues*/
+		ProgramSchedule expectedTable= null;
+		myChannelAnalysis.finalTable= expectedTable;
+		
+		ProgramSchedule returnTable=myChannelAnalysis.getChannelAnalysisTable();
+		
+		assertNull(returnTable,"Couldn't return table that is considered null");
 	}
 
 	

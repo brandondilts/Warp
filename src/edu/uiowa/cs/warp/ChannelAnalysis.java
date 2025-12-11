@@ -27,14 +27,14 @@ public class ChannelAnalysis {
   /**
    * Determines if a conflict exists. Also made public for testing conflictExists getter.
    */
-  public Boolean conflictExists;  //(Delete)
+  public Boolean conflictExists; 
 
   
-  //added stuff Sprint3
   /**
-   * This is where we'll will build the cells of visualization, from programTable. 
+   * This is where we'll will build the cells of visualization, from programTable. Also
+   * made public in order to test getChannelAnalysisTable() in ChannelAnalysisTest file.
    */
-  private ProgramSchedule finalTable;
+  public ProgramSchedule finalTable;
   
   
   /**
@@ -48,7 +48,7 @@ public class ChannelAnalysis {
     conflictExists = false;
     
     
-    //added stuff Sprint3
+    
     /**Build the table that will be copied over to visualization.*/
     finalTable= buildChannelAnalysisTable(programTable);
     
@@ -59,12 +59,12 @@ public class ChannelAnalysis {
    * denoting what they stand for which is channel/timeslot in this case respectively). Should be private but is public for 
    * sake of testing.
    * 
-   * @param programTable, this is warp's base program schedule used to mkae the finalTable
-   * @return finalTable, ProgramSchedule that has the data that will be utilzied in the main chunk of ChannekVisualization's
+   * @param programTable, this is warp's base program schedule used to make the finalTable
+   * @return finalTable, ProgramSchedule that has the data that will be utilized in the main chunk of ChannekVisualization's
    * table
    */
   public ProgramSchedule buildChannelAnalysisTable(ProgramSchedule programTable) {
-	  /**grab number of channels and timeslots to iterate with later*/
+	  /**Grab number of channels and timeslots to iterate with later*/
 	  int numTimeSlots = programTable.getNumRows();  
 	  int numChannels  = program.getNumChannels();   
 
@@ -78,7 +78,7 @@ public class ChannelAnalysis {
 	  /**Make dsl to parse strings*/
 	  WarpDSL dsl =new WarpDSL();
 	  
-	  /**Loop through each cell of programTable first by rows then column and grab whats in that cell. */
+	  /**Loop through each cell of programTable first by rows then column and grab what's in that cell. */
 	  for (int row=0;row < numTimeSlots;row++) {
 		  for (int column=0;column<numNodes;column++) {
 			  String cell = programTable.get(row, column);
@@ -108,25 +108,25 @@ public class ChannelAnalysis {
 				  if (("pull".equals(name)) || ("push".equals(name))) {
 					  String starterAnalysisCell= String.format("[%s]::%s:(%s:%s)", coordinator, flow, src, snk);
 					  
-					  /**Grab what is already in ca table, if depending on whats there, set the value in 
+					  /**Grab what is already in ca table, if depending on what's there, set the value in 
 					   * different ways: 1) if null, 2) if same coordinator, 3) or coordinator not shown yet
-					   * ie a conflict*/
+					   * is a conflict*/
 					  String finalTableCell=finalTable.get(Integer.valueOf(channel), row);
 					  
-					  //Possibilty 1:
+					  //Possibility 1:
 					  /**If finalTable entry is null i.e. nothing has been placed yet, then 
 					   * put the newly made string there.*/
 					  if (finalTableCell ==null) {
 						  
 						  finalTable.set(Integer.valueOf(channel), row, starterAnalysisCell);
 						  
-					  //Possibilty 2:
+					  //Possibility 2:
 					  /**If not null, AND the coordinator is the same for this instruction, then 
 					   * append it on following a comma ", ".
 					   */
 					  } else if (finalTableCell.contains("[" + coordinator + "]")){
 						  
-						  /**Grab whats there already.*/
+						  /**Grab what's there already.*/
 						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);
 						  
 						  /**Make the appended part, which is the same thing as before but without the 
@@ -139,15 +139,15 @@ public class ChannelAnalysis {
 						  
 						  finalTable.set(Integer.valueOf(channel), row, cellPostAppend);
 						  
-					  //Possibilty 3:
+					  //Possibility 3:
 					  /**Finally if we get here then the entry in the final table is NOT null and does NOT 
 					   * contain "[coordinator]", there for is an instruction from a coordinator while there 
 					   * is already an instruction from a  differing coordinator i.e. a conflict. So add it on 
-					   * following a semi colon "; "
+					   * following a semicolon "; "
 					   * 
 					   */
 					  } else if ((finalTableCell.contains("[" + coordinator + "]")) == false){
-						  /**Grab whats there already.*/
+						  /**Grab what's there already.*/
 						  String firstPartOfCell=finalTable.get(Integer.valueOf(channel), row);
 						  
 						  /**Make the appended part, which will be the whole thing again, including its
@@ -164,7 +164,7 @@ public class ChannelAnalysis {
 						  conflictExists = true;
 						  
 					  }
-					/**If the instruction in tht cell is "sleep" or "wait", then skip it. */  
+					/**If the instruction in that cell is "sleep" or "wait", then skip it. */  
 				  } else {
 					  continue;
 				  }
