@@ -9,7 +9,6 @@ JavaDoc documentation was finished, and HTML output was generated for the entire
 one final time to reflect the completed implementation. All feedback from Sprint 2 was addressed, and necessary updates were implemented.
 At the end of this sprint, the codebase reached its final state—fully functional, tested, and documented.
 
-gjkl;jh 
 
 # Sprint 3 – High-Level Plans
 
@@ -52,6 +51,21 @@ gjkl;jh
 	
 	- Documentation Powerpoint: Completed
 
+# Important Document: Powerpoint (Design Folder)
+	
+	Simple overview powerpoint originating from Sprint1, now with the additions of Sprint2 and Sprint3. It provides a overhead
+	documentation often more detailed compared to the higher level README, goes over the major completed
+	sections of this assignment, and has explanations for both of what has been added or planned.
+	
+	A Sprint3 section has be added, and it now has slides covering:
+		- Updates from what Sprint2 had
+		- The New Methods (ChannelAnalysis)
+		- Updates to the Sequence Diagram
+		- Updates to Class Diagrams
+		- Our current JUnits tests (ChannelAnalysis)
+		- Our JavaDocs
+
+
 # Important Documents: Sequence Diagram and Class Diagrams (Design Folder)
 	
 	- Sequence Diagram
@@ -71,22 +85,6 @@ gjkl;jh
 				buildChannalAnalysisTable
 				
 			2) ChannelAnalysis's interactions with the ProgramSchedule and Program
-		 
-
-# Important Document: Powerpoint (Design Folder)
-	
-	Simple overview powerpoint originating from Sprint1, now with the additions of Sprint2 and Sprint3. It provides a overhead
-	documentation often more detailed compared to the higher level README, goes over the major completed
-	sections of this assignment, and has explanations for both of what has been added or planned.
-	
-	A Sprint3 section has be added, and it now has slides covering:
-		- Updates from what Sprint2 had
-		- The New Methods (ChannelAnalysis)
-		- Updates to the Sequence Diagram
-		- Updates to Class Diagrams
-		- Our current JUnits tests (ChannelAnalysis)
-		- Our JavaDocs
-
 
 # Important Document: ChannelAnalysis JUnit file ("test" folder under cs2820-fall25)
 
@@ -98,15 +96,18 @@ gjkl;jh
 		- isChannelConflict()
 		- getChannelAnalysisTable()
 		
-	General Testing Criteria: 
-		- Verify correct row count for input files
-		- Verify correct column count for input files
-		- Check accurate cell formatting in edge positions
-		- Ensure table supports unusual flow and node names
-		- Detect conflicts when present
-		- Confirm no conflicts when input has none
-		- Validate isChannelConflict returns true/false correctly
-		- Confirm table retrieval method works
+	General Channel Analysis Testing Criteria:
+		- Dimensionality: Verify correct row and column counts for all input files.	
+		- Scaling: Ensure correct column counts for large-scale input files.
+		- Data Accuracy: Check accurate cell formatting and content in edge positions.	
+		- Input Robustness: Ensure table supports unusual flow and node names.	
+		- Conflict Detection:	
+			- Detect conflicts when present.
+			- Confirm no conflicts when input has none.	
+		- Conflict Reporting: Validate isChannelConflict returns true/false correctly.	
+		- Table Retrieval:
+			- Confirm table retrieval method works.
+			- Ensure the method returns a direct reference (not a copy) to the table.
 
 # Important Documents: JavaDoc html files (Design Folder -> Java Doc -> edu/uiowa/cs/warp)
 	Javadoc comments have been added to the modified ChannelAnalysis as well as the created JUnit 
@@ -135,10 +136,10 @@ gjkl;jh
 
 	
 	Sean Mukunza 
-	- Wrote JUnit Tests for
+	- Wrote JUnit Tests for getChannelAnalysisTable
 
 	Dallas Jackson
-	- Helped double check work.
+	- Helped double check work and following of requirements
 
 <br>
 
