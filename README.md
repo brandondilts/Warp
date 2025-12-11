@@ -127,16 +127,19 @@ At the end of this sprint, the codebase reached its final state—fully function
 	- Updated channelVisualization to have createFooter() method and made tests for it
 	- Broke up ChannelVisualizationTest's createVisualizationData() to multiple smaller tests.
 	- Made java doc for everything above. 
+	- Leader of Project Coding
 	
 	Connor Pospisil
 	- Wrote the Readme
 	- Created new Powerpoint Documentation
-	- Rechecked all Javadoc html files and comments
+	- Rechecked all Javadoc html files and comments, correcting any that were missing
+	- Wrote some more tests for ChannelVisualizationTest
 	- Leader of Project Documentation 
 
 	
 	Sean Mukunza 
 	- Wrote JUnit Tests for getChannelAnalysisTable
+	- Helped double check work and following of requirements and deliverables 
 
 	Dallas Jackson
 	- Helped double check work and following of requirements

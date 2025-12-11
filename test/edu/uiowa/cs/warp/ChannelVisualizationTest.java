@@ -383,7 +383,7 @@ class ChannelVisualizationTest {
 		String[][] data = myChannelVisualization.createVisualizationData();
 
        
-        /**Was hyperperiod, changed to correct total timeslots */
+        /** Was hyperperiod, changed to correct total timeslots */
         int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
         
         /**Correct number of columns*/
