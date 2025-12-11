@@ -13,28 +13,18 @@ import org.junit.jupiter.api.Timeout;
 
 
 //Universal timeout for all tests (6 seconds) (Delete)
-//REMEMBER TO CHANGE VALUE=BACK TO 6000, 
-@Timeout(value= 100000, unit = TimeUnit.MILLISECONDS)
-class ChannelAnalysisTest {
 
+@Timeout(value= 6000, unit = TimeUnit.MILLISECONDS)
+class ChannelAnalysisTest {
+	/**Options that we'll pass our input to  */
 	Options myOptions;
+	/**Main object that allows for warp to operate, taking in an Options */
 	WarpSystem myWarpSystem;
+	/**Object that creates the entries of the ChannelVisualization file/display.*/
 	ChannelAnalysis myChannelAnalysis;
 	
 	
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
-
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@AfterAll
-	static void tearDownAfterClass() throws Exception {
-	}
+	
 
 	/**Set up before each test. Essentially creating a Channel Analysis 
 	 * with input of ExampleX. 
@@ -50,15 +40,8 @@ class ChannelAnalysisTest {
 		
 	}
 
-	/**
-	 * @throws java.lang.Exception
-	 */
-	@AfterEach
-	void tearDown() throws Exception {
-	}
+	
 
-	
-	
 	
 //buildChannelAnalysisTable tests
 	
@@ -67,13 +50,13 @@ class ChannelAnalysisTest {
 	 */
 	@Test
 	void test1_buildChannelAnalysisTable_correctRowCount() {
-		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table*/
 		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
 		
 		int numRows= finalTable.getNumRows();
 		
-		//For exampleX it should have 16 channels
+		/**For exampleX it should have 16 channels*/
 		assertEquals(16,numRows,"Table created in channelAnalysis doesn't have correct number of rows.");
 	}
 	
@@ -82,11 +65,10 @@ class ChannelAnalysisTest {
 	 */
 	@Test
 	void test2_buildChannelAnalysisTable_correctColumnCount() {
-		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table*/	
 		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
 		int numColumns= finalTable.getNumColumns();
-		
 		
 		assertEquals(13,numColumns,"Table created in channelAnalysis doesn't have correct number of columns.");
 	}
@@ -100,7 +82,7 @@ class ChannelAnalysisTest {
 	@Test
 	void test3_buildChannelAnalysisTable_accurateBorderCellEntry() {
 		
-		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table	*/
 		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
 		
@@ -128,13 +110,13 @@ class ChannelAnalysisTest {
 		myWarpSystem=new WarpSystem(myOptions);
 		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
 		
-		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table	*/
 		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
 		
 		int numColumns= finalTable.getNumColumns();
 		
-		//For exampleX it should have 300 timeslots, example file on ICON goes from 0-299
+		/**For exampleX it should have 300 timeslots, example file on ICON goes from 0-299*/
 		assertEquals(300,numColumns,"New table created in channelAnalysis with StressTest4.txt"
 													+ "doesn't have correct number of columns.");
 	}
@@ -156,10 +138,10 @@ class ChannelAnalysisTest {
 		myWarpSystem=new WarpSystem(myOptions);
 		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
 		
-		//use helper that uses buildChannelAnalysisTable to create channel Analysis table	
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table	*/
 		ProgramSchedule finalTable=tableMaker(myWarpSystem);
 		
-		//Grab the entry
+		/**Grab the entry*/
 		String realEntry=finalTable.get(1, 0);
 		
 		/**This input is the same as Example.txt, so its result in this entry should be 
@@ -268,6 +250,9 @@ class ChannelAnalysisTest {
 		assertEquals("Must be this answer",answer, "Couldn't return correct table after being set");
 	}
 	
+	/**
+	 * Test showing that getChannelAnalysisTable can return null.
+	 */
 	@Test
 	void test2_getChannelAnalysisTable_ableToGetNull() {
 		/**Create a table that is null and see if getChannelAnalysisTable() can return it
@@ -278,6 +263,31 @@ class ChannelAnalysisTest {
 		ProgramSchedule returnTable=myChannelAnalysis.getChannelAnalysisTable();
 		
 		assertNull(returnTable,"Couldn't return table that is considered null");
+	}
+	
+	/**
+	 * Wanted to make sure if was returning our actual analysis table and not just
+	 * a copy of it.
+	 */
+	@Test
+	void test3_getChannelAnalysisTable_doesntReturnCopy() {
+		/**Create a table which will be our stand in, and put a value in it.*/
+		ProgramSchedule beforeTable=new ProgramSchedule(5,5);
+		beforeTable.set(0, 0, "Before");
+		myChannelAnalysis.finalTable= beforeTable;
+		
+		/**Then get the table, and set its value to something else*/
+		ProgramSchedule channelAnalysis1=myChannelAnalysis.getChannelAnalysisTable();
+		channelAnalysis1.set(0, 0, "After");
+		
+		/**Call getChannelAnalysisTable() again and see if it changed finalTable, not just a copy of it*/
+		ProgramSchedule channelAnalysis2=myChannelAnalysis.getChannelAnalysisTable();
+		
+		String result=channelAnalysis2.get(0, 0);
+		
+		/**See if the original table got modified or if it was just a copy.*/
+		assertEquals("After",result,"When modifying the table the method returned, it didn't change original table, meaning"
+														+ "it just returns a copy.");
 	}
 
 	
@@ -290,10 +300,10 @@ class ChannelAnalysisTest {
 	
 	//For making the finalTable specifically for build
 	private ProgramSchedule tableMaker(WarpSystem myWarpSystem) {
-		//Grab programSchedule from warpSystem to make table with buildAnalysisTable.
+		/**Grab programSchedule from warpSystem to make table with buildAnalysisTable.*/
 		ProgramSchedule programSchedule = myWarpSystem.getProgram().getSchedule();
 				
-		//Use buildChannelAnalysisTable and grab its rows
+		/**Use buildChannelAnalysisTable and grab its rows*/
 		ProgramSchedule finalTable=myChannelAnalysis.buildChannelAnalysisTable(programSchedule);
 		
 		

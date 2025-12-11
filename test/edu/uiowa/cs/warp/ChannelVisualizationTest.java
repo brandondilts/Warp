@@ -14,7 +14,6 @@ import java.util.concurrent.TimeUnit;
 
 
 //Universal timeout for all tests (6 seconds)
-//REMEMBER TO CHANGE VALUE=BACK TO 6000, 
 @Timeout(value= 6000, unit = TimeUnit.MILLISECONDS)
 class ChannelVisualizationTest {
 
@@ -98,7 +97,7 @@ class ChannelVisualizationTest {
 	@Test
 	void test3_createHeader_titleLineFromDifferentInputFile() {
 		
-		//Use helper to change input file. Reduces repitition.
+		//Use helper to change input file. Reduces repetition.
 		myChannelVisualization= channelVisualizationMaker("StressTest.txt");
 		
 		//Create the header
@@ -315,7 +314,7 @@ class ChannelVisualizationTest {
 	}
 	
 	
-	/**Checks to see if there is at least a single column, because even if theres 0 timeslots, there
+	/**Checks to see if there is at least a single column, because even if there's 0 timeslots, there
 	 * should be a column for channel numbers.
 	 * 
 	 */
@@ -433,7 +432,7 @@ class ChannelVisualizationTest {
 	
 	/**
 	 * Verifies that {@link ChannelVisualization#createTitle()} can display different
-	 * input file names and isn't just working with our main file ExmapleX.txt.
+	 * input file names and isn't just working with our main file ExampleX.txt.
 	 */
 	@Test
 	void test3_createTitle_differentInputFile() {
@@ -465,7 +464,7 @@ class ChannelVisualizationTest {
 	}
 	
 	/**Testing if footer accurately depicts if a input that meets its deadlines get represented correctly.
-	 * Example2 has conflicts but techically still meets deadline.
+	 * Example2 has conflicts but technically still meets deadline.
 	 */
 	@Test
 	void test2_createFooter_withFileThatMeetsDeadlines() {
@@ -507,7 +506,7 @@ class ChannelVisualizationTest {
      * @return the hyper period of the current program
 	 */
 	private int timeSlotHelper() {
-		/**This was updated from hyperPeriodHelper to timeSlotHelper to accomodate for design flaw in Sprint2 */
+		/**This was updated from hyperPeriodHelper to timeSlotHelper to accommodate for design flaw in Sprint2 */
 		
 		int timeSlots = myWarpSystem.getProgram().getSchedule().getNumRows();
 		
@@ -515,7 +514,7 @@ class ChannelVisualizationTest {
 		return timeSlots;
 	}
 	
-	/**Helper method to reduce repitition for setting new input files, for when we 
+	/**Helper method to reduce repetition for setting new input files, for when we 
 	 * want to test to make sure each method works on different inputs. 
 	 * 
 	 * @param input, input file you want for the system
