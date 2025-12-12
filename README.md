@@ -123,9 +123,9 @@ At the end of this sprint, the codebase reached its final state—fully function
 	Brandon Dilts
 	- Updated the UML Sequence and Class Diagrams
 	- Wrote code for ChannelAnalysis
-	- Wrote all JUnit tests in ChannelAnalysisTest except for getChannelAnalysisTable
+	- Wrote all JUnit tests in ChannelAnalysisTest
 	- Updated channelVisualization to have createFooter() method and made tests for it
-	- Broke up ChannelVisualizationTest's createVisualizationData() to multiple smaller tests.
+	- Broke up ChannelVisualizationTest's createVisualizationData() to multiple smaller tests. 
 	- Made java doc for everything above. 
 	- Leader of Project Coding
 	
@@ -138,7 +138,6 @@ At the end of this sprint, the codebase reached its final state—fully function
 
 	
 	Sean Mukunza 
-	- Wrote JUnit Tests for getChannelAnalysisTable
 	- Helped double check work and following of requirements and deliverables 
 
 	Dallas Jackson

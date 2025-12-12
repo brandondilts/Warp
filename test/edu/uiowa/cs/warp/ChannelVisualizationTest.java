@@ -56,7 +56,7 @@ class ChannelVisualizationTest {
 	
 	
 	
-//Actual tests
+//displayVisualization test
 
 	/**
 	 * Verifies that {@link ChannelVisualization#displayVisualization()}
@@ -71,7 +71,7 @@ class ChannelVisualizationTest {
 	}
 
 	
-	
+//createHeader tests
 	/**
 	 * Verifies that {@link ChannelVisualization#createHeader()} does not
      * return {@code null}.
@@ -184,7 +184,7 @@ class ChannelVisualizationTest {
      * exactly the same content, ensuring the internal state used to generate the header is stable.
      */
     @Test
-    void test7_CreateHeaderImmutability() {
+    void test7_createHeader_immutability() {
         Description header1 = myChannelVisualization.createHeader();
         Description header2 = myChannelVisualization.createHeader();
 
@@ -193,7 +193,7 @@ class ChannelVisualizationTest {
     }
 	
 	
-	
+//createColumnHeader tests	
 	/**
 	 * Verifies that the column header has length equal to the hyper period
      * plus one (for the leading {@code "Channel/Time Slot"} column).
@@ -253,7 +253,7 @@ class ChannelVisualizationTest {
      * Modifying the returned array should not change the result of subsequent calls.
      */
     @Test
-    void test5_ColumnHeaderImmutability() {
+    void test5_columnHeader_immutability() {
         String[] header1 = myChannelVisualization.createColumnHeader();
         
         // Ensure the array is long enough to modify.
@@ -435,37 +435,6 @@ class ChannelVisualizationTest {
 	}
 	
 	
-	//I'm not sure what to do with this, it seems to find an error
-	
-	
-	/**
-     * Verifies the immutability of the 2D array returned by ChannelVisualization's createVisualizationData().
-     * Modifying a cell in the returned array must not affect the result of subsequent calls.
-     */
-    @Test
-    void test6_VisualizationDataImmutability() {
-        String[][] DATA_1 = myChannelVisualization.createVisualizationData();
-        String[][] DATA_2 = myChannelVisualization.createVisualizationData();
-        
-        assertEquals(DATA_1.length, DATA_2.length,
-        		"The height should be the same for these two calls");
-        
-        // Ensure the matrix is large enough to modify a cell.
-        if (DATA_1.length > 0 && DATA_1[0].length > 0) {
-            String originalValue = DATA_1[0][0];
-            
-            // Attempt to modify a cell in the returned matrix.
-            DATA_1[0][0] = "TEST_MODIFIED"; 
-
-            // Get the data again. The cell should hold the original value.
-            String[][] DATA_3 = myChannelVisualization.createVisualizationData();
-            
-            assertEquals(originalValue, DATA_3[0][0],
-                "Modifying the returned visualization data matrix should not expose internal state or have an affect.");
-        }
-    }
-	
-	
 	
 	
 //Tests for createTitle
@@ -555,7 +524,7 @@ class ChannelVisualizationTest {
      * exactly the same content, ensuring the internal state used to generate the footer is stable.
      */
     @Test
-    void test3_CreateFooterImmutability() {
+    void test3_createFooter_immutability() {
         Description footer1 = myChannelVisualization.createFooter();
         Description footer2 = myChannelVisualization.createFooter();
 

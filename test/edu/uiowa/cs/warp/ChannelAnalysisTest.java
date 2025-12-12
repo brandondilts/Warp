@@ -81,7 +81,7 @@ class ChannelAnalysisTest {
 	
 	
 	/**
-	 * Want to test "extreme" cell/entry on border edge for accuracy. Specifcally the instruction
+	 * Want to test "extreme" cell/entry on border edge for accuracy. Specifically the instruction
 	 * "if has(F1) push(F1: B -> A, #10)" in timeslot 12, Node B in programTable for ExampleX, which
 	 * will occupy the last column of ChannelAnalysis table.
 	 */
@@ -199,6 +199,73 @@ class ChannelAnalysisTest {
 		 * conflcitExists should return false*/
 		assertEquals(false,conflictAnswer,"buildChannelAnalysisTable didn't set conflictExists correctly to false");
 	}
+	
+	/**
+	 * Want to make sure given ExampleX that the code can build the entries that have multiple instructions from 
+	 * the same coordinator.
+	 */
+	@Test
+	void test8_buildChannelAnalysisTable_sameCoordinatorDifferentInstruction() {
+		
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table	*/
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		
+		/**Grab respective cell from channelAnalysis where channel=2 and timeslot =1, which 
+		 * is the respective location for the instructions "if has(F0) push(F0: B -> C, #2) else pull(F0: A -> B, #2)"
+		 * in the .dsl/programTable.
+		 * 
+		 */
+		String cellEntry=finalTable.get(2, 1);
+		
+		/**
+		 * This instruction should return "[B]::F0:(B:C), F0: (A:B)" as shown in example document. 
+		 * This shows the method can accurately construct entries that have multiple instructions (if/else's)
+		 * from the same coordinator.
+		 */
+		assertEquals("[B]::F0:(B:C), F0:(A:B)", cellEntry,"Table entry for channel 2, timeslot 1 couldn't build multiple instruction string");
+	}
+	
+	/**
+	 * Want to make sure given ExampleX that the code can build the entries that have multiple instructions from 
+	 * the same coordinator.
+	 */
+	@Test
+	void test9_buildChannelAnalysisTable_differentCoordinators() {
+		/**Change the input to Example2 instead of ExampleX*/
+		myOptions= new Options();
+		myOptions.setInputFile("Example2.txt");
+		myWarpSystem=new WarpSystem(myOptions);
+		myChannelAnalysis= new ChannelAnalysis(myWarpSystem);
+		
+		
+		/**Use helper that uses buildChannelAnalysisTable to create channel Analysis table	*/
+		ProgramSchedule finalTable=tableMaker(myWarpSystem);
+		
+		
+		/**Grab respective cell where there should be a conflict in finalTable. In this case it's channel 1, timeslot 0
+		 * which corresponds to these instructions: 
+		 * 		if has(F0) push(F0: A -> B, #1)
+		 *  	if has(F2) push(F2: D -> E, #1)
+		 * 		if has(F4) push(F4: G -> H, #1)
+		 *		if has(F3) push(F3: P -> Q, #1)
+		 * 		if has(F5) push(F5: V -> W, #1)
+		 */
+		String cellEntry=finalTable.get(1, 0);
+		
+		/**
+		 * This instruction should return the expected string in (1,0) because of the instructions listed earlier.
+		 * Each has a different coordinator so each instruction should include said coordinator following a ";" to 
+		 * indicate a conflict.
+		 * 		
+		 */
+		assertEquals("[A]::F0:(A:B); [D]::F2:(D:E); [G]::F4:(G:H); [P]::F3:(P:Q); [V]::F5:(V:W)", cellEntry,
+				"Table entry for channel 1, timeslot 0 couldn't build multiple instruction string from different coordinators.");
+	}
+	
+	
+	
+	
 	
 	
 
